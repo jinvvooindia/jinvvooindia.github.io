@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 수학 | 초등 1~6학년 사칙연산 문제지 (정답 QR 제공)</title>
+<meta name="description" content="매일 새로 만들어지는 초등 1~6학년 학기별 사칙연산 문제지. 덧셈·뺄셈·곱셈·나눗셈, 분수, 소수, 괄호 계산까지. 20문제 A4 인쇄, 정답 QR코드, 오늘의 영어 문장과 천자문 제공.">
+<meta name="keywords" content="초등수학문제, 사칙연산, 초등연산, 분수계산, 소수계산, 혼합계산, 수학문제지, 초등수학 프린트">
+<meta property="og:title" content="오늘의 수학 | 매일 새로 만드는 초등 사칙연산 문제지">
+<meta property="og:description" content="학년·학기별 20문제, 정답 QR코드, 오늘의 영어 문장과 천자문">
+<link rel="canonical" href="https://jinvvooindia.github.io/math/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="worksheet">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./"><span class="brand-mark">÷</span><span>오늘의 <b>수학</b></span></a>
+    <nav><a href="./">문제지</a><a href="../">하루영어 20</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">DAILY MATH</span>
+    <h1>매일 새로 만드는<br><em>초등 사칙연산 문제지</em></h1>
+    <p>학년과 학기를 고르면 오늘의 문제 20개가 만들어져요. A4로 인쇄해서 풀고, 문제지 아래 QR코드를 찍으면 정답을 확인할 수 있어요. 문제지에는 오늘의 영어 문장과 천자문 한 글자도 함께 담겨요.</p>
+  </section>
+
+  <section class="panel" aria-label="문제 선택">
+    <div class="row"><span class="label">학년</span><div class="seg" id="gradeBtns"></div></div>
+    <div class="row"><span class="label">학기</span><div class="seg" id="semBtns"></div></div>
+    <div class="row"><span class="label">날짜</span>
+      <input type="date" id="dateInput" aria-label="날짜 선택">
+      <button type="button" class="btn" id="prevBtn">◀ 전날</button>
+      <button type="button" class="btn" id="todayBtn">오늘</button>
+    </div>
+    <p class="note">같은 날짜·학년·학기에는 누가 열어도 같은 문제가 나와요. 지난 회차도 날짜를 바꿔서 다시 풀 수 있어요.</p>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="btn primary" id="printBtn">🖨 문제지 인쇄하기</button>
+    <a class="btn" id="answerLink" href="#" target="_blank" rel="noopener">📝 정답 보기</a>
+    <button type="button" class="btn" id="copyBtn">🔗 이 문제지 주소 복사</button>
+  </div>
+
+  <article class="sheet" id="sheet" aria-live="polite"><noscript>문제를 만들려면 자바스크립트를 켜 주세요.</noscript></article>
+
+  <section class="panel" aria-label="스티커 판">
+    <div class="sticker-top">
+      <h2 style="margin:0">⭐ 나의 스티커 판</h2>
+      <div class="stats" id="stickerStats"></div>
+    </div>
+    <div class="stickers" id="stickers"></div>
+    <p style="margin:14px 0 0"><button type="button" class="btn" id="doneBtn">⭐ 다 풀었어요! 스티커 붙이기</button></p>
+    <p class="note">스티커는 이 기기의 브라우저에만 저장돼요. 이름이나 개인정보는 필요 없어요.</p>
+  </section>
+
+  <section class="guide" id="guide">
+    <h2>학년·학기별 문제 범위</h2>
+    <p>교과서 단원 구성을 참고해서 학기마다 계산 범위를 나눴어요. 한 장은 기본 10문제, 응용 6문제, 도전 4문제로 구성돼요.</p>
+    <table class="scope"><thead><tr><th>학기</th><th>들어가는 계산</th></tr></thead><tbody><tr><td>1학년 1학기</td><td>9까지의 수 덧셈과 뺄셈, □ 넣기, 크기 비교</td></tr><tr><td>1학년 2학기</td><td>받아올림·받아내림이 있는 덧셈과 뺄셈, 두 자리 수 계산, 세 수의 계산</td></tr><tr><td>2학년 1학기</td><td>두 자리 수 덧셈·뺄셈(받아올림·받아내림), 세 수 계산, 곱셈 시작</td></tr><tr><td>2학년 2학기</td><td>곱셈구구, 세 자리 수 덧셈과 뺄셈</td></tr><tr><td>3학년 1학기</td><td>세 자리 수 덧셈·뺄셈, 나눗셈, (두 자리)×(한 자리), 분수와 소수의 크기 비교</td></tr><tr><td>3학년 2학기</td><td>(두 자리)×(두 자리), 몫과 나머지가 있는 나눗셈, 가분수·대분수</td></tr><tr><td>4학년 1학기</td><td>큰 수의 계산, (세 자리)×(두 자리), (세 자리)÷(두 자리)</td></tr><tr><td>4학년 2학기</td><td>분모가 같은 분수의 덧셈·뺄셈, 소수의 덧셈과 뺄셈</td></tr><tr><td>5학년 1학기</td><td>괄호가 있는 혼합 계산, 최대공약수·최소공배수, 약분, 분모가 다른 분수의 덧셈·뺄셈</td></tr><tr><td>5학년 2학기</td><td>분수의 곱셈, 소수의 곱셈</td></tr><tr><td>6학년 1학기</td><td>분수의 나눗셈, 소수의 나눗셈, 비율</td></tr><tr><td>6학년 2학기</td><td>비례식, 분수·소수의 혼합 계산</td></tr></tbody></table>
+    <h3>이렇게 활용해 보세요</h3>
+    <ul>
+      <li>문제지 맨 위의 영어 문장을 소리 내어 읽고, 맨 아래 천자문 한 글자를 따라 써 보세요. 천자문은 하루에 한 글자씩 순서대로 나와서 1,000일이면 전부 익힐 수 있어요.</li>
+      <li>QR코드를 찍으면 정답 페이지가 열려요. 정답을 가리고 싶다면 인쇄할 때 QR 부분을 접어 두세요.</li>
+      <li>매일 한 장씩 풀고 스티커를 모아 보세요.</li>
+    </ul>
+    <p class="note">정답 주소는 날짜와 학년·학기로 만들어져서, 주소를 아는 사람은 누구나 정답을 볼 수 있어요.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p><a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../">하루영어 20 (영어단어)</a></p>
+    <small>© 2026 오늘의 수학. 문제는 날짜·학년·학기에 따라 자동으로 만들어집니다.</small>
+  </div>
+</footer>
+<script src="qrcode.js"></script>
+<script src="engine.js"></script>
+<script src="sentences.js"></script>
+<script src="cheonja.js"></script>
+<script src="app.js"></script>
+</body></html>
