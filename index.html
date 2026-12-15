@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="하루 20개씩 영어단어를 공부하는 무료 영어 어휘 학습장. 한글 발음과 강세, 뜻 가리기 기능으로 꾸준히 학습하세요.">
+<meta name="keywords" content="하루영어단어, 영어단어20개, 초등영단어, 중등영단어, 영어공부, 영단어암기">
+<meta property="og:title" content="하루영어 20 | 매일 영어단어 20개">
+<meta property="og:description" content="하루 20개씩, 꾸준히 쌓는 영어 어휘">
+<title>하루영어 20 | 매일 영어단어 20개</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./"><span class="brand-mark">A</span><span>하루영어 <b>20</b></span></a>
+    <nav><a href="#study">단어 학습</a><a href="#guide">학습 방법</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">DAILY VOCABULARY</span>
+      <h1>하루 20개씩,<br><em>영어 실력을 쌓아보세요.</em></h1>
+      <p>단어를 읽고, 발음을 익히고, 뜻을 떠올려 보세요.<br>작은 반복이 실력의 차이를 만듭니다.</p>
+      <a class="primary-btn" href="#study">오늘의 단어 공부하기 <span>→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-card art-card-back">VOCABULARY<br><strong>20</strong></div>
+      <div class="art-card art-card-front"><span>WORD OF THE DAY</span><strong>learn</strong><small>배우다 · 익히다</small><i>✦</i></div>
+      <div class="art-dot"></div>
+    </div>
+  </section>
+
+  <section class="ad-slot" aria-label="광고 영역">
+    <span>ADVERTISEMENT</span>
+    <p>광고 게재 영역</p>
+    <small>광고 승인 후 이 위치에 광고 코드를 추가할 수 있습니다.</small>
+  </section>
+
+  <section id="study" class="study-section">
+    <div class="section-heading">
+      <div><span class="eyebrow">START LEARNING</span><h2>영어단어 학습</h2></div>
+      <div class="total-count"><strong id="totalWords">60</strong><span>WORDS</span></div>
+    </div>
+
+    <div class="toolbar">
+      <label class="select-wrap"><span class="sr-only">학습 날짜 선택</span>
+        <select id="daySelect" aria-label="학습 날짜 선택"></select>
+      </label>
+      <label class="search-wrap"><span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="영어단어 검색" aria-label="영어단어 검색">
+      </label>
+    </div>
+
+    <div class="day-intro">
+      <div><h3 id="dayTitle">DAY 1</h3><p id="dayDescription">오늘의 영어단어 20개를 공부해 보세요.</p></div>
+      <div class="day-progress"><span id="progressText">0 / 20 학습 완료</span><div class="progress-track"><div id="progressBar"></div></div></div>
+    </div>
+
+    <div class="study-actions">
+      <button id="showAllBtn" class="text-btn" type="button">뜻 전체 보기</button>
+      <button id="hideAllBtn" class="text-btn" type="button">뜻 다시 가리기</button>
+      <button id="resetProgressBtn" class="text-btn muted" type="button">진도 초기화</button>
+    </div>
+
+    <div id="wordList" class="word-list" aria-live="polite"></div>
+    <div id="emptyState" class="empty-state" hidden>검색 결과가 없습니다.</div>
+
+    <div class="day-navigation">
+      <button id="prevDay" type="button" class="nav-btn">← 이전 DAY</button>
+      <span id="dayNavLabel">DAY 1 / 3</span>
+      <button id="nextDay" type="button" class="nav-btn">다음 DAY →</button>
+    </div>
+  </section>
+
+  <section class="ad-slot ad-slot-bottom" aria-label="광고 영역">
+    <span>ADVERTISEMENT</span>
+    <p>광고 게재 영역</p>
+    <small>콘텐츠와 광고가 명확히 구분되도록 운영하세요.</small>
+  </section>
+
+  <section id="guide" class="guide-section">
+    <span class="eyebrow">HOW TO STUDY</span>
+    <h2>효과적으로 공부하는 방법</h2>
+    <div class="guide-grid">
+      <article><span>01</span><h3>먼저 읽기</h3><p>영어단어와 한글 발음을 보고 소리 내어 읽어보세요.</p></article>
+      <article><span>02</span><h3>뜻 떠올리기</h3><p>뜻을 보기 전에 내가 알고 있는 의미를 먼저 생각해 보세요.</p></article>
+      <article><span>03</span><h3>뜻 확인하기</h3><p>뜻 부분을 마우스로 드래그하거나 손가락으로 선택해 확인하세요.</p></article>
+      <article><span>04</span><h3>다시 복습하기</h3><p>기억한 단어는 학습 완료를 체크하고 다음 날 다시 복습하세요.</p></article>
+    </div>
+    <p class="pronunciation-note">※ 한글 발음은 영어 소리를 익히기 위한 참고 표기입니다. 실제 발음은 원어민 음성과 함께 익히는 것이 좋습니다. 빨간색은 강세가 들어가는 음절을 표시합니다.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span>하루영어 <b>20</b></span></a>
+    <p>매일 조금씩, 영어 어휘를 꾸준히 쌓아가요.</p>
+    <small>© 2026 하루영어 20. All rights reserved.</small>
+  </div>
+</footer>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
