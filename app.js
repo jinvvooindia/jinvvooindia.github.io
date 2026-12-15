@@ -92,11 +92,12 @@
       const meaning = document.createElement('div');
       meaning.className = 'meaning';
       meaning.textContent = item.meaning;
-      if (showMeanings) meaning.style.color = '#202633';
+      if (showMeanings) meaning.classList.add('shown');
+      meaning.addEventListener('click', () => meaning.classList.add('shown'));
 
       const hint = document.createElement('small');
       hint.className = 'hint';
-      hint.textContent = '뜻을 드래그해서 확인하세요.';
+      hint.textContent = '뜻 칸을 드래그하거나 눌러서 확인하세요.';
 
       card.append(top, pronunciation, meaning, hint);
       wordList.appendChild(card);
@@ -191,11 +192,11 @@
   searchInput.addEventListener('input', render);
   document.getElementById('showAllBtn').addEventListener('click', () => {
     showMeanings = true;
-    wordList.querySelectorAll('.meaning').forEach(el => el.style.color = '#202633');
+    wordList.querySelectorAll('.meaning').forEach(el => el.classList.add('shown'));
   });
   document.getElementById('hideAllBtn').addEventListener('click', () => {
     showMeanings = false;
-    wordList.querySelectorAll('.meaning').forEach(el => el.style.color = 'white');
+    wordList.querySelectorAll('.meaning').forEach(el => el.classList.remove('shown'));
   });
   document.getElementById('resetProgressBtn').addEventListener('click', () => {
     if (!confirm(`DAY ${currentDay}의 학습 완료 표시를 초기화할까요?`)) return;

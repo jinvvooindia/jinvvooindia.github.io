@@ -64,7 +64,8 @@ select,input{font:inherit}
 .done .done-check{background:var(--blue);border-color:var(--blue)}
 .pronunciation{font-size:15px;color:#687284;margin:9px 0 12px;letter-spacing:.1px}
 .stress{color:var(--red);font-weight:900}
-.meaning{display:inline-block;color:#fff;background:#fff;font-size:14px;line-height:1.7;user-select:text;cursor:text;min-height:24px}
+.meaning{display:block;color:#eef2ff;background:#eef2ff;border-radius:8px;padding:4px 10px;font-size:14px;line-height:1.7;user-select:text;-webkit-user-select:text;cursor:pointer;min-height:30px}
+.meaning.shown{color:#202633;background:transparent;padding-left:0}
 .meaning::selection{color:#202633;background:#ffe082}
 .hint{display:block;font-size:10px;color:#b4bac5;margin-top:4px}
 .empty-state{text-align:center;padding:35px;color:#8b94a4;font-size:14px}
