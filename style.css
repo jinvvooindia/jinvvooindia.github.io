@@ -125,3 +125,5 @@ footer small{font-size:10px;color:#a0a7b2}
 .sentence-ko{color:#5a6477;margin:0;line-height:1.6}
 .sentence-card .audio-btn{position:absolute;right:20px;top:50%;margin:-14px 0 0}
 @media (max-width:600px){.sentence-card{padding:22px 64px 22px 18px}.sentence-en{font-size:1.15rem}}
+.sentence-top{padding-top:10px;padding-bottom:30px}
+.sentence-top h2{margin-bottom:16px}
