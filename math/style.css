@@ -157,9 +157,9 @@ input[type=date]{border:1px solid #d9dfec;border-radius:10px;padding:9px 12px;fo
   .mission.sentence .en{font-size:15px;margin:2px 0 0}
   .mission.sentence .ko{font-size:11px}
   .problems{grid-template-columns:1fr 1fr;column-gap:20px}
-  .prob{min-height:10mm;font-size:15px;padding:0;break-inside:avoid}
+  .prob{min-height:13mm;font-size:16px;padding:0;break-inside:avoid}
   .prob .no{width:21px;height:21px;font-size:11px}
-  .tier-label{margin:3px 0 0;font-size:10px;padding:1px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tier-label{margin:6px 0 2px;font-size:10px;padding:1px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .cheonja{margin-top:5px;padding:4px 10px;gap:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
   .cj-char{width:48px;height:48px;font-size:34px}
   .cj-hun{font-size:14px}.cj-hun b{font-size:17px}
