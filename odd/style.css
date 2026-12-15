@@ -75,3 +75,23 @@ h1{font-size:34px;margin:0;letter-spacing:-.5px}
 .meta{color:var(--mute);font-size:14px;margin:6px 0 16px;line-height:1.7}
 @media (max-width:380px){h1{font-size:29px}.btn{font-size:17px;padding:13px}}
 @media (prefers-reduced-motion:reduce){.board.shake,.cell.reveal,.vignette,.banner{animation:none!important}body.danger .vignette{opacity:.6}}
+
+/* 홈페이지 영역 */
+.home{max-width:640px;margin:0 auto;padding:0 16px 30px}
+.ad-slot{max-width:970px;min-height:90px;margin:18px auto;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.ad-300{min-height:250px}
+@media (max-width:767px){.ad-728{display:none}}
+.info h2{font-size:21px;margin:30px 0 10px}
+.info p,.info li{color:#c3c8e8;line-height:1.8;font-size:15.5px}
+.info b{color:#fff}.info ul{padding-left:20px}
+.cards{display:grid;gap:10px}
+.card{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.card b{font-size:16px;display:block;margin-bottom:4px}.card p{margin:0;font-size:14px}
+a.card:hover{border-color:var(--blue)}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:8px 0 0}
+.home-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}
+.home-foot a{color:var(--mute)}
+.home-foot p{margin:0 0 6px}
+@media print{.home{display:none}}

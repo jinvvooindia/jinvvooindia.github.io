@@ -121,6 +121,7 @@
 
   function show(name) {
     ['menu', 'play', 'over'].forEach(k => { els[k].hidden = (k !== name); });
+    const hm = $('#home'); if (hm) hm.hidden = (name !== 'menu');
     document.body.classList.remove('danger');
     window.scrollTo(0, 0);
   }
