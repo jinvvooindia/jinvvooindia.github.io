@@ -31,8 +31,9 @@
   function readParams() {
     const qs = new URLSearchParams(location.search);
     const prefs = load(PREF_KEY, {});
-    let g = parseInt(qs.get('g') || prefs.g, 10);
-    let s = parseInt(qs.get('s') || prefs.s, 10);
+    const bd = document.body.dataset;
+    let g = parseInt(qs.get('g') || bd.g || prefs.g, 10);
+    let s = parseInt(qs.get('s') || bd.s || prefs.s, 10);
     let d = qs.get('d');
     const invalid = (qs.get('g') !== null && !(g >= 1 && g <= 6)) || (qs.get('s') !== null && !(s === 1 || s === 2)) ||
       (qs.get('d') !== null && !validDate(d));
