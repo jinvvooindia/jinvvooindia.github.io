@@ -22,13 +22,16 @@
   const dayData = () => data.days.find(d => d.day === currentDay);
   const completedSet = () => new Set(getProgress()[currentDay] || []);
 
-  data.days.forEach(day => {
+  for (let dayNo = 1; dayNo <= 120; dayNo++) {
     const option = document.createElement('option');
-    option.value = day.day;
-    option.textContent = `DAY ${day.day}`;
+    option.value = dayNo;
+    const available = data.days.some(d => d.day === dayNo);
+    option.textContent = available ? `DAY ${dayNo}` : `DAY ${dayNo} (준비 중)`;
+    option.disabled = !available;
     daySelect.appendChild(option);
-  });
-  totalWords.textContent = data.days.reduce((sum, d) => sum + d.words.length, 0);
+  }
+  const availableWords = data.days.reduce((sum, d) => sum + d.words.length, 0);
+  totalWords.textContent = availableWords;
 
   function render() {
     const day = dayData();
@@ -77,6 +80,15 @@
         pronunciation.append(span);
       });
 
+      const audio = document.createElement('button');
+      audio.className = 'audio-btn';
+      audio.type = 'button';
+      audio.title = '영어 발음 듣기';
+      audio.setAttribute('aria-label', `${item.word} 영어 발음 듣기`);
+      audio.innerHTML = '<span aria-hidden="true">🔊</span>';
+      audio.addEventListener('click', () => speakWord(item.word, audio));
+      pronunciation.appendChild(audio);
+
       const meaning = document.createElement('div');
       meaning.className = 'meaning';
       meaning.textContent = item.meaning;
@@ -94,6 +106,20 @@
     const count = completed.size;
     progressText.textContent = `${count} / ${day.words.length} 학습 완료`;
     progressBar.style.width = `${count / day.words.length * 100}%`;
+  }
+
+  function speakWord(word, button) {
+    if (!("speechSynthesis" in window)) {
+      alert('이 브라우저에서는 음성 재생을 지원하지 않아.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.82;
+    button.classList.add('speaking');
+    utterance.onend = utterance.onerror = () => button.classList.remove('speaking');
+    window.speechSynthesis.speak(utterance);
   }
 
   function toggleDone(word) {
