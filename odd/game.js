@@ -114,7 +114,7 @@
 
   /* ---------- 상태 ---------- */
   const els = {
-    menu: $('#menu'), play: $('#play'), over: $('#over'), board: $('#board'), timer: $('#timer'), bar: $('#timerBar'), num: $('#timerNum'),
+    menu: $('#menu'), play: $('#play'), over: $('#over'), rank: $('#rank'), board: $('#board'), timer: $('#timer'), bar: $('#timerBar'), num: $('#timerNum'),
     hStage: $('#hStage'), hScore: $('#hScore'), hLives: $('#hLives'), combo: $('#combo'), banner: $('#banner')
   };
   let G = null, raf = 0, lastTs = 0, lastSec = -1, lock = false;
@@ -152,7 +152,7 @@
   }
 
   function show(name) {
-    ['menu', 'play', 'over'].forEach(k => { els[k].hidden = (k !== name); });
+    ['menu', 'play', 'over', 'rank'].forEach(k => { els[k].hidden = (k !== name); });
     const hm = $('#home'); if (hm) hm.hidden = (name !== 'menu');
     sideAds(name === 'play');
     document.body.classList.remove('danger');
@@ -335,6 +335,7 @@
     $('#btnShare').hidden = G.mode === 'practice' && stageReached < 1;
     $('#shareHint').textContent = '문구와 링크가 복사돼요';
     clearTimeout(G.t);
+    setupRankBox();
   }
 
   function shareText() {
@@ -353,6 +354,63 @@
     $('#shareHint').textContent = done ? '복사됐어요! 어디에든 붙여 넣으세요' : '복사에 실패했어요';
   }
 
+
+  /* ---------- 랭킹 ---------- */
+  const NICK_KEY = 'oddOneNick';
+  const NICK_OK = /^[가-힣a-zA-Z0-9 _.\-]{1,12}$/;
+  const BAD = ['시발', '씨발', '씹', '병신', '지랄', '좆', '존나', '개새', '새끼', '미친', '꺼져', '엿', '애미', '느금', '창녀', '걸레', '섹스', '야동', '자지', '보지', '한남', '김치녀', 'fuck', 'shit', 'bitch', 'nigg', 'sex', 'porn', 'dick', 'cunt', 'asshole'];
+  function nickProblem(n) {
+    n = n.trim().replace(/\s+/g, ' ');
+    if (!NICK_OK.test(n)) return '한글·영문·숫자·공백·_ . - 만 쓸 수 있어요 (1~12자)';
+    const t = n.toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+    if (BAD.some(w => t.includes(w))) return '사용할 수 없는 말이 들어 있어요';
+    return '';
+  }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dayShift = (d, k) => new Date(Date.parse(d + 'T00:00:00Z') + k * 864e5).toISOString().slice(0, 10);
+  let rankDate = null;
+
+  async function renderRank(date) {
+    rankDate = date; const today = todayKST();
+    $('#tabToday').setAttribute('aria-pressed', String(date === today));
+    $('#tabYesterday').setAttribute('aria-pressed', String(date !== today));
+    const list = $('#rankList'), sub = $('#rankSub');
+    list.innerHTML = ''; sub.textContent = '불러오는 중…';
+    try {
+      const R = await window.OddRank.top(date, 20);
+      if (rankDate !== date) return;
+      sub.textContent = R.total ? date.replace(/-/g, '.') + ' · 참가 ' + R.total.toLocaleString() + '명' : date.replace(/-/g, '.') + ' · 아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!';
+      list.innerHTML = R.rows.map((r, i) => '<li class="' + (r.uid === R.me ? 'me' : '') + '"><span class="no">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="nm">' + esc(r.name) + '</span><span class="sc"><b>' + (+r.score).toLocaleString() + '</b>점 · ' + (+r.stage) + '단계</span></li>').join('');
+    } catch (e) {
+      if (rankDate === date) sub.textContent = '랭킹을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    }
+  }
+  function openRank(date) { show('rank'); renderRank(date || todayKST()); }
+
+  function setupRankBox() {
+    const box = $('#rankBox'), on = G.mode === 'daily' && G.final.stage >= 1;
+    box.hidden = !on; $('#btnRankOver').hidden = G.mode !== 'daily';
+    $('#rankMsg').textContent = ''; $('#rankMsg').className = 'rankmsg';
+    $('#btnSubmit').disabled = false; $('#btnSubmit').textContent = '등록';
+    if (on) { let n = ''; try { n = localStorage.getItem(NICK_KEY) || ''; } catch (e) {} $('#nick').value = n; }
+  }
+  async function submitRank() {
+    const msg = $('#rankMsg'), nick = $('#nick').value.trim().replace(/\s+/g, ' ');
+    const bad = nickProblem(nick);
+    if (bad) { msg.textContent = bad; msg.className = 'rankmsg err'; return; }
+    try { localStorage.setItem(NICK_KEY, nick); } catch (e) {}
+    const btn = $('#btnSubmit'); btn.disabled = true; btn.textContent = '등록 중…'; msg.className = 'rankmsg'; msg.textContent = '';
+    try {
+      const r = await window.OddRank.submit(G.date, nick, G.score, G.final.stage, G.maxCombo);
+      msg.className = 'rankmsg ok';
+      msg.textContent = (r.saved ? '등록 완료! ' : '오늘 이미 더 높은 기록(' + r.best.toLocaleString() + '점)이 있어요. ') + '현재 ' + r.total.toLocaleString() + '명 중 ' + r.rank + '위예요.';
+      btn.textContent = '등록됨';
+    } catch (e) {
+      btn.disabled = false; btn.textContent = '다시 등록';
+      msg.className = 'rankmsg err'; msg.textContent = '등록하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
+    }
+  }
+
   /* ---------- 이벤트 ---------- */
   els.board.addEventListener('pointerdown', onPick);
   $('#btnChallenge').onclick = () => start('challenge');
@@ -361,6 +419,14 @@
   $('#btnRetry').onclick = () => start(G.mode);
   $('#btnMenu').onclick = () => { renderRecords(); show('menu'); };
   $('#btnShare').onclick = share;
+  $('#btnRank').onclick = () => openRank(todayKST());
+  $('#btnRankOver').onclick = () => openRank(G.date);
+  $('#btnSubmit').onclick = submitRank;
+  $('#nick').addEventListener('keydown', e => { if (e.key === 'Enter') submitRank(); });
+  $('#tabToday').onclick = () => renderRank(todayKST());
+  $('#tabYesterday').onclick = () => renderRank(dayShift(todayKST(), -1));
+  $('#btnRankPlay').onclick = () => start('daily');
+  $('#btnRankBack').onclick = () => { renderRecords(); show('menu'); };
   $('#quitBtn').onclick = () => {
     if (!G) return;
     G.running = false; cancelAnimationFrame(raf);

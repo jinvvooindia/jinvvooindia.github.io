@@ -25,6 +25,7 @@
     <div class="menu-btns">
       <button class="btn hot" id="btnChallenge" type="button"><span>도전 모드</span><small>목숨 3개 · 줄어드는 시간 · 콤보</small></button>
       <button class="btn daily" id="btnDaily" type="button"><span>오늘의 챌린지</span><small id="dailyDate">모두가 오늘 같은 판</small></button>
+      <button class="btn rankbtn" id="btnRank" type="button"><span>🏆 오늘의 랭킹</span><small>오늘의 챌린지 상위 기록 보기</small></button>
       <button class="btn calm" id="btnPractice" type="button"><span>연습 모드</span><small>시간 제한 없이 편하게</small></button>
     </div>
     <div class="records" id="records"></div>
@@ -60,11 +61,25 @@
     <p class="big"><b id="oStage">0</b><span>단계</span></p>
     <p class="score"><b id="oScore">0</b>점 <em id="oNew" hidden>NEW BEST!</em></p>
     <p class="meta" id="oMeta"></p>
+    <div class="rankbox" id="rankBox" hidden>
+      <label for="nick">랭킹에 올릴 닉네임 (최대 12자)</label>
+      <div class="nickrow"><input id="nick" maxlength="12" autocomplete="off" placeholder="닉네임" inputmode="text"><button class="btn hot small" id="btnSubmit" type="button">등록</button></div>
+      <p class="rankmsg" id="rankMsg"></p>
+    </div>
     <div class="menu-btns">
       <button class="btn hot" id="btnShare" type="button"><span>결과 공유하기</span><small id="shareHint">문구와 링크가 복사돼요</small></button>
+      <button class="btn daily" id="btnRankOver" type="button" hidden><span>🏆 랭킹 보기</span></button>
       <button class="btn calm" id="btnRetry" type="button"><span>다시 도전</span></button>
       <button class="btn ghost" id="btnMenu" type="button"><span>처음으로</span></button>
     </div>
+  </section>
+  <!-- 랭킹 -->
+  <section id="rank" class="screen" hidden>
+    <h2 class="rank-title">🏆 오늘의 챌린지 랭킹</h2>
+    <div class="tabs"><button type="button" class="tab" id="tabToday" aria-pressed="true">오늘</button><button type="button" class="tab" id="tabYesterday" aria-pressed="false">어제</button></div>
+    <p class="rank-sub" id="rankSub"></p>
+    <ol class="rank-list" id="rankList"></ol>
+    <div class="menu-btns"><button class="btn daily" id="btnRankPlay" type="button"><span>오늘의 챌린지 도전</span></button><button class="btn ghost" id="btnRankBack" type="button"><span>처음으로</span></button></div>
   </section>
 </main>
 
@@ -125,6 +140,7 @@
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "틀린 그림 찾기와 뭐가 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "틀린 그림 찾기는 두 그림을 비교하지만, 다른 하나 찾기는 똑같은 그림이 가득한 한 판에서 딱 하나만 다른 것을 찾아요. 비교할 그림이 한 화면에 모두 있어서 빠르게 한 판씩 즐길 수 있어요."}}, {"@type": "Question", "name": "무료인가요? 가입이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "무료이고 가입도 필요 없어요. 최고 기록은 내 기기에만 저장돼요."}}, {"@type": "Question", "name": "오늘의 챌린지는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "날짜가 바뀔 때마다 모든 사람에게 같은 판이 나와요. 친구와 같은 문제로 몇 단계까지 갔는지 겨룰 수 있고, 결과 공유 버튼으로 기록을 자랑할 수 있어요."}}, {"@type": "Question", "name": "너무 어려워요. 쉽게 즐기는 방법이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "연습 모드는 시간 제한과 목숨이 없어서 편하게 눈을 풀 수 있어요. 익숙해지면 도전 모드로 가 보세요."}}, {"@type": "Question", "name": "점수는 어떻게 계산돼요?", "acceptedAnswer": {"@type": "Answer", "text": "맞힌 단계마다 기본 100점에 남은 시간 보너스가 붙고, 연속으로 맞힌 콤보에 따라 최대 5배까지 올라가요. 보스 단계는 점수가 2배예요."}}, {"@type": "Question", "name": "스마트폰과 PC 모두 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 폰, 태블릿, 컴퓨터의 브라우저에서 바로 실행돼요. 소리는 화면 첫 줄의 버튼으로 끌 수 있어요."}}]}</script>
 <noscript><p style="color:#fff;text-align:center;padding:30px">게임을 하려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="rank.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
