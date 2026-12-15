@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다른 하나 찾기 | 똑같아 보이는 그림 속 딱 하나 다른 것 찾기 게임</title>
+<meta name="description" content="똑같아 보이는 그림 수십 개 속에서 딱 하나만 다른 것을 찾는 눈썰미 게임. 목숨 3개, 줄어드는 타이머, 콤보! 매일 모두가 같은 판을 푸는 오늘의 챌린지와 연습 모드까지 무료로 즐겨요.">
+<meta property="og:title" content="다른 하나 찾기 | 눈썰미 테스트 게임">
+<meta property="og:description" content="딱 하나만 다릅니다. 몇 단계까지 갈 수 있을까요?">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="vignette" aria-hidden="true"></div>
+<main id="app">
+
+  <!-- 메뉴 -->
+  <section id="menu" class="screen">
+    <div class="logo" aria-hidden="true"><span>●</span><span>●</span><span>●</span><span class="odd">●</span></div>
+    <h1>다른 하나 찾기</h1>
+    <p class="sub">똑같아 보이는 그림 속에서<br><b>딱 하나만 다릅니다.</b></p>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnChallenge" type="button"><span>도전 모드</span><small>목숨 3개 · 줄어드는 시간 · 콤보</small></button>
+      <button class="btn daily" id="btnDaily" type="button"><span>오늘의 챌린지</span><small id="dailyDate">모두가 오늘 같은 판</small></button>
+      <button class="btn calm" id="btnPractice" type="button"><span>연습 모드</span><small>시간 제한 없이 편하게</small></button>
+    </div>
+    <div class="records" id="records"></div>
+    <details class="how">
+      <summary>게임 방법</summary>
+      <ul>
+        <li>같은 그림이 가득한 판에서 <b>다른 하나</b>를 눌러요.</li>
+        <li>맞히면 다음 단계! 빨리 맞힐수록, 연속으로 맞힐수록 점수가 커져요.</li>
+        <li>틀리면 목숨이 하나 깨지고 시간이 3초 줄어요. 시간이 끝나도 목숨이 깨져요.</li>
+        <li>10단계마다 어려운 <b>보스 단계</b>가 나와요. 점수는 2배!</li>
+      </ul>
+    </details>
+    <button class="soundbtn" id="soundBtn" type="button" aria-pressed="true">🔊 소리 켜짐</button>
+  </section>
+
+  <!-- 게임 -->
+  <section id="play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-l"><span class="lbl">단계</span><b id="hStage">1</b></div>
+      <div class="hud-m"><span class="lbl">점수</span><b id="hScore">0</b></div>
+      <div class="hud-r"><span id="hLives" aria-label="목숨"></span></div>
+    </div>
+    <div class="timer" id="timer"><i id="timerBar"></i><span id="timerNum"></span></div>
+    <div class="combo" id="combo" aria-live="polite"></div>
+    <div id="board" class="board" role="group" aria-label="다른 하나를 찾아 누르세요"></div>
+    <div class="banner" id="banner" hidden></div>
+    <button class="quit" id="quitBtn" type="button">그만하기</button>
+  </section>
+
+  <!-- 결과 -->
+  <section id="over" class="screen" hidden>
+    <h2 id="oTitle">게임 오버</h2>
+    <p class="big"><b id="oStage">0</b><span>단계</span></p>
+    <p class="score"><b id="oScore">0</b>점 <em id="oNew" hidden>NEW BEST!</em></p>
+    <p class="meta" id="oMeta"></p>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnShare" type="button"><span>결과 공유하기</span><small id="shareHint">문구와 링크가 복사돼요</small></button>
+      <button class="btn calm" id="btnRetry" type="button"><span>다시 도전</span></button>
+      <button class="btn ghost" id="btnMenu" type="button"><span>처음으로</span></button>
+    </div>
+  </section>
+</main>
+<noscript><p style="color:#fff;text-align:center;padding:30px">게임을 하려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>
