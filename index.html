@@ -115,6 +115,16 @@
     </div>
     <p class="pronunciation-note">※ 스피커 버튼을 누르면 온라인 영어 음성으로 발음을 들려주며(인터넷 연결 필요), 연결이 안 되면 기기의 영어 음성(TTS)으로 대신 재생합니다. 한글 발음은 영어 소리를 익히기 위한 참고 표기입니다. 실제 발음은 원어민 음성과 함께 익히는 것이 좋습니다. 빨간색은 강세가 들어가는 음절을 표시합니다.</p>
   </section>
+  <section id="sentence" class="guide-section">
+    <span class="eyebrow">TODAY'S SENTENCE</span>
+    <h2>오늘의 문장</h2>
+    <div class="sentence-card" id="sentenceBox">
+      <small id="sentenceDate"></small>
+      <p class="sentence-en" id="sentenceEn"></p>
+      <p class="sentence-ko" id="sentenceKo"></p>
+      <button class="audio-btn" id="sentenceAudio" type="button" aria-label="오늘의 문장 듣기">🔊</button>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -125,6 +135,7 @@
   </div>
 </footer>
 <script src="words.js"></script>
+<script src="sentences.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

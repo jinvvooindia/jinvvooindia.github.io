@@ -220,5 +220,20 @@
       render();
     }
   });
+  // 오늘의 문장: 한국 시간 기준 날짜로 하루에 하나씩 선택
+  (function renderSentence() {
+    const list = window.DAILY_SENTENCES;
+    const box = document.getElementById('sentenceBox');
+    if (!list || !list.length || !box) return;
+    const kst = new Date(Date.now() + 9 * 3600 * 1000);
+    const dayNumber = Math.floor(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()) / 86400000);
+    const [en, ko] = list[dayNumber % list.length];
+    document.getElementById('sentenceDate').textContent =
+      `${kst.getUTCFullYear()}.${kst.getUTCMonth() + 1}.${kst.getUTCDate()}`;
+    document.getElementById('sentenceEn').textContent = en;
+    document.getElementById('sentenceKo').textContent = ko;
+    const btn = document.getElementById('sentenceAudio');
+    btn.addEventListener('click', () => speakWord(en, btn));
+  })();
   render();
 })();
