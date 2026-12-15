@@ -33,10 +33,14 @@
     </div>
   </section>
 
-  <section class="ad-slot" aria-label="광고 영역">
-    <span>ADVERTISEMENT</span>
-    <p>광고 게재 영역</p>
-    <small>광고 승인 후 이 위치에 광고 코드를 추가할 수 있습니다.</small>
+  <!-- 광고: 상단 배너 728x90 (화면 폭 768px 이상에서만 불러옵니다. 휴대폰에서는 가려지지 않도록 표시하지 않음) -->
+  <section class="ad-slot ad-live ad-728" aria-label="광고 영역">
+    <script>
+    if (window.innerWidth >= 768) {
+      document.write('<scr' + 'ipt>atOptions = {\'key\' : \'12bf72cc78b828f94133d421df6ad411\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</scr' + 'ipt>');
+      document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/12bf72cc78b828f94133d421df6ad411"></scr' + 'ipt>');
+    }
+    </script>
   </section>
 
   <section id="study" class="study-section">
@@ -76,10 +80,18 @@
     </div>
   </section>
 
-  <section class="ad-slot ad-slot-bottom" aria-label="광고 영역">
-    <span>ADVERTISEMENT</span>
-    <p>광고 게재 영역</p>
-    <small>콘텐츠와 광고가 명확히 구분되도록 운영하세요.</small>
+  <!-- 광고: 하단 배너 300x250 (모든 화면에 표시) -->
+  <section class="ad-slot ad-live ad-slot-bottom" aria-label="광고 영역">
+    <script>
+      atOptions = {
+        'key' : '3cf745e7faa978e3a4838e7cc54a0d48',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/3cf745e7faa978e3a4838e7cc54a0d48"></script>
   </section>
 
   <section id="guide" class="guide-section">
@@ -98,7 +110,7 @@
 <footer>
   <div class="footer-inner">
     <a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span>하루영어 <b>20</b></span></a>
-    <p>매일 조금씩, 영어 어휘를 꾸준히 쌓아가요.</p>
+    <p><a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
     <small>© 2026 하루영어 20. All rights reserved.</small>
   </div>
 </footer>
