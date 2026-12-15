@@ -108,18 +108,69 @@
     progressBar.style.width = `${count / day.words.length * 100}%`;
   }
 
-  function speakWord(word, button) {
-    if (!("speechSynthesis" in window)) {
-      alert('이 브라우저에서는 음성 재생을 지원하지 않아.');
+  // ---- 발음 재생: 1) 온라인 음성(구글 발음) 우선 → 2) 실패하면 기기 영어 음성(TTS)으로 자동 대체 ----
+  let voices = [];
+  const loadVoices = () => { try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; } };
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    else window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  const pickVoice = () =>
+    voices.find(v => /^en[-_]US$/i.test(v.lang)) ||
+    voices.find(v => /^en/i.test(v.lang)) || null;
+
+  let currentAudio = null;
+  const audioCache = {};
+
+  function stopAll() {
+    try { if (currentAudio) { currentAudio.pause(); currentAudio = null; } } catch (e) {}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    document.querySelectorAll('.audio-btn.speaking').forEach(b => b.classList.remove('speaking'));
+  }
+
+  // 기기에 내장된 영어 음성으로 재생 (온라인 재생이 실패했을 때 사용)
+  function speakWithDevice(word, button) {
+    const synth = window.speechSynthesis;
+    const voice = ('speechSynthesis' in window) ? pickVoice() : null;
+    if (!synth || !voice) {
+      alert('발음을 재생하지 못했어요. 인터넷 연결과 기기 소리(무음 모드·볼륨)를 확인해 주세요.');
       return;
     }
-    window.speechSynthesis.cancel();
+    synth.cancel();
     const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = 'en-US';
-    utterance.rate = 0.82;
-    button.classList.add('speaking');
+    window.__lastUtterance = utterance; // 일부 브라우저에서 재생 도중 사라지는 문제 방지
+    utterance.voice = voice;
+    utterance.lang = voice.lang || 'en-US';
+    utterance.rate = 0.85;
+    utterance.onstart = () => button.classList.add('speaking');
     utterance.onend = utterance.onerror = () => button.classList.remove('speaking');
-    window.speechSynthesis.speak(utterance);
+    setTimeout(() => { synth.speak(utterance); if (synth.paused) synth.resume(); }, 60);
+  }
+
+  // 온라인 음성 재생 (인터넷 필요)
+  function speakWord(word, button) {
+    stopAll();
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(word);
+    const audio = new Audio();
+    audio.preload = 'auto';
+    currentAudio = audio;
+    let failed = false;
+    const fail = () => {
+      if (failed) return;
+      failed = true;
+      button.classList.remove('speaking');
+      if (currentAudio === audio) currentAudio = null;
+      speakWithDevice(word, button);
+    };
+    audio.onended = () => { button.classList.remove('speaking'); if (currentAudio === audio) currentAudio = null; };
+    audio.onerror = fail;
+    button.classList.add('speaking');
+    audio.src = url;
+    const p = audio.play();
+    if (p && p.catch) p.catch(fail);
+    // 5초 안에 재생이 시작되지 않으면 기기 음성으로 대체
+    setTimeout(() => { if (!failed && audio.paused && audio.currentTime === 0 && currentAudio === audio) { try { audio.pause(); } catch (e) {} fail(); } }, 5000);
   }
 
   function toggleDone(word) {

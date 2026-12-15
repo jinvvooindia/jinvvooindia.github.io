@@ -46,3 +46,9 @@
 - DAY 선택 메뉴는 120일까지 확장 가능한 구조이며, 현재 학습 콘텐츠는 DAY 1~3 총 60개입니다. DAY 4~120은 콘텐츠가 추가되면 활성화할 수 있도록 준비 중으로 표시됩니다.
 - 새 DAY 콘텐츠는 words.js의 days 배열에 day 번호, title, description, words 항목을 추가하는 방식입니다.
 - 배포하려면 이 ZIP의 daily_english_20 폴더 안 파일 5개를 GitHub 저장소 루트에 업로드하고 기존 파일을 덮어쓴 뒤 Commit changes를 누르세요. GitHub Pages가 자동으로 다시 배포됩니다.
+
+
+[v3 업데이트]
+- DAY 1~120 (하루 20개, 총 2,400개) 완성. DAY 1~3은 기존 단어를 유지하고, DAY 4부터 단어 난이도가 점점 올라가도록 배치했습니다. 2,400개 모두 중복이 없습니다.
+- 발음 소리 수정: 스피커 버튼은 온라인 영어 음성을 먼저 재생하고, 실패하면 기기의 영어 음성(TTS)으로 자동 대체합니다. 온라인 음성은 인터넷 연결이 필요합니다.
+- 배포: 이 폴더 안 파일 5개(index.html, style.css, words.js, app.js, README.txt)를 GitHub 저장소에 덮어쓰고 Commit changes를 누르세요.
