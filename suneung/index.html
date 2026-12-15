@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수능 단어 번개 | 한글 뜻 보고 영어단어 빨리 찾기 게임</title>
+<meta name="description" content="한글 뜻을 보고 네 개의 영어 단어 중 정답을 빠르게 고르는 수능 영어단어 스피드 퀴즈. 목숨 3개, 줄어드는 타이머, 콤보! 2,400개 단어를 난이도 순서로 익히고 오늘의 챌린지 랭킹에 도전하세요. 무료.">
+<meta name="keywords" content="수능 영어단어, 영어단어 게임, 영어단어 퀴즈, 수능 단어 암기, 영어 단어 외우기, 단어 테스트, 모의고사 영단어">
+<meta property="og:title" content="수능 단어 번개 | 영어단어 스피드 퀴즈">
+<meta property="og:description" content="한글 뜻 보고 영어단어를 4개 중에 빨리 고르세요. 몇 단계까지 갈 수 있을까요?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinvvooindia.github.io/suneung/">
+<link rel="canonical" href="https://jinvvooindia.github.io/suneung/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="vignette" aria-hidden="true"></div>
+<main id="app">
+
+  <section id="menu" class="screen">
+    <div class="logo" aria-hidden="true"><span>A</span><span>→</span><span>가</span><span class="odd">⚡</span></div>
+    <h1>수능 단어 번개</h1>
+    <p class="sub">한글 뜻을 보고<br><b>영어 단어를 빠르게 찾으세요.</b></p>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnChallenge" type="button"><span>도전 모드</span><small>목숨 3개 · 줄어드는 시간 · 콤보</small></button>
+      <button class="btn daily" id="btnDaily" type="button"><span>오늘의 챌린지</span><small id="dailyDate">모두가 오늘 같은 문제</small></button>
+      <button class="btn rankbtn" id="btnRank" type="button"><span>🏆 오늘의 랭킹</span><small>오늘의 챌린지 상위 기록 보기</small></button>
+      <button class="btn calm" id="btnPractice" type="button"><span>연습 모드</span><small>시간 제한 없이 편하게</small></button>
+    </div>
+    <div class="records" id="records"></div>
+    <details class="how">
+      <summary>게임 방법</summary>
+      <ul>
+        <li>화면에 <b>한글 뜻</b>이 나오면, 네 개의 영어 단어 중 맞는 것을 눌러요. (PC는 1~4 키)</li>
+        <li>맞히면 단어와 뜻이 크게 나오고 다음 문제로 넘어가요.</li>
+        <li>틀리거나 시간이 끝나면 목숨이 하나 깨져요. 정답은 바로 알려 줘요.</li>
+        <li>단계가 오를수록 어려운 단어와 짧은 시간이 나와요. 10단계마다 점수 2배의 <b>보스 단계</b>!</li>
+        <li>게임이 끝나면 틀린 단어를 복습할 수 있어요.</li>
+      </ul>
+    </details>
+    <button class="soundbtn" id="soundBtn" type="button" aria-pressed="true">🔊 소리 켜짐</button>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-l"><span class="lbl">단계</span><b id="hStage">1</b></div>
+      <div class="hud-m"><span class="lbl">점수</span><b id="hScore">0</b></div>
+      <div class="hud-r"><span id="hLives" aria-label="목숨"></span></div>
+    </div>
+    <div class="timer" id="timer"><i id="timerBar"></i><span id="timerNum"></span></div>
+    <div class="combo" id="combo" aria-live="polite"></div>
+    <div class="qcard" id="qcard">
+      <div class="q-main" id="qMain"><span class="q-lbl" id="qLbl">이 뜻의 영어 단어는?</span><div class="q-mean" id="qMean"></div></div>
+      <div class="q-reveal" id="qReveal" hidden></div>
+    </div>
+    <div class="choices" id="choices" role="group" aria-label="영어 단어 보기"></div>
+    <div class="banner" id="banner" hidden></div>
+    <button class="quit" id="quitBtn" type="button">그만하기</button>
+  </section>
+
+  <section id="over" class="screen" hidden>
+    <h2 id="oTitle">게임 오버</h2>
+    <p class="big"><b id="oStage">0</b><span>단계</span></p>
+    <p class="score"><b id="oScore">0</b>점 <em id="oNew" hidden>NEW BEST!</em></p>
+    <p class="meta" id="oMeta"></p>
+    <div class="missed" id="missedBox" hidden><h3>틀린 단어 복습</h3><ul id="missedList"></ul></div>
+    <div class="rankbox" id="rankBox" hidden>
+      <label for="nick">랭킹에 올릴 닉네임 (최대 12자)</label>
+      <div class="nickrow"><input id="nick" maxlength="12" autocomplete="off" placeholder="닉네임" inputmode="text"><button class="btn hot small" id="btnSubmit" type="button">등록</button></div>
+      <p class="rankmsg" id="rankMsg"></p>
+    </div>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnShare" type="button"><span>결과 공유하기</span><small id="shareHint">문구와 링크가 복사돼요</small></button>
+      <button class="btn daily" id="btnRankOver" type="button" hidden><span>🏆 랭킹 보기</span></button>
+      <button class="btn calm" id="btnRetry" type="button"><span>다시 도전</span></button>
+      <button class="btn ghost" id="btnMenu" type="button"><span>처음으로</span></button>
+    </div>
+  </section>
+
+  <section id="rank" class="screen" hidden>
+    <h2 class="rank-title">🏆 오늘의 챌린지 랭킹</h2>
+    <div class="tabs"><button type="button" class="tab" id="tabToday" aria-pressed="true">오늘</button><button type="button" class="tab" id="tabYesterday" aria-pressed="false">어제</button></div>
+    <p class="rank-sub" id="rankSub"></p>
+    <ol class="rank-list" id="rankList"></ol>
+    <div class="menu-btns"><button class="btn daily" id="btnRankPlay" type="button"><span>오늘의 챌린지 도전</span></button><button class="btn ghost" id="btnRankBack" type="button"><span>처음으로</span></button></div>
+  </section>
+</main>
+
+<div id="home" class="home">
+  <section class="ad-slot ad-728" aria-label="광고 영역">
+    <script>
+    if (window.innerWidth >= 768) {
+      document.write('<scr' + 'ipt>atOptions = {\'key\' : \'12bf72cc78b828f94133d421df6ad411\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</scr' + 'ipt>');
+      document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/12bf72cc78b828f94133d421df6ad411"></scr' + 'ipt>');
+    }
+    </script>
+  </section>
+
+  <section class="info">
+    <h2>수능 단어 번개란?</h2>
+    <p>한글 뜻을 보고 <b>네 개의 영어 단어 중 정답을 가장 빠르게 고르는</b> 영어단어 스피드 퀴즈예요. 기초 단어에서 시작해서 단계가 오를수록 수능 고난도 수준의 단어가 나오고, 보기 선택 시간은 점점 짧아져요.</p>
+    <p>맞힐 때마다 영어 단어, 한글 발음, 뜻이 큼직하게 보여서 자연스럽게 눈에 익어요. 틀린 단어는 게임이 끝난 뒤 한꺼번에 복습할 수 있어요. 쉬는 시간이나 이동 중에 짧게 즐기면서 단어 실력을 올려 보세요.</p>
+
+    <h2>세 가지 모드</h2>
+    <div class="cards">
+      <div class="card"><b>🔥 도전 모드</b><p>목숨 3개, 줄어드는 제한 시간, 연속 정답 콤보. 시간이 얼마 안 남으면 화면이 빨갛게 변해요.</p></div>
+      <div class="card"><b>📅 오늘의 챌린지</b><p>날짜마다 모두에게 같은 순서로 문제가 나와요. 닉네임으로 랭킹에 도전해 보세요.</p></div>
+      <div class="card"><b>🌱 연습 모드</b><p>시간도 목숨도 없이 편하게 단어를 익혀요. 처음 하는 분께 추천해요.</p></div>
+    </div>
+
+    <h2>영어단어 잘 외우는 팁</h2>
+    <ul>
+      <li>영어를 한글로 옮기는 것보다 <b>뜻을 보고 영어를 떠올리는 연습</b>이 시험에서 훨씬 도움이 돼요.</li>
+      <li>보기를 읽기 전에 뜻만 보고 먼저 단어를 떠올려 보세요. 그다음 보기에서 확인하면 기억이 더 단단해져요.</li>
+      <li>틀린 단어는 소리 내어 한 번 읽어 보세요. 발음과 같이 외우면 듣기 문제에도 도움이 돼요.</li>
+      <li>하루에 길게 하는 것보다 <b>짧게 자주</b> 하는 게 오래 기억에 남아요.</li>
+      <li>비슷하게 생긴 단어는 철자를 끝까지 확인하는 습관을 들이세요.</li>
+    </ul>
+  </section>
+
+  <section class="ad-slot ad-300" aria-label="광고 영역">
+    <script>
+      atOptions = {'key' : '3cf745e7faa978e3a4838e7cc54a0d48','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/3cf745e7faa978e3a4838e7cc54a0d48"></script>
+  </section>
+
+  <section class="info">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>수능 영어단어를 어떻게 외우면 좋나요?</summary><p>뜻을 보고 단어를 떠올리는 연습을 반복하는 게 효과적이에요. 이 게임은 한글 뜻을 보고 영어 단어를 고르는 방식이라 단어를 눈으로만 보는 것보다 기억에 오래 남아요.</p></details><details><summary>단어는 어디까지 나오나요?</summary><p>기초 단어부터 수능 고난도 수준까지 2,400개가 난이도 순서로 나와요. 단계가 올라갈수록 어려운 단어가 나와요. 공식 수능 필수 단어장이 아니라 난이도를 기준으로 직접 고른 단어예요.</p></details><details><summary>틀린 단어는 어떻게 복습해요?</summary><p>게임이 끝나면 틀리거나 시간을 놓친 단어가 뜻과 함께 정리돼서 보여요. 한 번 더 눈에 익히고 다시 도전해 보세요.</p></details><details><summary>오늘의 챌린지는 뭔가요?</summary><p>날짜마다 모두에게 같은 순서로 문제가 나오는 모드예요. 점수를 닉네임으로 랭킹에 올려서 다른 사람과 겨룰 수 있어요.</p></details><details><summary>무료인가요? 가입이 필요한가요?</summary><p>무료이고 가입도 필요 없어요. 최고 기록은 내 기기에 저장되고, 랭킹은 직접 등록할 때만 서버에 올라가요.</p></details><details><summary>PC에서 키보드로도 할 수 있나요?</summary><p>네. 1, 2, 3, 4 숫자 키로 보기를 고를 수 있어요.</p></details></div>
+
+    <h2>다른 사이트도 놀러 오세요</h2>
+    <div class="cards">
+      <a class="card link" href="../"><b>📘 하루영어 20</b><p>하루 20개씩 120일, 한글 발음과 소리로 익히는 영어 단어</p></a>
+      <a class="card link" href="../math/"><b>➗ 오늘의 수학</b><p>매일 새로 만드는 초등 1~6학년 연산 문제지, 정답 QR 제공</p></a>
+      <a class="card link" href="../odd/"><b>👀 다른 하나 찾기</b><p>똑같아 보이는 그림 속 딱 하나 다른 것 찾기 게임</p></a>
+    </div>
+  </section>
+
+  <footer class="home-foot">
+    <p><a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></p>
+    <small>© 2026 수능 단어 번개</small>
+  </footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "수능 영어단어를 어떻게 외우면 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "뜻을 보고 단어를 떠올리는 연습을 반복하는 게 효과적이에요. 이 게임은 한글 뜻을 보고 영어 단어를 고르는 방식이라 단어를 눈으로만 보는 것보다 기억에 오래 남아요."}}, {"@type": "Question", "name": "단어는 어디까지 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "기초 단어부터 수능 고난도 수준까지 2,400개가 난이도 순서로 나와요. 단계가 올라갈수록 어려운 단어가 나와요. 공식 수능 필수 단어장이 아니라 난이도를 기준으로 직접 고른 단어예요."}}, {"@type": "Question", "name": "틀린 단어는 어떻게 복습해요?", "acceptedAnswer": {"@type": "Answer", "text": "게임이 끝나면 틀리거나 시간을 놓친 단어가 뜻과 함께 정리돼서 보여요. 한 번 더 눈에 익히고 다시 도전해 보세요."}}, {"@type": "Question", "name": "오늘의 챌린지는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "날짜마다 모두에게 같은 순서로 문제가 나오는 모드예요. 점수를 닉네임으로 랭킹에 올려서 다른 사람과 겨룰 수 있어요."}}, {"@type": "Question", "name": "무료인가요? 가입이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "무료이고 가입도 필요 없어요. 최고 기록은 내 기기에 저장되고, 랭킹은 직접 등록할 때만 서버에 올라가요."}}, {"@type": "Question", "name": "PC에서 키보드로도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1, 2, 3, 4 숫자 키로 보기를 고를 수 있어요."}}]}</script>
+<noscript><p style="color:#fff;text-align:center;padding:30px">게임을 하려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="vocab.js"></script>
+<script src="rank.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
