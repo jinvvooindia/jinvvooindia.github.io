@@ -104,3 +104,17 @@ footer small{font-size:10px;color:#a0a7b2}
 .doc-page a,footer p a{color:#3b5bdb}
 .doc-date{color:#7f8998!important;font-size:14px}
 @media(max-width:700px){.doc-page{padding:40px 16px 60px}.doc-page h1{font-size:28px}}
+
+.day-page{max-width:900px}
+.table-wrap{overflow-x:auto;margin:20px 0 10px;border:1px solid #e6e9f0;border-radius:12px}
+.day-table{width:100%;border-collapse:collapse;font-size:16px}
+.day-table th,.day-table td{padding:12px 14px;text-align:left;border-bottom:1px solid #eef0f5;vertical-align:middle}
+.day-table th{background:#f6f8fc;font-size:13px;color:#5a6577}
+.day-table tr:last-child td{border-bottom:0}
+.w-no{color:#a0a7b4;width:44px}.w-en{font-weight:700;font-size:18px}.w-sp{width:52px}
+.day-table .stress{color:#e03131;font-weight:700}
+.day-navigation{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0}
+.day-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:18px}
+.day-links a{display:block;text-align:center;padding:9px 4px;border:1px solid #e1e5ee;border-radius:8px;font-size:14px;color:#3a4252;text-decoration:none}
+.day-links a:hover{background:#eef2ff;border-color:#b6c2f5}
+@media(max-width:700px){.day-table{font-size:14px}.day-table th,.day-table td{padding:10px 8px}.w-en{font-size:16px}.w-no{display:none}.day-table th:first-child{display:none}}

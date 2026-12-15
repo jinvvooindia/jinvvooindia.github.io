@@ -954,96 +954,6 @@ window.VOCABULARY_DATA = {
       "words": [
         {"word": "breathe", "pronunciation": "브리드", "meaning": "숨 쉬다", "stressPart": 1},
         {"word": "instrument", "pronunciation": "인-스트러-먼트", "meaning": "악기, 도구", "stressPart": 1},
-        {"word": "tape", "pronunciation": "테이프", "meaning": "테이프, 녹음하다", "stressPart": 1},
-        {"word": "tissue", "pronunciation": "티-슈", "meaning": "조직, 화장지", "stressPart": 1},
-        {"word": "sauce", "pronunciation": "소스", "meaning": "소스", "stressPart": 1},
-        {"word": "nail", "pronunciation": "네일", "meaning": "못, 손톱", "stressPart": 1},
-        {"word": "taxi", "pronunciation": "택-시", "meaning": "택시", "stressPart": 1},
-        {"word": "carpet", "pronunciation": "카-핏", "meaning": "카펫", "stressPart": 1},
-        {"word": "soap", "pronunciation": "솝", "meaning": "비누", "stressPart": 1},
-        {"word": "jewelry", "pronunciation": "주-얼-리", "meaning": "보석류", "stressPart": 1},
-        {"word": "belly", "pronunciation": "벨-리", "meaning": "배, 복부", "stressPart": 1},
-        {"word": "lung", "pronunciation": "렁", "meaning": "폐", "stressPart": 1},
-        {"word": "pine", "pronunciation": "파인", "meaning": "소나무", "stressPart": 1},
-        {"word": "beard", "pronunciation": "비어드", "meaning": "턱수염", "stressPart": 1},
-        {"word": "oven", "pronunciation": "어-븐", "meaning": "오븐", "stressPart": 1},
-        {"word": "pill", "pronunciation": "필", "meaning": "알약", "stressPart": 1},
-        {"word": "ranch", "pronunciation": "랜치", "meaning": "목장", "stressPart": 1},
-        {"word": "trunk", "pronunciation": "트렁크", "meaning": "나무 줄기, 여행용 큰 가방, 코끼리 코", "stressPart": 1},
-        {"word": "vitamin", "pronunciation": "바이-터-민", "meaning": "비타민", "stressPart": 1},
-        {"word": "wheat", "pronunciation": "위트", "meaning": "밀", "stressPart": 1}
-      ]
-    },
-    {
-      "day": 37,
-      "title": "하루 영어단어 DAY 37",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
-        {"word": "chin", "pronunciation": "친", "meaning": "턱", "stressPart": 1},
-        {"word": "cottage", "pronunciation": "카-티지", "meaning": "시골집, 작은 별장", "stressPart": 1},
-        {"word": "lottery", "pronunciation": "라-터-리", "meaning": "복권, 추첨", "stressPart": 1},
-        {"word": "puppy", "pronunciation": "퍼-피", "meaning": "강아지", "stressPart": 1},
-        {"word": "barn", "pronunciation": "반", "meaning": "헛간", "stressPart": 1},
-        {"word": "towel", "pronunciation": "타-월", "meaning": "수건", "stressPart": 1},
-        {"word": "sleeve", "pronunciation": "슬리브", "meaning": "소매", "stressPart": 1},
-        {"word": "candle", "pronunciation": "캔-들", "meaning": "양초", "stressPart": 1},
-        {"word": "coconut", "pronunciation": "코-코-넛", "meaning": "코코넛", "stressPart": 1},
-        {"word": "roommate", "pronunciation": "룸-메이트", "meaning": "룸메이트", "stressPart": 1},
-        {"word": "sofa", "pronunciation": "소-파", "meaning": "소파", "stressPart": 1},
-        {"word": "dinosaur", "pronunciation": "다이-너-소어", "meaning": "공룡", "stressPart": 1},
-        {"word": "peach", "pronunciation": "피치", "meaning": "복숭아", "stressPart": 1},
-        {"word": "worm", "pronunciation": "웜", "meaning": "벌레", "stressPart": 1},
-        {"word": "crab", "pronunciation": "크랩", "meaning": "게", "stressPart": 1},
-        {"word": "notebook", "pronunciation": "노트-북", "meaning": "공책, 노트북", "stressPart": 1},
-        {"word": "rainy", "pronunciation": "레이-니", "meaning": "비 오는", "stressPart": 1},
-        {"word": "hose", "pronunciation": "호즈", "meaning": "호스", "stressPart": 1},
-        {"word": "magnet", "pronunciation": "맥-넷", "meaning": "자석", "stressPart": 1},
-        {"word": "crisp", "pronunciation": "크리스프", "meaning": "바삭한, 상쾌한", "stressPart": 1}
-      ]
-    },
-    {
-      "day": 38,
-      "title": "하루 영어단어 DAY 38",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
-        {"word": "juicy", "pronunciation": "주-시", "meaning": "즙이 많은", "stressPart": 1},
-        {"word": "lipstick", "pronunciation": "립-스틱", "meaning": "립스틱", "stressPart": 1},
-        {"word": "mustard", "pronunciation": "머-스터드", "meaning": "겨자", "stressPart": 1},
-        {"word": "wallpaper", "pronunciation": "월-페이-퍼", "meaning": "벽지", "stressPart": 1},
-        {"word": "sleepy", "pronunciation": "슬리-피", "meaning": "졸린", "stressPart": 1},
-        {"word": "dusty", "pronunciation": "더-스티", "meaning": "먼지투성이의", "stressPart": 1},
-        {"word": "snail", "pronunciation": "스네일", "meaning": "달팽이", "stressPart": 1},
-        {"word": "fashionable", "pronunciation": "패-셔-너-블", "meaning": "유행하는", "stressPart": 1},
-        {"word": "comet", "pronunciation": "카-밋", "meaning": "혜성", "stressPart": 1},
-        {"word": "pest", "pronunciation": "페스트", "meaning": "해충", "stressPart": 1},
-        {"word": "edible", "pronunciation": "에-더-블", "meaning": "먹을 수 있는", "stressPart": 1},
-        {"word": "gigantic", "pronunciation": "자이-갠-틱", "meaning": "거대한", "stressPart": 2},
-        {"word": "lyric", "pronunciation": "리-릭", "meaning": "가사, 서정적인", "stressPart": 1},
-        {"word": "mushroom", "pronunciation": "머쉬-룸", "meaning": "버섯", "stressPart": 1},
-        {"word": "blossom", "pronunciation": "블라-섬", "meaning": "꽃, 꽃이 피다", "stressPart": 1},
-        {"word": "damp", "pronunciation": "댐프", "meaning": "축축한", "stressPart": 1},
-        {"word": "donkey", "pronunciation": "덩-키", "meaning": "당나귀", "stressPart": 1},
-        {"word": "furnace", "pronunciation": "퍼-니스", "meaning": "용광로, 난로", "stressPart": 1},
-        {"word": "gale", "pronunciation": "게일", "meaning": "강풍", "stressPart": 1},
-        {"word": "gorilla", "pronunciation": "거-릴-러", "meaning": "고릴라", "stressPart": 2}
-      ]
-    },
-    {
-      "day": 39,
-      "title": "하루 영어단어 DAY 39",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
-        {"word": "mascot", "pronunciation": "매스-캇", "meaning": "마스코트", "stressPart": 1},
-        {"word": "cellar", "pronunciation": "셀-러", "meaning": "지하 저장고", "stressPart": 1},
-        {"word": "cheerful", "pronunciation": "치어-펄", "meaning": "명랑한, 쾌활한", "stressPart": 1},
-        {"word": "emerald", "pronunciation": "에-머-럴드", "meaning": "에메랄드", "stressPart": 1},
-        {"word": "granddaughter", "pronunciation": "그랜드-도-터", "meaning": "손녀", "stressPart": 1},
-        {"word": "humorous", "pronunciation": "휴-머-러스", "meaning": "유머러스한", "stressPart": 1},
-        {"word": "yarn", "pronunciation": "얀", "meaning": "실, 이야기", "stressPart": 1},
-        {"word": "citrus", "pronunciation": "시-트러스", "meaning": "감귤류", "stressPart": 1},
-        {"word": "handwriting", "pronunciation": "핸드-라이-팅", "meaning": "필체", "stressPart": 1},
-        {"word": "orchard", "pronunciation": "오-처드", "meaning": "과수원", "stressPart": 1},
-        {"word": "calculator", "pronunciation": "캘-큘-레이-터", "meaning": "계산기", "stressPart": 1},
         {"word": "anxiety", "pronunciation": "앵-자이-어-티", "meaning": "불안, 걱정", "stressPart": 2},
         {"word": "curious", "pronunciation": "큐-리-어스", "meaning": "호기심 많은", "stressPart": 1},
         {"word": "innocent", "pronunciation": "이-노-슨트", "meaning": "무고한, 순진한", "stressPart": 1},
@@ -1052,14 +962,7 @@ window.VOCABULARY_DATA = {
         {"word": "unusual", "pronunciation": "언-유-주-얼", "meaning": "특이한", "stressPart": 2},
         {"word": "arrangement", "pronunciation": "어-레인지-먼트", "meaning": "배열, 준비, 합의", "stressPart": 2},
         {"word": "emperor", "pronunciation": "엠-퍼-러", "meaning": "황제", "stressPart": 1},
-        {"word": "mercy", "pronunciation": "머-시", "meaning": "자비", "stressPart": 1}
-      ]
-    },
-    {
-      "day": 40,
-      "title": "하루 영어단어 DAY 40",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
+        {"word": "mercy", "pronunciation": "머-시", "meaning": "자비", "stressPart": 1},
         {"word": "pipe", "pronunciation": "파이프", "meaning": "관, 파이프", "stressPart": 1},
         {"word": "rude", "pronunciation": "루드", "meaning": "무례한", "stressPart": 1},
         {"word": "shelter", "pronunciation": "셸-터", "meaning": "피난처, 보호하다", "stressPart": 1},
@@ -1068,7 +971,14 @@ window.VOCABULARY_DATA = {
         {"word": "lonely", "pronunciation": "론-리", "meaning": "외로운", "stressPart": 1},
         {"word": "poem", "pronunciation": "포-엠", "meaning": "시", "stressPart": 1},
         {"word": "inquiry", "pronunciation": "인-콰이-어-리", "meaning": "문의, 조사", "stressPart": 2},
-        {"word": "guarantee", "pronunciation": "개-런-티", "meaning": "보장하다, 보증", "stressPart": 3},
+        {"word": "guarantee", "pronunciation": "개-런-티", "meaning": "보장하다, 보증", "stressPart": 3}
+      ]
+    },
+    {
+      "day": 37,
+      "title": "하루 영어단어 DAY 37",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
         {"word": "passion", "pronunciation": "패-션", "meaning": "열정", "stressPart": 1},
         {"word": "ideal", "pronunciation": "아이-디-얼", "meaning": "이상적인, 이상", "stressPart": 2},
         {"word": "artificial", "pronunciation": "아-티-피-셜", "meaning": "인공의, 인위적인", "stressPart": 3},
@@ -1079,24 +989,23 @@ window.VOCABULARY_DATA = {
         {"word": "naval", "pronunciation": "네이-벌", "meaning": "해군의", "stressPart": 1},
         {"word": "noble", "pronunciation": "노-블", "meaning": "고귀한, 귀족", "stressPart": 1},
         {"word": "relate", "pronunciation": "리-레이트", "meaning": "관련시키다, 이야기하다", "stressPart": 2},
-        {"word": "tunnel", "pronunciation": "터-널", "meaning": "터널", "stressPart": 1}
-      ]
-    },
-    {
-      "day": 41,
-      "title": "하루 영어단어 DAY 41",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
+        {"word": "tunnel", "pronunciation": "터-널", "meaning": "터널", "stressPart": 1},
         {"word": "gather", "pronunciation": "개-더", "meaning": "모으다", "stressPart": 1},
         {"word": "habit", "pronunciation": "해-빗", "meaning": "습관", "stressPart": 1},
-        {"word": "kettle", "pronunciation": "케-틀", "meaning": "주전자", "stressPart": 1},
         {"word": "asset", "pronunciation": "애-셋", "meaning": "자산, 장점", "stressPart": 1},
         {"word": "burden", "pronunciation": "버-든", "meaning": "부담, 짐", "stressPart": 1},
         {"word": "civilian", "pronunciation": "시-빌-리언", "meaning": "민간인", "stressPart": 2},
         {"word": "complain", "pronunciation": "컴-플레인", "meaning": "불평하다", "stressPart": 2},
         {"word": "dominant", "pronunciation": "다-미-넌트", "meaning": "지배적인, 우세한", "stressPart": 1},
         {"word": "expense", "pronunciation": "익스-펜스", "meaning": "비용", "stressPart": 2},
-        {"word": "instantly", "pronunciation": "인-스턴트-리", "meaning": "즉시", "stressPart": 1},
+        {"word": "instantly", "pronunciation": "인-스턴트-리", "meaning": "즉시", "stressPart": 1}
+      ]
+    },
+    {
+      "day": 38,
+      "title": "하루 영어단어 DAY 38",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
         {"word": "palm", "pronunciation": "팜", "meaning": "손바닥, 야자나무", "stressPart": 1},
         {"word": "reception", "pronunciation": "리-셉-션", "meaning": "환영회, 접수처", "stressPart": 2},
         {"word": "serial", "pronunciation": "시-리-얼", "meaning": "연속의, 연재물", "stressPart": 1},
@@ -1106,14 +1015,7 @@ window.VOCABULARY_DATA = {
         {"word": "welfare", "pronunciation": "웰-페어", "meaning": "복지", "stressPart": 1},
         {"word": "architecture", "pronunciation": "아-키-텍-처", "meaning": "건축, 건축 양식", "stressPart": 1},
         {"word": "assist", "pronunciation": "어-시스트", "meaning": "돕다, 지원하다", "stressPart": 2},
-        {"word": "capture", "pronunciation": "캡-처", "meaning": "붙잡다, 포착하다", "stressPart": 1}
-      ]
-    },
-    {
-      "day": 42,
-      "title": "하루 영어단어 DAY 42",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
+        {"word": "capture", "pronunciation": "캡-처", "meaning": "붙잡다, 포착하다", "stressPart": 1},
         {"word": "efficient", "pronunciation": "이-피-션트", "meaning": "효율적인", "stressPart": 2},
         {"word": "odd", "pronunciation": "아드", "meaning": "이상한, 홀수의", "stressPart": 1},
         {"word": "participate", "pronunciation": "파-티-서-페이트", "meaning": "참가하다", "stressPart": 2},
@@ -1123,7 +1025,14 @@ window.VOCABULARY_DATA = {
         {"word": "delete", "pronunciation": "디-리트", "meaning": "삭제하다", "stressPart": 2},
         {"word": "fluid", "pronunciation": "플루-이드", "meaning": "유체, 유동적인", "stressPart": 1},
         {"word": "integration", "pronunciation": "인-티-그레이-션", "meaning": "통합", "stressPart": 3},
-        {"word": "lightning", "pronunciation": "라이트-닝", "meaning": "번개", "stressPart": 1},
+        {"word": "lightning", "pronunciation": "라이트-닝", "meaning": "번개", "stressPart": 1}
+      ]
+    },
+    {
+      "day": 39,
+      "title": "하루 영어단어 DAY 39",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
         {"word": "nasty", "pronunciation": "내-스티", "meaning": "불쾌한, 심술궂은", "stressPart": 1},
         {"word": "safely", "pronunciation": "세이프-리", "meaning": "안전하게", "stressPart": 1},
         {"word": "tension", "pronunciation": "텐-션", "meaning": "긴장, 팽팽함", "stressPart": 1},
@@ -1133,14 +1042,7 @@ window.VOCABULARY_DATA = {
         {"word": "aspect", "pronunciation": "애-스펙트", "meaning": "측면, 양상", "stressPart": 1},
         {"word": "dramatic", "pronunciation": "드러-매-틱", "meaning": "극적인", "stressPart": 2},
         {"word": "minority", "pronunciation": "머-노-러-티", "meaning": "소수", "stressPart": 2},
-        {"word": "priority", "pronunciation": "프라이-오-러-티", "meaning": "우선순위", "stressPart": 2}
-      ]
-    },
-    {
-      "day": 43,
-      "title": "하루 영어단어 DAY 43",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
+        {"word": "priority", "pronunciation": "프라이-오-러-티", "meaning": "우선순위", "stressPart": 2},
         {"word": "whereas", "pronunciation": "웨어-래즈", "meaning": "반면에", "stressPart": 2},
         {"word": "clinic", "pronunciation": "클리-닉", "meaning": "진료소, 병원", "stressPart": 1},
         {"word": "creator", "pronunciation": "크리-에이-터", "meaning": "창조자, 제작자", "stressPart": 2},
@@ -1150,7 +1052,14 @@ window.VOCABULARY_DATA = {
         {"word": "repeatedly", "pronunciation": "리-피-티드-리", "meaning": "반복해서", "stressPart": 2},
         {"word": "skip", "pronunciation": "스킵", "meaning": "건너뛰다", "stressPart": 1},
         {"word": "wealthy", "pronunciation": "웰-씨", "meaning": "부유한", "stressPart": 1},
-        {"word": "confirm", "pronunciation": "컨-펌", "meaning": "확인하다", "stressPart": 2},
+        {"word": "confirm", "pronunciation": "컨-펌", "meaning": "확인하다", "stressPart": 2}
+      ]
+    },
+    {
+      "day": 40,
+      "title": "하루 영어단어 DAY 40",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
         {"word": "decline", "pronunciation": "디-클라인", "meaning": "감소하다, 거절하다", "stressPart": 2},
         {"word": "delay", "pronunciation": "디-레이", "meaning": "지연시키다, 지연", "stressPart": 2},
         {"word": "recall", "pronunciation": "리-콜", "meaning": "기억해 내다, 회수", "stressPart": 1},
@@ -1160,25 +1069,24 @@ window.VOCABULARY_DATA = {
         {"word": "implement", "pronunciation": "임-플리-멘트", "meaning": "실행하다, 도구", "stressPart": 1},
         {"word": "mentally", "pronunciation": "멘-틀-리", "meaning": "정신적으로", "stressPart": 1},
         {"word": "patch", "pronunciation": "패치", "meaning": "조각, 수선하다", "stressPart": 1},
-        {"word": "wireless", "pronunciation": "와이어-리스", "meaning": "무선의", "stressPart": 1}
-      ]
-    },
-    {
-      "day": 44,
-      "title": "하루 영어단어 DAY 44",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
+        {"word": "wireless", "pronunciation": "와이어-리스", "meaning": "무선의", "stressPart": 1},
         {"word": "pollution", "pronunciation": "펄-루-션", "meaning": "오염", "stressPart": 2},
         {"word": "wrap", "pronunciation": "랩", "meaning": "싸다", "stressPart": 1},
         {"word": "solely", "pronunciation": "솔-리", "meaning": "오로지, 단독으로", "stressPart": 1},
-        {"word": "canoe", "pronunciation": "커-누", "meaning": "카누", "stressPart": 2},
         {"word": "blade", "pronunciation": "블레이드", "meaning": "칼날, 날", "stressPart": 1},
         {"word": "cargo", "pronunciation": "카-고", "meaning": "화물", "stressPart": 1},
         {"word": "commentary", "pronunciation": "카-먼-테-리", "meaning": "논평, 해설", "stressPart": 1},
         {"word": "destiny", "pronunciation": "데스-티-니", "meaning": "운명", "stressPart": 1},
         {"word": "excitement", "pronunciation": "익-사이트-먼트", "meaning": "흥분, 신나는 일", "stressPart": 2},
         {"word": "nerve", "pronunciation": "너브", "meaning": "신경, 용기", "stressPart": 1},
-        {"word": "practically", "pronunciation": "프랙-티-컬-리", "meaning": "사실상, 실제로", "stressPart": 1},
+        {"word": "practically", "pronunciation": "프랙-티-컬-리", "meaning": "사실상, 실제로", "stressPart": 1}
+      ]
+    },
+    {
+      "day": 41,
+      "title": "하루 영어단어 DAY 41",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
         {"word": "raid", "pronunciation": "레이드", "meaning": "급습, 습격하다", "stressPart": 1},
         {"word": "scenario", "pronunciation": "시-내-리-오", "meaning": "시나리오, 상황", "stressPart": 2},
         {"word": "weakness", "pronunciation": "위크-니스", "meaning": "약점, 약함", "stressPart": 1},
@@ -1187,14 +1095,7 @@ window.VOCABULARY_DATA = {
         {"word": "citizen", "pronunciation": "시-티-전", "meaning": "시민", "stressPart": 1},
         {"word": "disaster", "pronunciation": "디-재-스터", "meaning": "재난, 참사", "stressPart": 2},
         {"word": "reflect", "pronunciation": "리-플렉트", "meaning": "반영하다, 숙고하다", "stressPart": 2},
-        {"word": "refuse", "pronunciation": "리-퓨즈", "meaning": "거절하다", "stressPart": 2}
-      ]
-    },
-    {
-      "day": 45,
-      "title": "하루 영어단어 DAY 45",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
+        {"word": "refuse", "pronunciation": "리-퓨즈", "meaning": "거절하다", "stressPart": 2},
         {"word": "subsequent", "pronunciation": "섭-서-퀀트", "meaning": "그 다음의", "stressPart": 1},
         {"word": "visible", "pronunciation": "비-저-블", "meaning": "눈에 보이는", "stressPart": 1},
         {"word": "connect", "pronunciation": "커-넥트", "meaning": "연결하다", "stressPart": 2},
@@ -1205,7 +1106,14 @@ window.VOCABULARY_DATA = {
         {"word": "acknowledge", "pronunciation": "액-날-리지", "meaning": "인정하다, 감사를 표하다", "stressPart": 2},
         {"word": "assignment", "pronunciation": "어-사인-먼트", "meaning": "과제, 임무", "stressPart": 2},
         {"word": "chill", "pronunciation": "칠", "meaning": "냉기, 오한", "stressPart": 1},
-        {"word": "collapse", "pronunciation": "컬-랩스", "meaning": "붕괴하다", "stressPart": 2},
+        {"word": "collapse", "pronunciation": "컬-랩스", "meaning": "붕괴하다", "stressPart": 2}
+      ]
+    },
+    {
+      "day": 42,
+      "title": "하루 영어단어 DAY 42",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
         {"word": "costume", "pronunciation": "카-스튬", "meaning": "의상, 분장", "stressPart": 2},
         {"word": "metropolitan", "pronunciation": "메-트로-팔-리-턴", "meaning": "대도시의", "stressPart": 3},
         {"word": "perception", "pronunciation": "퍼-셉-션", "meaning": "인식, 지각", "stressPart": 2},
@@ -1213,17 +1121,6 @@ window.VOCABULARY_DATA = {
         {"word": "runner", "pronunciation": "러-너", "meaning": "달리는 사람, 주자", "stressPart": 1},
         {"word": "tropical", "pronunciation": "트라-피-컬", "meaning": "열대의", "stressPart": 1},
         {"word": "garbage", "pronunciation": "가-비지", "meaning": "쓰레기", "stressPart": 1},
-        {"word": "nightly", "pronunciation": "나이트-리", "meaning": "밤마다의", "stressPart": 1},
-        {"word": "stew", "pronunciation": "스튜", "meaning": "스튜, 푹 끓이다", "stressPart": 1}
-      ]
-    },
-    {
-      "day": 46,
-      "title": "하루 영어단어 DAY 46",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
-        {"word": "teamwork", "pronunciation": "팀-워크", "meaning": "팀워크, 협동", "stressPart": 1},
-        {"word": "thorn", "pronunciation": "쏜", "meaning": "가시", "stressPart": 1},
         {"word": "genuine", "pronunciation": "젠-유-인", "meaning": "진짜의, 진심의", "stressPart": 1},
         {"word": "monitor", "pronunciation": "마-니-터", "meaning": "감시하다, 모니터", "stressPart": 1},
         {"word": "reverse", "pronunciation": "리-버스", "meaning": "반대의, 뒤집다", "stressPart": 2},
@@ -1236,19 +1133,19 @@ window.VOCABULARY_DATA = {
         {"word": "lease", "pronunciation": "리스", "meaning": "임대 계약", "stressPart": 1},
         {"word": "mysterious", "pronunciation": "미-스티-리-어스", "meaning": "신비한, 수수께끼 같은", "stressPart": 2},
         {"word": "resolve", "pronunciation": "리-졸브", "meaning": "해결하다, 결심", "stressPart": 2},
-        {"word": "substitute", "pronunciation": "섭-스티-튜트", "meaning": "대체하다, 대용품", "stressPart": 1},
+        {"word": "substitute", "pronunciation": "섭-스티-튜트", "meaning": "대체하다, 대용품", "stressPart": 1}
+      ]
+    },
+    {
+      "day": 43,
+      "title": "하루 영어단어 DAY 43",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
         {"word": "gentle", "pronunciation": "젠-틀", "meaning": "온화한", "stressPart": 1},
         {"word": "shine", "pronunciation": "샤인", "meaning": "빛나다", "stressPart": 1},
         {"word": "treasure", "pronunciation": "트레-저", "meaning": "보물", "stressPart": 1},
         {"word": "automatic", "pronunciation": "오-터-매-틱", "meaning": "자동의", "stressPart": 3},
-        {"word": "engage", "pronunciation": "인-게이지", "meaning": "참여시키다, 약혼하다", "stressPart": 2}
-      ]
-    },
-    {
-      "day": 47,
-      "title": "하루 영어단어 DAY 47",
-      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
-      "words": [
+        {"word": "engage", "pronunciation": "인-게이지", "meaning": "참여시키다, 약혼하다", "stressPart": 2},
         {"word": "logic", "pronunciation": "라-직", "meaning": "논리", "stressPart": 1},
         {"word": "regard", "pronunciation": "리-가드", "meaning": "간주하다, 관심", "stressPart": 2},
         {"word": "script", "pronunciation": "스크립트", "meaning": "대본", "stressPart": 1},
@@ -1263,26 +1160,24 @@ window.VOCABULARY_DATA = {
         {"word": "satisfaction", "pronunciation": "새-티스-팩-션", "meaning": "만족", "stressPart": 3},
         {"word": "sheriff", "pronunciation": "셰-리프", "meaning": "보안관", "stressPart": 1},
         {"word": "vocal", "pronunciation": "보-컬", "meaning": "목소리의, 발성의", "stressPart": 1},
-        {"word": "flashlight", "pronunciation": "플래쉬-라이트", "meaning": "손전등", "stressPart": 1},
-        {"word": "admission", "pronunciation": "어드-미-션", "meaning": "입장, 입학, 시인", "stressPart": 2},
-        {"word": "compromise", "pronunciation": "캄-프러-마이즈", "meaning": "타협하다", "stressPart": 1},
-        {"word": "earthquake", "pronunciation": "어스-퀘이크", "meaning": "지진", "stressPart": 1},
-        {"word": "inform", "pronunciation": "인-폼", "meaning": "알리다, 통지하다", "stressPart": 2},
-        {"word": "portfolio", "pronunciation": "포트-폴-리-오", "meaning": "포트폴리오, 작품집", "stressPart": 2}
+        {"word": "admission", "pronunciation": "어드-미-션", "meaning": "입장, 입학, 시인", "stressPart": 2}
       ]
     },
     {
-      "day": 48,
-      "title": "하루 영어단어 DAY 48",
+      "day": 44,
+      "title": "하루 영어단어 DAY 44",
       "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
+        {"word": "compromise", "pronunciation": "캄-프러-마이즈", "meaning": "타협하다", "stressPart": 1},
+        {"word": "earthquake", "pronunciation": "어스-퀘이크", "meaning": "지진", "stressPart": 1},
+        {"word": "inform", "pronunciation": "인-폼", "meaning": "알리다, 통지하다", "stressPart": 2},
+        {"word": "portfolio", "pronunciation": "포트-폴-리-오", "meaning": "포트폴리오, 작품집", "stressPart": 2},
         {"word": "quietly", "pronunciation": "콰이-엇-리", "meaning": "조용히", "stressPart": 1},
         {"word": "stake", "pronunciation": "스테이크", "meaning": "말뚝, 지분, 내기", "stressPart": 1},
         {"word": "tackle", "pronunciation": "태-클", "meaning": "씨름하다, 태클", "stressPart": 1},
         {"word": "violation", "pronunciation": "바이-얼-레이-션", "meaning": "위반", "stressPart": 3},
         {"word": "classroom", "pronunciation": "클래스-룸", "meaning": "교실", "stressPart": 1},
         {"word": "harbor", "pronunciation": "하-버", "meaning": "항구", "stressPart": 1},
-        {"word": "biscuit", "pronunciation": "비스-킷", "meaning": "비스킷", "stressPart": 1},
         {"word": "indicate", "pronunciation": "인-디-케이트", "meaning": "나타내다, 가리키다", "stressPart": 1},
         {"word": "outcome", "pronunciation": "아웃-컴", "meaning": "결과", "stressPart": 1},
         {"word": "sequence", "pronunciation": "시-퀀스", "meaning": "순서, 연속", "stressPart": 1},
@@ -1292,17 +1187,17 @@ window.VOCABULARY_DATA = {
         {"word": "aboard", "pronunciation": "어-보드", "meaning": "승선하여", "stressPart": 2},
         {"word": "addiction", "pronunciation": "어-딕-션", "meaning": "중독", "stressPart": 2},
         {"word": "buffalo", "pronunciation": "버-펄-로", "meaning": "물소, 들소", "stressPart": 1},
-        {"word": "curve", "pronunciation": "커브", "meaning": "곡선", "stressPart": 1},
-        {"word": "harsh", "pronunciation": "하쉬", "meaning": "가혹한, 거친", "stressPart": 1},
-        {"word": "install", "pronunciation": "인-스톨", "meaning": "설치하다", "stressPart": 2},
-        {"word": "inventory", "pronunciation": "인-번-토-리", "meaning": "재고, 목록", "stressPart": 3}
+        {"word": "curve", "pronunciation": "커브", "meaning": "곡선", "stressPart": 1}
       ]
     },
     {
-      "day": 49,
-      "title": "하루 영어단어 DAY 49",
+      "day": 45,
+      "title": "하루 영어단어 DAY 45",
       "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
+        {"word": "harsh", "pronunciation": "하쉬", "meaning": "가혹한, 거친", "stressPart": 1},
+        {"word": "install", "pronunciation": "인-스톨", "meaning": "설치하다", "stressPart": 2},
+        {"word": "inventory", "pronunciation": "인-번-토-리", "meaning": "재고, 목록", "stressPart": 3},
         {"word": "justify", "pronunciation": "저스-티-파이", "meaning": "정당화하다", "stressPart": 1},
         {"word": "missile", "pronunciation": "미-슬", "meaning": "미사일", "stressPart": 1},
         {"word": "organ", "pronunciation": "오-건", "meaning": "기관, 장기", "stressPart": 1},
@@ -1313,23 +1208,22 @@ window.VOCABULARY_DATA = {
         {"word": "lecture", "pronunciation": "렉-처", "meaning": "강의", "stressPart": 1},
         {"word": "pile", "pronunciation": "파일", "meaning": "더미", "stressPart": 1},
         {"word": "thunder", "pronunciation": "썬-더", "meaning": "천둥", "stressPart": 1},
-        {"word": "cupboard", "pronunciation": "커-버드", "meaning": "찬장", "stressPart": 1},
         {"word": "alert", "pronunciation": "어-러트", "meaning": "경계하는, 경보", "stressPart": 2},
         {"word": "pretend", "pronunciation": "프리-텐드", "meaning": "~인 척하다", "stressPart": 2},
         {"word": "applicable", "pronunciation": "어-플리-커-블", "meaning": "적용할 수 있는", "stressPart": 1},
         {"word": "boundary", "pronunciation": "바운-더-리", "meaning": "경계", "stressPart": 1},
         {"word": "closet", "pronunciation": "클라-짓", "meaning": "벽장, 옷장", "stressPart": 1},
         {"word": "consultant", "pronunciation": "컨-설-턴트", "meaning": "상담가, 컨설턴트", "stressPart": 2},
-        {"word": "disc", "pronunciation": "디스크", "meaning": "원반, 디스크", "stressPart": 1},
-        {"word": "guilt", "pronunciation": "길트", "meaning": "죄책감, 유죄", "stressPart": 1},
-        {"word": "keen", "pronunciation": "킨", "meaning": "열망하는, 날카로운", "stressPart": 1}
+        {"word": "disc", "pronunciation": "디스크", "meaning": "원반, 디스크", "stressPart": 1}
       ]
     },
     {
-      "day": 50,
-      "title": "하루 영어단어 DAY 50",
+      "day": 46,
+      "title": "하루 영어단어 DAY 46",
       "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
+        {"word": "guilt", "pronunciation": "길트", "meaning": "죄책감, 유죄", "stressPart": 1},
+        {"word": "keen", "pronunciation": "킨", "meaning": "열망하는, 날카로운", "stressPart": 1},
         {"word": "mere", "pronunciation": "미어", "meaning": "단지 ~에 불과한", "stressPart": 1},
         {"word": "observation", "pronunciation": "압-저-베이-션", "meaning": "관찰", "stressPart": 3},
         {"word": "profession", "pronunciation": "프러-페-션", "meaning": "직업, 전문직", "stressPart": 2},
@@ -1347,17 +1241,16 @@ window.VOCABULARY_DATA = {
         {"word": "delta", "pronunciation": "델-타", "meaning": "삼각주, 델타", "stressPart": 1},
         {"word": "eleven", "pronunciation": "일-레-븐", "meaning": "열하나", "stressPart": 2},
         {"word": "feminist", "pronunciation": "페-미-니스트", "meaning": "여성주의자", "stressPart": 1},
-        {"word": "ridge", "pronunciation": "리지", "meaning": "산등성이, 마루", "stressPart": 1},
-        {"word": "variable", "pronunciation": "베-리-어-블", "meaning": "변수, 변하기 쉬운", "stressPart": 1},
-        {"word": "divide", "pronunciation": "디-바이드", "meaning": "나누다", "stressPart": 2}
+        {"word": "ridge", "pronunciation": "리지", "meaning": "산등성이, 마루", "stressPart": 1}
       ]
     },
     {
-      "day": 51,
-      "title": "하루 영어단어 DAY 51",
-      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 47,
+      "title": "하루 영어단어 DAY 47",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "handbag", "pronunciation": "핸드-백", "meaning": "핸드백", "stressPart": 1},
+        {"word": "variable", "pronunciation": "베-리-어-블", "meaning": "변수, 변하기 쉬운", "stressPart": 1},
+        {"word": "divide", "pronunciation": "디-바이드", "meaning": "나누다", "stressPart": 2},
         {"word": "closure", "pronunciation": "클로-저", "meaning": "폐쇄, 종결", "stressPart": 1},
         {"word": "dental", "pronunciation": "덴-틀", "meaning": "치아의", "stressPart": 1},
         {"word": "generic", "pronunciation": "저-네-릭", "meaning": "일반적인, 포괄적인", "stressPart": 2},
@@ -1370,22 +1263,19 @@ window.VOCABULARY_DATA = {
         {"word": "sergeant", "pronunciation": "사-전트", "meaning": "하사관, 경사", "stressPart": 1},
         {"word": "witch", "pronunciation": "위치", "meaning": "마녀", "stressPart": 1},
         {"word": "freeze", "pronunciation": "프리즈", "meaning": "얼다", "stressPart": 1},
-        {"word": "cucumber", "pronunciation": "큐-컴-버", "meaning": "오이", "stressPart": 1},
-        {"word": "rink", "pronunciation": "링크", "meaning": "스케이트장", "stressPart": 1},
-        {"word": "windshield", "pronunciation": "윈드-실드", "meaning": "앞 유리", "stressPart": 1},
         {"word": "define", "pronunciation": "디-파인", "meaning": "정의하다", "stressPart": 2},
         {"word": "discrimination", "pronunciation": "디스-크리-미-네이-션", "meaning": "차별, 식별", "stressPart": 4},
         {"word": "dynamic", "pronunciation": "다이-내-믹", "meaning": "역동적인", "stressPart": 2},
-        {"word": "steady", "pronunciation": "스테-디", "meaning": "꾸준한, 안정된", "stressPart": 1}
+        {"word": "steady", "pronunciation": "스테-디", "meaning": "꾸준한, 안정된", "stressPart": 1},
+        {"word": "terminal", "pronunciation": "터-미-널", "meaning": "종점, 단말기", "stressPart": 1},
+        {"word": "enable", "pronunciation": "이-네이-블", "meaning": "가능하게 하다", "stressPart": 2}
       ]
     },
     {
-      "day": 52,
-      "title": "하루 영어단어 DAY 52",
-      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 48,
+      "title": "하루 영어단어 DAY 48",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "terminal", "pronunciation": "터-미-널", "meaning": "종점, 단말기", "stressPart": 1},
-        {"word": "enable", "pronunciation": "이-네이-블", "meaning": "가능하게 하다", "stressPart": 2},
         {"word": "regime", "pronunciation": "레-짐", "meaning": "정권, 체제", "stressPart": 2},
         {"word": "citizenship", "pronunciation": "시-티-전-쉽", "meaning": "시민권", "stressPart": 1},
         {"word": "declaration", "pronunciation": "데-클러-레이-션", "meaning": "선언", "stressPart": 3},
@@ -1403,16 +1293,16 @@ window.VOCABULARY_DATA = {
         {"word": "lifestyle", "pronunciation": "라이프-스타일", "meaning": "생활 방식", "stressPart": 1},
         {"word": "recover", "pronunciation": "리-커-버", "meaning": "회복하다", "stressPart": 2},
         {"word": "reliable", "pronunciation": "리-라이-어-블", "meaning": "믿을 만한", "stressPart": 2},
-        {"word": "sacrifice", "pronunciation": "새-크러-파이스", "meaning": "희생, 희생하다", "stressPart": 1}
+        {"word": "sacrifice", "pronunciation": "새-크러-파이스", "meaning": "희생, 희생하다", "stressPart": 1},
+        {"word": "advise", "pronunciation": "어드-바이즈", "meaning": "충고하다, 조언하다", "stressPart": 2},
+        {"word": "cult", "pronunciation": "컬트", "meaning": "숭배, 사이비 종교", "stressPart": 1}
       ]
     },
     {
-      "day": 53,
-      "title": "하루 영어단어 DAY 53",
-      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 49,
+      "title": "하루 영어단어 DAY 49",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "advise", "pronunciation": "어드-바이즈", "meaning": "충고하다, 조언하다", "stressPart": 2},
-        {"word": "cult", "pronunciation": "컬트", "meaning": "숭배, 사이비 종교", "stressPart": 1},
         {"word": "disagree", "pronunciation": "디-서-그리", "meaning": "동의하지 않다", "stressPart": 3},
         {"word": "governance", "pronunciation": "거-버-넌스", "meaning": "통치, 지배 구조", "stressPart": 1},
         {"word": "influential", "pronunciation": "인-플루-엔-셜", "meaning": "영향력 있는", "stressPart": 3},
@@ -1430,16 +1320,16 @@ window.VOCABULARY_DATA = {
         {"word": "approve", "pronunciation": "어-프루브", "meaning": "승인하다, 찬성하다", "stressPart": 2},
         {"word": "beneficial", "pronunciation": "베-너-피-셜", "meaning": "이로운", "stressPart": 3},
         {"word": "butler", "pronunciation": "버-틀러", "meaning": "집사", "stressPart": 1},
-        {"word": "console", "pronunciation": "컨-솔", "meaning": "위로하다, 콘솔", "stressPart": 1}
+        {"word": "console", "pronunciation": "컨-솔", "meaning": "위로하다, 콘솔", "stressPart": 1},
+        {"word": "fabulous", "pronunciation": "패-뷰-러스", "meaning": "굉장한, 멋진", "stressPart": 1},
+        {"word": "grief", "pronunciation": "그리프", "meaning": "큰 슬픔", "stressPart": 1}
       ]
     },
     {
-      "day": 54,
-      "title": "하루 영어단어 DAY 54",
-      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 50,
+      "title": "하루 영어단어 DAY 50",
+      "description": "중등 핵심 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "fabulous", "pronunciation": "패-뷰-러스", "meaning": "굉장한, 멋진", "stressPart": 1},
-        {"word": "grief", "pronunciation": "그리프", "meaning": "큰 슬픔", "stressPart": 1},
         {"word": "lodge", "pronunciation": "라지", "meaning": "오두막, 숙박하다", "stressPart": 1},
         {"word": "micro", "pronunciation": "마이-크로", "meaning": "극소의", "stressPart": 1},
         {"word": "provincial", "pronunciation": "프러-빈-셜", "meaning": "지방의, 촌스러운", "stressPart": 2},
@@ -1447,7 +1337,6 @@ window.VOCABULARY_DATA = {
         {"word": "toll", "pronunciation": "톨", "meaning": "통행료, 사상자 수", "stressPart": 1},
         {"word": "underneath", "pronunciation": "언-더-니스", "meaning": "~의 밑에", "stressPart": 3},
         {"word": "widow", "pronunciation": "위-도", "meaning": "미망인", "stressPart": 1},
-        {"word": "slime", "pronunciation": "슬라임", "meaning": "점액, 진흙", "stressPart": 1},
         {"word": "altogether", "pronunciation": "올-터-게-더", "meaning": "전적으로, 합계", "stressPart": 3},
         {"word": "consequence", "pronunciation": "칸-서-퀀스", "meaning": "결과, 중요성", "stressPart": 1},
         {"word": "drain", "pronunciation": "드레인", "meaning": "배수하다, 배수관", "stressPart": 1},
@@ -1457,17 +1346,17 @@ window.VOCABULARY_DATA = {
         {"word": "motorcycle", "pronunciation": "모-터-사이-클", "meaning": "오토바이", "stressPart": 1},
         {"word": "ninth", "pronunciation": "나인스", "meaning": "아홉 번째의", "stressPart": 1},
         {"word": "optical", "pronunciation": "압-티-컬", "meaning": "광학의, 시각의", "stressPart": 1},
-        {"word": "petty", "pronunciation": "페-티", "meaning": "사소한, 하찮은", "stressPart": 1}
+        {"word": "petty", "pronunciation": "페-티", "meaning": "사소한, 하찮은", "stressPart": 1},
+        {"word": "reign", "pronunciation": "레인", "meaning": "통치, 군림하다", "stressPart": 1},
+        {"word": "submission", "pronunciation": "섭-미-션", "meaning": "제출, 복종", "stressPart": 2},
+        {"word": "tremendous", "pronunciation": "트리-멘-더스", "meaning": "엄청난, 굉장한", "stressPart": 2}
       ]
     },
     {
-      "day": 55,
-      "title": "하루 영어단어 DAY 55",
+      "day": 51,
+      "title": "하루 영어단어 DAY 51",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "reign", "pronunciation": "레인", "meaning": "통치, 군림하다", "stressPart": 1},
-        {"word": "submission", "pronunciation": "섭-미-션", "meaning": "제출, 복종", "stressPart": 2},
-        {"word": "tremendous", "pronunciation": "트리-멘-더스", "meaning": "엄청난, 굉장한", "stressPart": 2},
         {"word": "quantity", "pronunciation": "퀀-티-티", "meaning": "양", "stressPart": 1},
         {"word": "dispute", "pronunciation": "디스-퓻", "meaning": "논쟁, 분쟁", "stressPart": 2},
         {"word": "margin", "pronunciation": "마-진", "meaning": "여백, 차이", "stressPart": 1},
@@ -1484,17 +1373,17 @@ window.VOCABULARY_DATA = {
         {"word": "detection", "pronunciation": "디-텍-션", "meaning": "탐지, 발견", "stressPart": 2},
         {"word": "fiber", "pronunciation": "파이-버", "meaning": "섬유", "stressPart": 1},
         {"word": "halfway", "pronunciation": "하프-웨이", "meaning": "중간에, 도중에", "stressPart": 1},
-        {"word": "indication", "pronunciation": "인-디-케이-션", "meaning": "징후, 표시", "stressPart": 3}
+        {"word": "indication", "pronunciation": "인-디-케이-션", "meaning": "징후, 표시", "stressPart": 3},
+        {"word": "martial", "pronunciation": "마-셜", "meaning": "군사의, 호전적인", "stressPart": 1},
+        {"word": "password", "pronunciation": "패스-워드", "meaning": "비밀번호", "stressPart": 1},
+        {"word": "prosecution", "pronunciation": "프라-시-큐-션", "meaning": "기소, 검찰", "stressPart": 3}
       ]
     },
     {
-      "day": 56,
-      "title": "하루 영어단어 DAY 56",
+      "day": 52,
+      "title": "하루 영어단어 DAY 52",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "martial", "pronunciation": "마-셜", "meaning": "군사의, 호전적인", "stressPart": 1},
-        {"word": "password", "pronunciation": "패스-워드", "meaning": "비밀번호", "stressPart": 1},
-        {"word": "prosecution", "pronunciation": "프라-시-큐-션", "meaning": "기소, 검찰", "stressPart": 3},
         {"word": "spectacular", "pronunciation": "스펙-택-큘-러", "meaning": "장관의, 극적인", "stressPart": 2},
         {"word": "technological", "pronunciation": "텍-널-라-지-컬", "meaning": "기술적인", "stressPart": 3},
         {"word": "traditionally", "pronunciation": "트러-디-셔-널-리", "meaning": "전통적으로", "stressPart": 2},
@@ -1511,17 +1400,17 @@ window.VOCABULARY_DATA = {
         {"word": "retire", "pronunciation": "리-타이어", "meaning": "은퇴하다", "stressPart": 2},
         {"word": "savage", "pronunciation": "새-비지", "meaning": "야만적인, 야만인", "stressPart": 1},
         {"word": "spam", "pronunciation": "스팸", "meaning": "스팸 메일", "stressPart": 1},
-        {"word": "static", "pronunciation": "스태-틱", "meaning": "정적인, 정전기", "stressPart": 1}
+        {"word": "static", "pronunciation": "스태-틱", "meaning": "정적인, 정전기", "stressPart": 1},
+        {"word": "surgical", "pronunciation": "서-지-컬", "meaning": "수술의, 외과의", "stressPart": 1},
+        {"word": "warfare", "pronunciation": "워-페어", "meaning": "전쟁, 전투", "stressPart": 1},
+        {"word": "medieval", "pronunciation": "미-디-이-벌", "meaning": "중세의", "stressPart": 2}
       ]
     },
     {
-      "day": 57,
-      "title": "하루 영어단어 DAY 57",
+      "day": 53,
+      "title": "하루 영어단어 DAY 53",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "surgical", "pronunciation": "서-지-컬", "meaning": "수술의, 외과의", "stressPart": 1},
-        {"word": "warfare", "pronunciation": "워-페어", "meaning": "전쟁, 전투", "stressPart": 1},
-        {"word": "medieval", "pronunciation": "미-디-이-벌", "meaning": "중세의", "stressPart": 2},
         {"word": "deposit", "pronunciation": "디-파-짓", "meaning": "예금하다, 보증금", "stressPart": 2},
         {"word": "diverse", "pronunciation": "다이-버스", "meaning": "다양한", "stressPart": 2},
         {"word": "export", "pronunciation": "익스-포트", "meaning": "수출하다", "stressPart": 1},
@@ -1538,17 +1427,17 @@ window.VOCABULARY_DATA = {
         {"word": "recreation", "pronunciation": "레-크리-에이-션", "meaning": "오락, 휴양", "stressPart": 3},
         {"word": "sketch", "pronunciation": "스케치", "meaning": "스케치, 개요", "stressPart": 1},
         {"word": "sponsor", "pronunciation": "스판-서", "meaning": "후원자, 후원하다", "stressPart": 1},
-        {"word": "workplace", "pronunciation": "워크-플레이스", "meaning": "직장, 작업장", "stressPart": 1}
+        {"word": "workplace", "pronunciation": "워크-플레이스", "meaning": "직장, 작업장", "stressPart": 1},
+        {"word": "discipline", "pronunciation": "디-서-플린", "meaning": "규율, 훈련", "stressPart": 1},
+        {"word": "strict", "pronunciation": "스트릭트", "meaning": "엄격한", "stressPart": 1},
+        {"word": "cease", "pronunciation": "시스", "meaning": "멈추다, 중단하다", "stressPart": 1}
       ]
     },
     {
-      "day": 58,
-      "title": "하루 영어단어 DAY 58",
+      "day": 54,
+      "title": "하루 영어단어 DAY 54",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "discipline", "pronunciation": "디-서-플린", "meaning": "규율, 훈련", "stressPart": 1},
-        {"word": "strict", "pronunciation": "스트릭트", "meaning": "엄격한", "stressPart": 1},
-        {"word": "cease", "pronunciation": "시스", "meaning": "멈추다, 중단하다", "stressPart": 1},
         {"word": "differ", "pronunciation": "디-퍼", "meaning": "다르다", "stressPart": 1},
         {"word": "elect", "pronunciation": "일-렉트", "meaning": "선출하다", "stressPart": 2},
         {"word": "headline", "pronunciation": "헤드-라인", "meaning": "표제, 머리기사", "stressPart": 1},
@@ -1565,17 +1454,17 @@ window.VOCABULARY_DATA = {
         {"word": "arch", "pronunciation": "아치", "meaning": "아치, 활 모양", "stressPart": 1},
         {"word": "bounce", "pronunciation": "바운스", "meaning": "튀다, 튀어 오르다", "stressPart": 1},
         {"word": "consultation", "pronunciation": "칸-설-테이-션", "meaning": "상담, 협의", "stressPart": 3},
-        {"word": "deliberately", "pronunciation": "디-리-버-럿-리", "meaning": "고의로, 신중히", "stressPart": 2}
+        {"word": "deliberately", "pronunciation": "디-리-버-럿-리", "meaning": "고의로, 신중히", "stressPart": 2},
+        {"word": "dimension", "pronunciation": "디-멘-션", "meaning": "차원, 크기", "stressPart": 2},
+        {"word": "ferry", "pronunciation": "페-리", "meaning": "여객선, 나르다", "stressPart": 1},
+        {"word": "gauge", "pronunciation": "게이지", "meaning": "계기, 측정하다", "stressPart": 1}
       ]
     },
     {
-      "day": 59,
-      "title": "하루 영어단어 DAY 59",
+      "day": 55,
+      "title": "하루 영어단어 DAY 55",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "dimension", "pronunciation": "디-멘-션", "meaning": "차원, 크기", "stressPart": 2},
-        {"word": "ferry", "pronunciation": "페-리", "meaning": "여객선, 나르다", "stressPart": 1},
-        {"word": "gauge", "pronunciation": "게이지", "meaning": "계기, 측정하다", "stressPart": 1},
         {"word": "ideology", "pronunciation": "아이-디-알-러-지", "meaning": "이념, 이데올로기", "stressPart": 3},
         {"word": "liar", "pronunciation": "라이-어", "meaning": "거짓말쟁이", "stressPart": 1},
         {"word": "mercury", "pronunciation": "머-큐-리", "meaning": "수은, 수성", "stressPart": 1},
@@ -1592,17 +1481,17 @@ window.VOCABULARY_DATA = {
         {"word": "bail", "pronunciation": "베일", "meaning": "보석금", "stressPart": 1},
         {"word": "civilization", "pronunciation": "시-빌-러-제이-션", "meaning": "문명", "stressPart": 4},
         {"word": "disk", "pronunciation": "디스크", "meaning": "디스크, 원반", "stressPart": 1},
-        {"word": "insert", "pronunciation": "인-서트", "meaning": "삽입하다", "stressPart": 2}
+        {"word": "insert", "pronunciation": "인-서트", "meaning": "삽입하다", "stressPart": 2},
+        {"word": "massage", "pronunciation": "머-사지", "meaning": "마사지", "stressPart": 2},
+        {"word": "notably", "pronunciation": "노-터블-리", "meaning": "특히, 현저히", "stressPart": 1},
+        {"word": "privately", "pronunciation": "프라이-빗-리", "meaning": "은밀히, 개인적으로", "stressPart": 1}
       ]
     },
     {
-      "day": 60,
-      "title": "하루 영어단어 DAY 60",
+      "day": 56,
+      "title": "하루 영어단어 DAY 56",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "massage", "pronunciation": "머-사지", "meaning": "마사지", "stressPart": 2},
-        {"word": "notably", "pronunciation": "노-터블-리", "meaning": "특히, 현저히", "stressPart": 1},
-        {"word": "privately", "pronunciation": "프라이-빗-리", "meaning": "은밀히, 개인적으로", "stressPart": 1},
         {"word": "sheer", "pronunciation": "쉬어", "meaning": "순전한, 가파른", "stressPart": 1},
         {"word": "sympathy", "pronunciation": "심-퍼-씨", "meaning": "동정, 공감", "stressPart": 1},
         {"word": "transparent", "pronunciation": "트랜스-페-런트", "meaning": "투명한", "stressPart": 2},
@@ -1619,17 +1508,17 @@ window.VOCABULARY_DATA = {
         {"word": "pledge", "pronunciation": "플레지", "meaning": "맹세, 서약하다", "stressPart": 1},
         {"word": "survivor", "pronunciation": "서-바이-버", "meaning": "생존자", "stressPart": 2},
         {"word": "adopt", "pronunciation": "어-답트", "meaning": "채택하다, 입양하다", "stressPart": 2},
-        {"word": "bulk", "pronunciation": "벌크", "meaning": "대량, 부피", "stressPart": 1}
+        {"word": "bulk", "pronunciation": "벌크", "meaning": "대량, 부피", "stressPart": 1},
+        {"word": "emphasis", "pronunciation": "엠-퍼-시스", "meaning": "강조", "stressPart": 1},
+        {"word": "insight", "pronunciation": "인-사이트", "meaning": "통찰력", "stressPart": 1},
+        {"word": "preserve", "pronunciation": "프리-저브", "meaning": "보존하다", "stressPart": 2}
       ]
     },
     {
-      "day": 61,
-      "title": "하루 영어단어 DAY 61",
+      "day": 57,
+      "title": "하루 영어단어 DAY 57",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "emphasis", "pronunciation": "엠-퍼-시스", "meaning": "강조", "stressPart": 1},
-        {"word": "insight", "pronunciation": "인-사이트", "meaning": "통찰력", "stressPart": 1},
-        {"word": "preserve", "pronunciation": "프리-저브", "meaning": "보존하다", "stressPart": 2},
         {"word": "qualify", "pronunciation": "콸-러-파이", "meaning": "자격을 얻다", "stressPart": 1},
         {"word": "widespread", "pronunciation": "와이드-스프레드", "meaning": "널리 퍼진", "stressPart": 1},
         {"word": "cluster", "pronunciation": "클러스-터", "meaning": "무리, 송이", "stressPart": 1},
@@ -1646,17 +1535,17 @@ window.VOCABULARY_DATA = {
         {"word": "upload", "pronunciation": "업-로드", "meaning": "업로드하다", "stressPart": 1},
         {"word": "whatsoever", "pronunciation": "왓-소-에-버", "meaning": "무엇이든, 전혀", "stressPart": 3},
         {"word": "interference", "pronunciation": "인-터-피-어-런스", "meaning": "간섭, 방해", "stressPart": 3},
-        {"word": "archive", "pronunciation": "아-카이브", "meaning": "기록 보관소, 보관하다", "stressPart": 1}
+        {"word": "archive", "pronunciation": "아-카이브", "meaning": "기록 보관소, 보관하다", "stressPart": 1},
+        {"word": "bump", "pronunciation": "범프", "meaning": "부딪치다, 혹", "stressPart": 1},
+        {"word": "colleague", "pronunciation": "칼-리그", "meaning": "동료", "stressPart": 1},
+        {"word": "expose", "pronunciation": "익스-포즈", "meaning": "노출시키다, 폭로하다", "stressPart": 2}
       ]
     },
     {
-      "day": 62,
-      "title": "하루 영어단어 DAY 62",
+      "day": 58,
+      "title": "하루 영어단어 DAY 58",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "bump", "pronunciation": "범프", "meaning": "부딪치다, 혹", "stressPart": 1},
-        {"word": "colleague", "pronunciation": "칼-리그", "meaning": "동료", "stressPart": 1},
-        {"word": "expose", "pronunciation": "익스-포즈", "meaning": "노출시키다, 폭로하다", "stressPart": 2},
         {"word": "furious", "pronunciation": "퓨-리-어스", "meaning": "격노한", "stressPart": 1},
         {"word": "hazard", "pronunciation": "해-저드", "meaning": "위험 요소", "stressPart": 1},
         {"word": "intake", "pronunciation": "인-테이크", "meaning": "섭취량, 흡입", "stressPart": 1},
@@ -1673,17 +1562,17 @@ window.VOCABULARY_DATA = {
         {"word": "armor", "pronunciation": "아-머", "meaning": "갑옷", "stressPart": 1},
         {"word": "capitalism", "pronunciation": "캐-피-털-리-즘", "meaning": "자본주의", "stressPart": 1},
         {"word": "clan", "pronunciation": "클랜", "meaning": "씨족, 가문", "stressPart": 1},
-        {"word": "configuration", "pronunciation": "컨-피-규-레이-션", "meaning": "구성, 배치", "stressPart": 4}
+        {"word": "configuration", "pronunciation": "컨-피-규-레이-션", "meaning": "구성, 배치", "stressPart": 4},
+        {"word": "explosive", "pronunciation": "익스-플로-시브", "meaning": "폭발성의, 폭발물", "stressPart": 2},
+        {"word": "frontier", "pronunciation": "프런-티어", "meaning": "국경, 변경, 미개척지", "stressPart": 2},
+        {"word": "grasp", "pronunciation": "그래스프", "meaning": "움켜잡다, 이해하다", "stressPart": 1}
       ]
     },
     {
-      "day": 63,
-      "title": "하루 영어단어 DAY 63",
+      "day": 59,
+      "title": "하루 영어단어 DAY 59",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "explosive", "pronunciation": "익스-플로-시브", "meaning": "폭발성의, 폭발물", "stressPart": 2},
-        {"word": "frontier", "pronunciation": "프런-티어", "meaning": "국경, 변경, 미개척지", "stressPart": 2},
-        {"word": "grasp", "pronunciation": "그래스프", "meaning": "움켜잡다, 이해하다", "stressPart": 1},
         {"word": "headache", "pronunciation": "헤드-에이크", "meaning": "두통", "stressPart": 1},
         {"word": "memorable", "pronunciation": "메-머-러-블", "meaning": "기억할 만한", "stressPart": 1},
         {"word": "resign", "pronunciation": "리-자인", "meaning": "사임하다", "stressPart": 2},
@@ -1700,17 +1589,17 @@ window.VOCABULARY_DATA = {
         {"word": "deceased", "pronunciation": "디-시스트", "meaning": "사망한, 고인", "stressPart": 2},
         {"word": "explicit", "pronunciation": "익스-플리-싯", "meaning": "명백한, 노골적인", "stressPart": 2},
         {"word": "melt", "pronunciation": "멜트", "meaning": "녹다, 녹이다", "stressPart": 1},
-        {"word": "pirate", "pronunciation": "파이-럿", "meaning": "해적", "stressPart": 1}
+        {"word": "pirate", "pronunciation": "파이-럿", "meaning": "해적", "stressPart": 1},
+        {"word": "preview", "pronunciation": "프리-뷰", "meaning": "미리 보기, 시사회", "stressPart": 1},
+        {"word": "socially", "pronunciation": "소-셜-리", "meaning": "사회적으로", "stressPart": 1},
+        {"word": "superb", "pronunciation": "수-퍼브", "meaning": "훌륭한, 최고의", "stressPart": 2}
       ]
     },
     {
-      "day": 64,
-      "title": "하루 영어단어 DAY 64",
+      "day": 60,
+      "title": "하루 영어단어 DAY 60",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "preview", "pronunciation": "프리-뷰", "meaning": "미리 보기, 시사회", "stressPart": 1},
-        {"word": "socially", "pronunciation": "소-셜-리", "meaning": "사회적으로", "stressPart": 1},
-        {"word": "superb", "pronunciation": "수-퍼브", "meaning": "훌륭한, 최고의", "stressPart": 2},
         {"word": "tricky", "pronunciation": "트리-키", "meaning": "까다로운, 교묘한", "stressPart": 1},
         {"word": "clearance", "pronunciation": "클리-어-런스", "meaning": "허가, 정리, 간격", "stressPart": 1},
         {"word": "barrier", "pronunciation": "배-리-어", "meaning": "장벽", "stressPart": 1},
@@ -1727,17 +1616,17 @@ window.VOCABULARY_DATA = {
         {"word": "philosophical", "pronunciation": "필-러-사-피-컬", "meaning": "철학적인", "stressPart": 3},
         {"word": "purse", "pronunciation": "퍼스", "meaning": "지갑, 핸드백", "stressPart": 1},
         {"word": "rhetoric", "pronunciation": "레-터-릭", "meaning": "수사법, 미사여구", "stressPart": 1},
-        {"word": "sensitivity", "pronunciation": "센-서-티-비-티", "meaning": "민감성, 감수성", "stressPart": 3}
+        {"word": "sensitivity", "pronunciation": "센-서-티-비-티", "meaning": "민감성, 감수성", "stressPart": 3},
+        {"word": "spouse", "pronunciation": "스파우스", "meaning": "배우자", "stressPart": 1},
+        {"word": "tense", "pronunciation": "텐스", "meaning": "긴장한, 시제", "stressPart": 1},
+        {"word": "wilderness", "pronunciation": "윌-더-니스", "meaning": "황야, 자연 상태의 지역", "stressPart": 1}
       ]
     },
     {
-      "day": 65,
-      "title": "하루 영어단어 DAY 65",
+      "day": 61,
+      "title": "하루 영어단어 DAY 61",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "spouse", "pronunciation": "스파우스", "meaning": "배우자", "stressPart": 1},
-        {"word": "tense", "pronunciation": "텐스", "meaning": "긴장한, 시제", "stressPart": 1},
-        {"word": "wilderness", "pronunciation": "윌-더-니스", "meaning": "황야, 자연 상태의 지역", "stressPart": 1},
         {"word": "punish", "pronunciation": "퍼-니쉬", "meaning": "벌주다", "stressPart": 1},
         {"word": "automobile", "pronunciation": "오-터-모-빌", "meaning": "자동차", "stressPart": 1},
         {"word": "composite", "pronunciation": "컴-파-짓", "meaning": "합성의, 복합 재료", "stressPart": 2},
@@ -1754,17 +1643,17 @@ window.VOCABULARY_DATA = {
         {"word": "hobby", "pronunciation": "하-비", "meaning": "취미", "stressPart": 1},
         {"word": "vegetable", "pronunciation": "베-지-터-블", "meaning": "채소", "stressPart": 1},
         {"word": "abstract", "pronunciation": "앱-스트랙트", "meaning": "추상적인, 요약", "stressPart": 2},
-        {"word": "duration", "pronunciation": "듀-레이-션", "meaning": "지속 기간", "stressPart": 1}
+        {"word": "duration", "pronunciation": "듀-레이-션", "meaning": "지속 기간", "stressPart": 1},
+        {"word": "bloom", "pronunciation": "블룸", "meaning": "꽃이 피다, 꽃", "stressPart": 1},
+        {"word": "clown", "pronunciation": "클라운", "meaning": "광대", "stressPart": 1},
+        {"word": "descent", "pronunciation": "디-센트", "meaning": "하강, 혈통", "stressPart": 2}
       ]
     },
     {
-      "day": 66,
-      "title": "하루 영어단어 DAY 66",
+      "day": 62,
+      "title": "하루 영어단어 DAY 62",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "bloom", "pronunciation": "블룸", "meaning": "꽃이 피다, 꽃", "stressPart": 1},
-        {"word": "clown", "pronunciation": "클라운", "meaning": "광대", "stressPart": 1},
-        {"word": "descent", "pronunciation": "디-센트", "meaning": "하강, 혈통", "stressPart": 2},
         {"word": "dodge", "pronunciation": "다지", "meaning": "피하다, 모면하다", "stressPart": 1},
         {"word": "guild", "pronunciation": "길드", "meaning": "조합, 동업자 단체", "stressPart": 1},
         {"word": "incoming", "pronunciation": "인-컴-밍", "meaning": "들어오는", "stressPart": 1},
@@ -1781,17 +1670,17 @@ window.VOCABULARY_DATA = {
         {"word": "precise", "pronunciation": "프리-사이스", "meaning": "정확한", "stressPart": 2},
         {"word": "prospect", "pronunciation": "프라-스펙트", "meaning": "전망, 가능성", "stressPart": 1},
         {"word": "deadline", "pronunciation": "데드-라인", "meaning": "마감 기한", "stressPart": 1},
-        {"word": "tribe", "pronunciation": "트라이브", "meaning": "부족", "stressPart": 1}
+        {"word": "tribe", "pronunciation": "트라이브", "meaning": "부족", "stressPart": 1},
+        {"word": "altitude", "pronunciation": "알-티-튜드", "meaning": "고도, 높이", "stressPart": 1},
+        {"word": "competent", "pronunciation": "캄-피-턴트", "meaning": "유능한", "stressPart": 1},
+        {"word": "delegation", "pronunciation": "델-리-게이-션", "meaning": "대표단, 위임", "stressPart": 3}
       ]
     },
     {
-      "day": 67,
-      "title": "하루 영어단어 DAY 67",
+      "day": 63,
+      "title": "하루 영어단어 DAY 63",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "altitude", "pronunciation": "알-티-튜드", "meaning": "고도, 높이", "stressPart": 1},
-        {"word": "competent", "pronunciation": "캄-피-턴트", "meaning": "유능한", "stressPart": 1},
-        {"word": "delegation", "pronunciation": "델-리-게이-션", "meaning": "대표단, 위임", "stressPart": 3},
         {"word": "educate", "pronunciation": "에-주-케이트", "meaning": "교육하다", "stressPart": 1},
         {"word": "fierce", "pronunciation": "피어스", "meaning": "사나운, 격렬한", "stressPart": 1},
         {"word": "impose", "pronunciation": "임-포즈", "meaning": "부과하다, 강요하다", "stressPart": 2},
@@ -1808,17 +1697,17 @@ window.VOCABULARY_DATA = {
         {"word": "compliment", "pronunciation": "캄-플리-먼트", "meaning": "칭찬, 칭찬하다", "stressPart": 1},
         {"word": "exotic", "pronunciation": "이그-자-틱", "meaning": "이국적인", "stressPart": 2},
         {"word": "fountain", "pronunciation": "파운-튼", "meaning": "분수, 샘", "stressPart": 1},
-        {"word": "glance", "pronunciation": "글랜스", "meaning": "흘끗 보다", "stressPart": 1}
+        {"word": "glance", "pronunciation": "글랜스", "meaning": "흘끗 보다", "stressPart": 1},
+        {"word": "liberation", "pronunciation": "리-버-레이-션", "meaning": "해방", "stressPart": 3},
+        {"word": "nickname", "pronunciation": "닉-네임", "meaning": "별명", "stressPart": 1},
+        {"word": "plaza", "pronunciation": "플라-자", "meaning": "광장", "stressPart": 1}
       ]
     },
     {
-      "day": 68,
-      "title": "하루 영어단어 DAY 68",
+      "day": 64,
+      "title": "하루 영어단어 DAY 64",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "liberation", "pronunciation": "리-버-레이-션", "meaning": "해방", "stressPart": 3},
-        {"word": "nickname", "pronunciation": "닉-네임", "meaning": "별명", "stressPart": 1},
-        {"word": "plaza", "pronunciation": "플라-자", "meaning": "광장", "stressPart": 1},
         {"word": "refuge", "pronunciation": "레-퓨지", "meaning": "피난처, 도피", "stressPart": 1},
         {"word": "shortage", "pronunciation": "쇼-티지", "meaning": "부족", "stressPart": 1},
         {"word": "verbal", "pronunciation": "버-벌", "meaning": "말의, 구두의", "stressPart": 1},
@@ -1835,17 +1724,17 @@ window.VOCABULARY_DATA = {
         {"word": "moisture", "pronunciation": "모이스-처", "meaning": "수분, 습기", "stressPart": 1},
         {"word": "particle", "pronunciation": "파-티-클", "meaning": "입자", "stressPart": 1},
         {"word": "petroleum", "pronunciation": "퍼-트로-리-엄", "meaning": "석유", "stressPart": 2},
-        {"word": "rebuild", "pronunciation": "리-빌드", "meaning": "재건하다", "stressPart": 2}
+        {"word": "rebuild", "pronunciation": "리-빌드", "meaning": "재건하다", "stressPart": 2},
+        {"word": "scrap", "pronunciation": "스크랩", "meaning": "조각, 폐기물, 버리다", "stressPart": 1},
+        {"word": "shepherd", "pronunciation": "셰-퍼드", "meaning": "양치기", "stressPart": 1},
+        {"word": "spotlight", "pronunciation": "스팟-라이트", "meaning": "스포트라이트, 주목", "stressPart": 1}
       ]
     },
     {
-      "day": 69,
-      "title": "하루 영어단어 DAY 69",
+      "day": 65,
+      "title": "하루 영어단어 DAY 65",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "scrap", "pronunciation": "스크랩", "meaning": "조각, 폐기물, 버리다", "stressPart": 1},
-        {"word": "shepherd", "pronunciation": "셰-퍼드", "meaning": "양치기", "stressPart": 1},
-        {"word": "spotlight", "pronunciation": "스팟-라이트", "meaning": "스포트라이트, 주목", "stressPart": 1},
         {"word": "terrific", "pronunciation": "터-리-픽", "meaning": "아주 멋진, 대단한", "stressPart": 2},
         {"word": "unlock", "pronunciation": "언-락", "meaning": "열다, 잠금을 풀다", "stressPart": 2},
         {"word": "import", "pronunciation": "임-포트", "meaning": "수입하다", "stressPart": 2},
@@ -1862,17 +1751,17 @@ window.VOCABULARY_DATA = {
         {"word": "solidarity", "pronunciation": "살-러-대-러-티", "meaning": "연대, 단결", "stressPart": 3},
         {"word": "thirteen", "pronunciation": "써-틴", "meaning": "열셋, 13", "stressPart": 1},
         {"word": "trim", "pronunciation": "트림", "meaning": "다듬다, 손질하다", "stressPart": 1},
-        {"word": "intend", "pronunciation": "인-텐드", "meaning": "의도하다", "stressPart": 2}
+        {"word": "intend", "pronunciation": "인-텐드", "meaning": "의도하다", "stressPart": 2},
+        {"word": "layout", "pronunciation": "레이-아웃", "meaning": "배치, 레이아웃", "stressPart": 1},
+        {"word": "merchant", "pronunciation": "머-천트", "meaning": "상인", "stressPart": 1},
+        {"word": "predict", "pronunciation": "프리-딕트", "meaning": "예측하다", "stressPart": 2}
       ]
     },
     {
-      "day": 70,
-      "title": "하루 영어단어 DAY 70",
+      "day": 66,
+      "title": "하루 영어단어 DAY 66",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "layout", "pronunciation": "레이-아웃", "meaning": "배치, 레이아웃", "stressPart": 1},
-        {"word": "merchant", "pronunciation": "머-천트", "meaning": "상인", "stressPart": 1},
-        {"word": "predict", "pronunciation": "프리-딕트", "meaning": "예측하다", "stressPart": 2},
         {"word": "subtle", "pronunciation": "서-틀", "meaning": "미묘한", "stressPart": 1},
         {"word": "credibility", "pronunciation": "크레-더-빌-러-티", "meaning": "신뢰성", "stressPart": 3},
         {"word": "geometry", "pronunciation": "지-아-머-트리", "meaning": "기하학", "stressPart": 2},
@@ -1889,17 +1778,17 @@ window.VOCABULARY_DATA = {
         {"word": "hostile", "pronunciation": "하-스틀", "meaning": "적대적인", "stressPart": 1},
         {"word": "obligation", "pronunciation": "아-블리-게이-션", "meaning": "의무", "stressPart": 3},
         {"word": "appetite", "pronunciation": "애-퍼-타이트", "meaning": "식욕, 욕구", "stressPart": 1},
-        {"word": "bully", "pronunciation": "불-리", "meaning": "약자를 괴롭히는 사람", "stressPart": 1}
+        {"word": "bully", "pronunciation": "불-리", "meaning": "약자를 괴롭히는 사람", "stressPart": 1},
+        {"word": "distinguish", "pronunciation": "디스-팅-귀쉬", "meaning": "구별하다", "stressPart": 2},
+        {"word": "extensively", "pronunciation": "익스-텐-시브-리", "meaning": "광범위하게", "stressPart": 2},
+        {"word": "informal", "pronunciation": "인-포-멀", "meaning": "비공식적인, 격식 없는", "stressPart": 2}
       ]
     },
     {
-      "day": 71,
-      "title": "하루 영어단어 DAY 71",
+      "day": 67,
+      "title": "하루 영어단어 DAY 67",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "distinguish", "pronunciation": "디스-팅-귀쉬", "meaning": "구별하다", "stressPart": 2},
-        {"word": "extensively", "pronunciation": "익스-텐-시브-리", "meaning": "광범위하게", "stressPart": 2},
-        {"word": "informal", "pronunciation": "인-포-멀", "meaning": "비공식적인, 격식 없는", "stressPart": 2},
         {"word": "optimistic", "pronunciation": "압-터-미스-틱", "meaning": "낙관적인", "stressPart": 3},
         {"word": "promotional", "pronunciation": "프러-모-셔-널", "meaning": "판촉의, 홍보의", "stressPart": 2},
         {"word": "regulate", "pronunciation": "레-규-레이트", "meaning": "규제하다, 조절하다", "stressPart": 1},
@@ -1916,17 +1805,17 @@ window.VOCABULARY_DATA = {
         {"word": "envelope", "pronunciation": "엔-벌-롭", "meaning": "봉투", "stressPart": 1},
         {"word": "fellowship", "pronunciation": "펠-로-쉽", "meaning": "동료애, 연구 장학금", "stressPart": 1},
         {"word": "fulfill", "pronunciation": "풀-필", "meaning": "이행하다, 충족시키다", "stressPart": 2},
-        {"word": "hardy", "pronunciation": "하-디", "meaning": "강인한, 내한성의", "stressPart": 1}
+        {"word": "hardy", "pronunciation": "하-디", "meaning": "강인한, 내한성의", "stressPart": 1},
+        {"word": "referee", "pronunciation": "레-퍼-리", "meaning": "심판", "stressPart": 3},
+        {"word": "surf", "pronunciation": "서프", "meaning": "파도타기, 서핑하다", "stressPart": 1},
+        {"word": "thrust", "pronunciation": "쓰러스트", "meaning": "밀치다, 찌르기", "stressPart": 1}
       ]
     },
     {
-      "day": 72,
-      "title": "하루 영어단어 DAY 72",
+      "day": 68,
+      "title": "하루 영어단어 DAY 68",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "referee", "pronunciation": "레-퍼-리", "meaning": "심판", "stressPart": 3},
-        {"word": "surf", "pronunciation": "서프", "meaning": "파도타기, 서핑하다", "stressPart": 1},
-        {"word": "thrust", "pronunciation": "쓰러스트", "meaning": "밀치다, 찌르기", "stressPart": 1},
         {"word": "judiciary", "pronunciation": "주-디-셔-리", "meaning": "사법부", "stressPart": 2},
         {"word": "sovereignty", "pronunciation": "사-버-런-티", "meaning": "주권", "stressPart": 1},
         {"word": "elaborate", "pronunciation": "이-래-버-럿", "meaning": "정교한, 상세히 설명하다", "stressPart": 2},
@@ -1943,17 +1832,17 @@ window.VOCABULARY_DATA = {
         {"word": "secondly", "pronunciation": "세-컨드-리", "meaning": "두 번째로", "stressPart": 1},
         {"word": "spit", "pronunciation": "스핏", "meaning": "침을 뱉다", "stressPart": 1},
         {"word": "undergraduate", "pronunciation": "언-더-그래-주-엇", "meaning": "대학 학부생", "stressPart": 3},
-        {"word": "accomplish", "pronunciation": "어-컴-플리쉬", "meaning": "성취하다, 완수하다", "stressPart": 2}
+        {"word": "accomplish", "pronunciation": "어-컴-플리쉬", "meaning": "성취하다, 완수하다", "stressPart": 2},
+        {"word": "adequate", "pronunciation": "애-디-퀴트", "meaning": "충분한, 적절한", "stressPart": 1},
+        {"word": "declare", "pronunciation": "디-클레어", "meaning": "선언하다, 신고하다", "stressPart": 2},
+        {"word": "interact", "pronunciation": "인-터-랙트", "meaning": "상호 작용하다", "stressPart": 3}
       ]
     },
     {
-      "day": 73,
-      "title": "하루 영어단어 DAY 73",
+      "day": 69,
+      "title": "하루 영어단어 DAY 69",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "adequate", "pronunciation": "애-디-퀴트", "meaning": "충분한, 적절한", "stressPart": 1},
-        {"word": "declare", "pronunciation": "디-클레어", "meaning": "선언하다, 신고하다", "stressPart": 2},
-        {"word": "interact", "pronunciation": "인-터-랙트", "meaning": "상호 작용하다", "stressPart": 3},
         {"word": "orientation", "pronunciation": "오-리-엔-테이-션", "meaning": "방향, 오리엔테이션", "stressPart": 4},
         {"word": "rhythm", "pronunciation": "리-듬", "meaning": "리듬", "stressPart": 1},
         {"word": "withdraw", "pronunciation": "위드-드로", "meaning": "철회하다, 인출하다", "stressPart": 2},
@@ -1970,17 +1859,17 @@ window.VOCABULARY_DATA = {
         {"word": "synthesis", "pronunciation": "신-써-시스", "meaning": "종합, 합성", "stressPart": 1},
         {"word": "tolerate", "pronunciation": "탈-러-레이트", "meaning": "참다, 용인하다", "stressPart": 1},
         {"word": "vanilla", "pronunciation": "버-닐-러", "meaning": "바닐라", "stressPart": 2},
-        {"word": "eager", "pronunciation": "이-거", "meaning": "열망하는", "stressPart": 1}
+        {"word": "eager", "pronunciation": "이-거", "meaning": "열망하는", "stressPart": 1},
+        {"word": "harvest", "pronunciation": "하-비스트", "meaning": "수확, 수확하다", "stressPart": 1},
+        {"word": "insist", "pronunciation": "인-시스트", "meaning": "주장하다", "stressPart": 2},
+        {"word": "orbit", "pronunciation": "오-빗", "meaning": "궤도", "stressPart": 1}
       ]
     },
     {
-      "day": 74,
-      "title": "하루 영어단어 DAY 74",
+      "day": 70,
+      "title": "하루 영어단어 DAY 70",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "harvest", "pronunciation": "하-비스트", "meaning": "수확, 수확하다", "stressPart": 1},
-        {"word": "insist", "pronunciation": "인-시스트", "meaning": "주장하다", "stressPart": 2},
-        {"word": "orbit", "pronunciation": "오-빗", "meaning": "궤도", "stressPart": 1},
         {"word": "reject", "pronunciation": "리-젝트", "meaning": "거부하다", "stressPart": 2},
         {"word": "applause", "pronunciation": "어-플로즈", "meaning": "박수", "stressPart": 2},
         {"word": "borough", "pronunciation": "버-로", "meaning": "자치 구역", "stressPart": 1},
@@ -1997,17 +1886,17 @@ window.VOCABULARY_DATA = {
         {"word": "oversight", "pronunciation": "오-버-사이트", "meaning": "감독, 간과", "stressPart": 1},
         {"word": "reset", "pronunciation": "리-셋", "meaning": "다시 맞추다, 초기화하다", "stressPart": 2},
         {"word": "statute", "pronunciation": "스태-추트", "meaning": "법령", "stressPart": 1},
-        {"word": "legacy", "pronunciation": "레-거-시", "meaning": "유산", "stressPart": 1}
+        {"word": "legacy", "pronunciation": "레-거-시", "meaning": "유산", "stressPart": 1},
+        {"word": "regret", "pronunciation": "리-그렛", "meaning": "후회하다", "stressPart": 2},
+        {"word": "accidental", "pronunciation": "액-시-덴-틀", "meaning": "우연한", "stressPart": 3},
+        {"word": "bibliography", "pronunciation": "비-블리-아-그러-피", "meaning": "참고 문헌", "stressPart": 3}
       ]
     },
     {
-      "day": 75,
-      "title": "하루 영어단어 DAY 75",
+      "day": 71,
+      "title": "하루 영어단어 DAY 71",
       "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "regret", "pronunciation": "리-그렛", "meaning": "후회하다", "stressPart": 2},
-        {"word": "accidental", "pronunciation": "액-시-덴-틀", "meaning": "우연한", "stressPart": 3},
-        {"word": "bibliography", "pronunciation": "비-블리-아-그러-피", "meaning": "참고 문헌", "stressPart": 3},
         {"word": "citation", "pronunciation": "사이-테이-션", "meaning": "인용, 표창", "stressPart": 2},
         {"word": "confess", "pronunciation": "컨-페스", "meaning": "고백하다, 자백하다", "stressPart": 2},
         {"word": "decoration", "pronunciation": "데-커-레이-션", "meaning": "장식, 훈장", "stressPart": 3},
@@ -2024,17 +1913,17 @@ window.VOCABULARY_DATA = {
         {"word": "scent", "pronunciation": "센트", "meaning": "향기, 냄새", "stressPart": 1},
         {"word": "sunrise", "pronunciation": "선-라이즈", "meaning": "일출", "stressPart": 1},
         {"word": "token", "pronunciation": "토-큰", "meaning": "표시, 토큰", "stressPart": 1},
-        {"word": "unprecedented", "pronunciation": "언-프레-서-덴-티드", "meaning": "전례 없는", "stressPart": 2}
+        {"word": "unprecedented", "pronunciation": "언-프레-서-덴-티드", "meaning": "전례 없는", "stressPart": 2},
+        {"word": "willingness", "pronunciation": "윌-링-니스", "meaning": "기꺼이 하는 마음", "stressPart": 1},
+        {"word": "yacht", "pronunciation": "얏", "meaning": "요트", "stressPart": 1},
+        {"word": "possess", "pronunciation": "퍼-제스", "meaning": "소유하다", "stressPart": 2}
       ]
     },
     {
-      "day": 76,
-      "title": "하루 영어단어 DAY 76",
-      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 72,
+      "title": "하루 영어단어 DAY 72",
+      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "willingness", "pronunciation": "윌-링-니스", "meaning": "기꺼이 하는 마음", "stressPart": 1},
-        {"word": "yacht", "pronunciation": "얏", "meaning": "요트", "stressPart": 1},
-        {"word": "possess", "pronunciation": "퍼-제스", "meaning": "소유하다", "stressPart": 2},
         {"word": "consent", "pronunciation": "컨-센트", "meaning": "동의", "stressPart": 2},
         {"word": "accord", "pronunciation": "어-코드", "meaning": "일치, 합의", "stressPart": 2},
         {"word": "assurance", "pronunciation": "어-슈-런스", "meaning": "보증, 확신", "stressPart": 2},
@@ -2051,17 +1940,17 @@ window.VOCABULARY_DATA = {
         {"word": "suburb", "pronunciation": "서-버브", "meaning": "교외", "stressPart": 1},
         {"word": "undergo", "pronunciation": "언-더-고", "meaning": "겪다, 받다", "stressPart": 3},
         {"word": "evaluate", "pronunciation": "이-밸-류-에이트", "meaning": "평가하다", "stressPart": 2},
-        {"word": "voluntary", "pronunciation": "발-런-테-리", "meaning": "자발적인", "stressPart": 1}
+        {"word": "voluntary", "pronunciation": "발-런-테-리", "meaning": "자발적인", "stressPart": 1},
+        {"word": "inspire", "pronunciation": "인-스파이어", "meaning": "영감을 주다", "stressPart": 2},
+        {"word": "pause", "pronunciation": "포즈", "meaning": "멈춤, 잠시 멈추다", "stressPart": 1},
+        {"word": "colorful", "pronunciation": "컬-러-펄", "meaning": "다채로운", "stressPart": 1}
       ]
     },
     {
-      "day": 77,
-      "title": "하루 영어단어 DAY 77",
-      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 73,
+      "title": "하루 영어단어 DAY 73",
+      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "inspire", "pronunciation": "인-스파이어", "meaning": "영감을 주다", "stressPart": 2},
-        {"word": "pause", "pronunciation": "포즈", "meaning": "멈춤, 잠시 멈추다", "stressPart": 1},
-        {"word": "colorful", "pronunciation": "컬-러-펄", "meaning": "다채로운", "stressPart": 1},
         {"word": "confront", "pronunciation": "컨-프런트", "meaning": "직면하다, 맞서다", "stressPart": 2},
         {"word": "definitive", "pronunciation": "디-피-니-티브", "meaning": "결정적인, 확정적인", "stressPart": 2},
         {"word": "evolve", "pronunciation": "이-볼브", "meaning": "진화하다, 발전하다", "stressPart": 2},
@@ -2078,17 +1967,17 @@ window.VOCABULARY_DATA = {
         {"word": "vicinity", "pronunciation": "버-시-니-티", "meaning": "근처, 부근", "stressPart": 2},
         {"word": "infant", "pronunciation": "인-펀트", "meaning": "유아", "stressPart": 1},
         {"word": "insult", "pronunciation": "인-설트", "meaning": "모욕하다", "stressPart": 2},
-        {"word": "negotiate", "pronunciation": "니-고-시-에이트", "meaning": "협상하다", "stressPart": 2}
+        {"word": "negotiate", "pronunciation": "니-고-시-에이트", "meaning": "협상하다", "stressPart": 2},
+        {"word": "propose", "pronunciation": "프러-포즈", "meaning": "제안하다, 청혼하다", "stressPart": 2},
+        {"word": "cautious", "pronunciation": "코-셔스", "meaning": "조심스러운", "stressPart": 1},
+        {"word": "curb", "pronunciation": "커브", "meaning": "억제하다, 연석", "stressPart": 1}
       ]
     },
     {
-      "day": 78,
-      "title": "하루 영어단어 DAY 78",
-      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 74,
+      "title": "하루 영어단어 DAY 74",
+      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "propose", "pronunciation": "프러-포즈", "meaning": "제안하다, 청혼하다", "stressPart": 2},
-        {"word": "cautious", "pronunciation": "코-셔스", "meaning": "조심스러운", "stressPart": 1},
-        {"word": "curb", "pronunciation": "커브", "meaning": "억제하다, 연석", "stressPart": 1},
         {"word": "efficiently", "pronunciation": "이-피-션트-리", "meaning": "효율적으로", "stressPart": 2},
         {"word": "hesitate", "pronunciation": "헤-저-테이트", "meaning": "망설이다", "stressPart": 1},
         {"word": "hygiene", "pronunciation": "하이-진", "meaning": "위생", "stressPart": 1},
@@ -2105,17 +1994,17 @@ window.VOCABULARY_DATA = {
         {"word": "apparatus", "pronunciation": "애-퍼-래-터스", "meaning": "기구, 장치", "stressPart": 3},
         {"word": "bodily", "pronunciation": "바-덜-리", "meaning": "신체의", "stressPart": 1},
         {"word": "constructive", "pronunciation": "컨-스트럭-티브", "meaning": "건설적인", "stressPart": 2},
-        {"word": "definite", "pronunciation": "데-퍼-닛", "meaning": "명확한, 확실한", "stressPart": 1}
+        {"word": "definite", "pronunciation": "데-퍼-닛", "meaning": "명확한, 확실한", "stressPart": 1},
+        {"word": "ecological", "pronunciation": "에-컬-라-지-컬", "meaning": "생태학적인", "stressPart": 3},
+        {"word": "faint", "pronunciation": "페인트", "meaning": "희미한, 기절하다", "stressPart": 1},
+        {"word": "foremost", "pronunciation": "포-모스트", "meaning": "맨 앞의, 가장 중요한", "stressPart": 1}
       ]
     },
     {
-      "day": 79,
-      "title": "하루 영어단어 DAY 79",
-      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 75,
+      "title": "하루 영어단어 DAY 75",
+      "description": "중등·고등 연결 어휘 20개 · 난이도 ★★★☆☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "ecological", "pronunciation": "에-컬-라-지-컬", "meaning": "생태학적인", "stressPart": 3},
-        {"word": "faint", "pronunciation": "페인트", "meaning": "희미한, 기절하다", "stressPart": 1},
-        {"word": "foremost", "pronunciation": "포-모스트", "meaning": "맨 앞의, 가장 중요한", "stressPart": 1},
         {"word": "hierarchy", "pronunciation": "하이-어-라-키", "meaning": "계층제, 서열", "stressPart": 1},
         {"word": "jointly", "pronunciation": "조인트-리", "meaning": "공동으로", "stressPart": 1},
         {"word": "notch", "pronunciation": "노치", "meaning": "홈, 단계", "stressPart": 1},
@@ -2132,17 +2021,17 @@ window.VOCABULARY_DATA = {
         {"word": "credible", "pronunciation": "크레-더-블", "meaning": "믿을 만한", "stressPart": 1},
         {"word": "fairness", "pronunciation": "페어-니스", "meaning": "공정함", "stressPart": 1},
         {"word": "herb", "pronunciation": "허브", "meaning": "허브, 약초", "stressPart": 1},
-        {"word": "immortal", "pronunciation": "이-모-틀", "meaning": "불멸의", "stressPart": 2}
+        {"word": "immortal", "pronunciation": "이-모-틀", "meaning": "불멸의", "stressPart": 2},
+        {"word": "interval", "pronunciation": "인-터-벌", "meaning": "간격, 휴식 시간", "stressPart": 1},
+        {"word": "lunar", "pronunciation": "루-너", "meaning": "달의", "stressPart": 1},
+        {"word": "memoir", "pronunciation": "멤-와", "meaning": "회고록", "stressPart": 1}
       ]
     },
     {
-      "day": 80,
-      "title": "하루 영어단어 DAY 80",
+      "day": 76,
+      "title": "하루 영어단어 DAY 76",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "interval", "pronunciation": "인-터-벌", "meaning": "간격, 휴식 시간", "stressPart": 1},
-        {"word": "lunar", "pronunciation": "루-너", "meaning": "달의", "stressPart": 1},
-        {"word": "memoir", "pronunciation": "멤-와", "meaning": "회고록", "stressPart": 1},
         {"word": "outrageous", "pronunciation": "아웃-레이-져스", "meaning": "터무니없는, 충격적인", "stressPart": 2},
         {"word": "prop", "pronunciation": "프랍", "meaning": "받치다, 소품", "stressPart": 1},
         {"word": "remarkably", "pronunciation": "리-마-커블-리", "meaning": "두드러지게, 놀랄 만큼", "stressPart": 2},
@@ -2159,17 +2048,17 @@ window.VOCABULARY_DATA = {
         {"word": "designation", "pronunciation": "데-직-네이-션", "meaning": "지정, 명칭", "stressPart": 3},
         {"word": "extinction", "pronunciation": "익스-팅크-션", "meaning": "멸종", "stressPart": 2},
         {"word": "gram", "pronunciation": "그램", "meaning": "그램(무게 단위)", "stressPart": 1},
-        {"word": "horrific", "pronunciation": "허-리-픽", "meaning": "끔찍한", "stressPart": 2}
+        {"word": "horrific", "pronunciation": "허-리-픽", "meaning": "끔찍한", "stressPart": 2},
+        {"word": "newsletter", "pronunciation": "뉴즈-레-터", "meaning": "소식지", "stressPart": 1},
+        {"word": "payroll", "pronunciation": "페이-롤", "meaning": "급여 대장", "stressPart": 1},
+        {"word": "pinch", "pronunciation": "핀치", "meaning": "꼬집다, 꼬집기", "stressPart": 1}
       ]
     },
     {
-      "day": 81,
-      "title": "하루 영어단어 DAY 81",
+      "day": 77,
+      "title": "하루 영어단어 DAY 77",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "newsletter", "pronunciation": "뉴즈-레-터", "meaning": "소식지", "stressPart": 1},
-        {"word": "payroll", "pronunciation": "페이-롤", "meaning": "급여 대장", "stressPart": 1},
-        {"word": "pinch", "pronunciation": "핀치", "meaning": "꼬집다, 꼬집기", "stressPart": 1},
         {"word": "reckon", "pronunciation": "레-컨", "meaning": "생각하다, 계산하다", "stressPart": 1},
         {"word": "tightly", "pronunciation": "타이트-리", "meaning": "단단히, 꽉", "stressPart": 1},
         {"word": "twitch", "pronunciation": "트위치", "meaning": "씰룩거리다", "stressPart": 1},
@@ -2186,17 +2075,17 @@ window.VOCABULARY_DATA = {
         {"word": "pyramid", "pronunciation": "피-러-미드", "meaning": "피라미드", "stressPart": 1},
         {"word": "rigid", "pronunciation": "리-짓", "meaning": "엄격한, 뻣뻣한", "stressPart": 1},
         {"word": "splendid", "pronunciation": "스플렌-디드", "meaning": "훌륭한, 화려한", "stressPart": 1},
-        {"word": "textile", "pronunciation": "텍-스타일", "meaning": "직물", "stressPart": 1}
+        {"word": "textile", "pronunciation": "텍-스타일", "meaning": "직물", "stressPart": 1},
+        {"word": "utilize", "pronunciation": "유-틸-라이즈", "meaning": "활용하다", "stressPart": 1},
+        {"word": "violate", "pronunciation": "바이-얼-레이트", "meaning": "위반하다", "stressPart": 1},
+        {"word": "ideally", "pronunciation": "아이-디-얼-리", "meaning": "이상적으로", "stressPart": 2}
       ]
     },
     {
-      "day": 82,
-      "title": "하루 영어단어 DAY 82",
+      "day": 78,
+      "title": "하루 영어단어 DAY 78",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "utilize", "pronunciation": "유-틸-라이즈", "meaning": "활용하다", "stressPart": 1},
-        {"word": "violate", "pronunciation": "바이-얼-레이트", "meaning": "위반하다", "stressPart": 1},
-        {"word": "ideally", "pronunciation": "아이-디-얼-리", "meaning": "이상적으로", "stressPart": 2},
         {"word": "noticeable", "pronunciation": "노-티서-블", "meaning": "눈에 띄는", "stressPart": 1},
         {"word": "worthy", "pronunciation": "워-디", "meaning": "가치 있는", "stressPart": 1},
         {"word": "amusement", "pronunciation": "어-뮤즈-먼트", "meaning": "즐거움, 오락", "stressPart": 2},
@@ -2213,17 +2102,17 @@ window.VOCABULARY_DATA = {
         {"word": "singular", "pronunciation": "싱-규-러", "meaning": "단수의, 비범한", "stressPart": 1},
         {"word": "thereof", "pronunciation": "데어-오브", "meaning": "그것의", "stressPart": 2},
         {"word": "unchanged", "pronunciation": "언-체인지드", "meaning": "변하지 않은", "stressPart": 2},
-        {"word": "vain", "pronunciation": "베인", "meaning": "헛된, 허영심 많은", "stressPart": 1}
+        {"word": "vain", "pronunciation": "베인", "meaning": "헛된, 허영심 많은", "stressPart": 1},
+        {"word": "pneumonia", "pronunciation": "뉴-모-니-아", "meaning": "폐렴", "stressPart": 2},
+        {"word": "consist", "pronunciation": "컨-시스트", "meaning": "이루어져 있다", "stressPart": 2},
+        {"word": "oppose", "pronunciation": "어-포즈", "meaning": "반대하다", "stressPart": 2}
       ]
     },
     {
-      "day": 83,
-      "title": "하루 영어단어 DAY 83",
+      "day": 79,
+      "title": "하루 영어단어 DAY 79",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "pneumonia", "pronunciation": "뉴-모-니-아", "meaning": "폐렴", "stressPart": 2},
-        {"word": "consist", "pronunciation": "컨-시스트", "meaning": "이루어져 있다", "stressPart": 2},
-        {"word": "oppose", "pronunciation": "어-포즈", "meaning": "반대하다", "stressPart": 2},
         {"word": "workforce", "pronunciation": "워크-포스", "meaning": "노동력", "stressPart": 1},
         {"word": "norm", "pronunciation": "놈", "meaning": "규범, 표준", "stressPart": 1},
         {"word": "occupy", "pronunciation": "아-큐-파이", "meaning": "차지하다, 점령하다", "stressPart": 1},
@@ -2240,17 +2129,17 @@ window.VOCABULARY_DATA = {
         {"word": "proxy", "pronunciation": "프락-시", "meaning": "대리, 대리인", "stressPart": 1},
         {"word": "resemble", "pronunciation": "리-젬-블", "meaning": "닮다", "stressPart": 2},
         {"word": "rumor", "pronunciation": "루-머", "meaning": "소문", "stressPart": 1},
-        {"word": "shrine", "pronunciation": "슈라인", "meaning": "성지, 사당", "stressPart": 1}
+        {"word": "shrine", "pronunciation": "슈라인", "meaning": "성지, 사당", "stressPart": 1},
+        {"word": "thrive", "pronunciation": "스라이브", "meaning": "번창하다", "stressPart": 1},
+        {"word": "unpaid", "pronunciation": "언-페이드", "meaning": "무급의, 미지급의", "stressPart": 2},
+        {"word": "warranty", "pronunciation": "워-런-티", "meaning": "품질 보증서", "stressPart": 1}
       ]
     },
     {
-      "day": 84,
-      "title": "하루 영어단어 DAY 84",
+      "day": 80,
+      "title": "하루 영어단어 DAY 80",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "thrive", "pronunciation": "스라이브", "meaning": "번창하다", "stressPart": 1},
-        {"word": "unpaid", "pronunciation": "언-페이드", "meaning": "무급의, 미지급의", "stressPart": 2},
-        {"word": "warranty", "pronunciation": "워-런-티", "meaning": "품질 보증서", "stressPart": 1},
         {"word": "arbitration", "pronunciation": "아-비-트레이-션", "meaning": "중재", "stressPart": 3},
         {"word": "bleed", "pronunciation": "블리드", "meaning": "피를 흘리다", "stressPart": 1},
         {"word": "choke", "pronunciation": "초크", "meaning": "질식시키다, 숨이 막히다", "stressPart": 1},
@@ -2267,17 +2156,17 @@ window.VOCABULARY_DATA = {
         {"word": "prose", "pronunciation": "프로즈", "meaning": "산문", "stressPart": 1},
         {"word": "razor", "pronunciation": "레이-저", "meaning": "면도기", "stressPart": 1},
         {"word": "slogan", "pronunciation": "슬로-건", "meaning": "구호, 슬로건", "stressPart": 1},
-        {"word": "steer", "pronunciation": "스티어", "meaning": "조종하다", "stressPart": 1}
+        {"word": "steer", "pronunciation": "스티어", "meaning": "조종하다", "stressPart": 1},
+        {"word": "temptation", "pronunciation": "템프-테이-션", "meaning": "유혹", "stressPart": 2},
+        {"word": "unlawful", "pronunciation": "언-로-펄", "meaning": "불법의", "stressPart": 2},
+        {"word": "voluntarily", "pronunciation": "발-런-테-러-리", "meaning": "자발적으로", "stressPart": 3}
       ]
     },
     {
-      "day": 85,
-      "title": "하루 영어단어 DAY 85",
+      "day": 81,
+      "title": "하루 영어단어 DAY 81",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "temptation", "pronunciation": "템프-테이-션", "meaning": "유혹", "stressPart": 2},
-        {"word": "unlawful", "pronunciation": "언-로-펄", "meaning": "불법의", "stressPart": 2},
-        {"word": "voluntarily", "pronunciation": "발-런-테-러-리", "meaning": "자발적으로", "stressPart": 3},
         {"word": "chaos", "pronunciation": "케이-아스", "meaning": "혼돈", "stressPart": 1},
         {"word": "exceed", "pronunciation": "익-시드", "meaning": "초과하다", "stressPart": 2},
         {"word": "outline", "pronunciation": "아웃-라인", "meaning": "개요, 윤곽", "stressPart": 1},
@@ -2294,17 +2183,17 @@ window.VOCABULARY_DATA = {
         {"word": "friction", "pronunciation": "프릭-션", "meaning": "마찰, 불화", "stressPart": 1},
         {"word": "hopeless", "pronunciation": "홉-리스", "meaning": "절망적인", "stressPart": 1},
         {"word": "indirectly", "pronunciation": "인-디-렉트-리", "meaning": "간접적으로", "stressPart": 3},
-        {"word": "instability", "pronunciation": "인-스터-빌-러-티", "meaning": "불안정", "stressPart": 3}
+        {"word": "instability", "pronunciation": "인-스터-빌-러-티", "meaning": "불안정", "stressPart": 3},
+        {"word": "lump", "pronunciation": "럼프", "meaning": "덩어리, 혹", "stressPart": 1},
+        {"word": "marginal", "pronunciation": "마-지-널", "meaning": "미미한, 주변의", "stressPart": 1},
+        {"word": "municipality", "pronunciation": "뮤-니-서-팰-러-티", "meaning": "지방 자치체", "stressPart": 4}
       ]
     },
     {
-      "day": 86,
-      "title": "하루 영어단어 DAY 86",
+      "day": 82,
+      "title": "하루 영어단어 DAY 82",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "lump", "pronunciation": "럼프", "meaning": "덩어리, 혹", "stressPart": 1},
-        {"word": "marginal", "pronunciation": "마-지-널", "meaning": "미미한, 주변의", "stressPart": 1},
-        {"word": "municipality", "pronunciation": "뮤-니-서-팰-러-티", "meaning": "지방 자치체", "stressPart": 4},
         {"word": "penetration", "pronunciation": "페-너-트레이-션", "meaning": "관통, 침투", "stressPart": 3},
         {"word": "prophecy", "pronunciation": "프라-퍼-시", "meaning": "예언", "stressPart": 1},
         {"word": "respectable", "pronunciation": "리-스펙-터-블", "meaning": "존경할 만한", "stressPart": 2},
@@ -2321,17 +2210,17 @@ window.VOCABULARY_DATA = {
         {"word": "fracture", "pronunciation": "프랙-처", "meaning": "골절, 부러뜨리다", "stressPart": 1},
         {"word": "gaze", "pronunciation": "게이즈", "meaning": "응시하다", "stressPart": 1},
         {"word": "idle", "pronunciation": "아이-들", "meaning": "게으른, 한가한", "stressPart": 1},
-        {"word": "meaningless", "pronunciation": "민-잉-리스", "meaning": "의미 없는", "stressPart": 1}
+        {"word": "meaningless", "pronunciation": "민-잉-리스", "meaning": "의미 없는", "stressPart": 1},
+        {"word": "oracle", "pronunciation": "오-러-클", "meaning": "신탁, 예언자", "stressPart": 1},
+        {"word": "premature", "pronunciation": "프리-머-추어", "meaning": "조기의, 시기상조의", "stressPart": 3},
+        {"word": "residency", "pronunciation": "레-지-던-시", "meaning": "거주, 레지던트 과정", "stressPart": 1}
       ]
     },
     {
-      "day": 87,
-      "title": "하루 영어단어 DAY 87",
+      "day": 83,
+      "title": "하루 영어단어 DAY 83",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "oracle", "pronunciation": "오-러-클", "meaning": "신탁, 예언자", "stressPart": 1},
-        {"word": "premature", "pronunciation": "프리-머-추어", "meaning": "조기의, 시기상조의", "stressPart": 3},
-        {"word": "residency", "pronunciation": "레-지-던-시", "meaning": "거주, 레지던트 과정", "stressPart": 1},
         {"word": "tidal", "pronunciation": "타이-들", "meaning": "조수의", "stressPart": 1},
         {"word": "unwilling", "pronunciation": "언-윌-링", "meaning": "꺼리는", "stressPart": 2},
         {"word": "verification", "pronunciation": "베-러-피-케이-션", "meaning": "확인, 검증", "stressPart": 4},
@@ -2348,17 +2237,17 @@ window.VOCABULARY_DATA = {
         {"word": "purity", "pronunciation": "퓨-러-티", "meaning": "순수함", "stressPart": 1},
         {"word": "scoop", "pronunciation": "스쿠프", "meaning": "국자, 퍼내다", "stressPart": 1},
         {"word": "trait", "pronunciation": "트레이트", "meaning": "특성", "stressPart": 1},
-        {"word": "addict", "pronunciation": "어-딕트", "meaning": "중독자", "stressPart": 2}
+        {"word": "addict", "pronunciation": "어-딕트", "meaning": "중독자", "stressPart": 2},
+        {"word": "communal", "pronunciation": "커-뮤-널", "meaning": "공동의, 공용의", "stressPart": 2},
+        {"word": "defect", "pronunciation": "디-펙트", "meaning": "결함, 결점", "stressPart": 1},
+        {"word": "durable", "pronunciation": "듀-러-블", "meaning": "내구성 있는", "stressPart": 1}
       ]
     },
     {
-      "day": 88,
-      "title": "하루 영어단어 DAY 88",
+      "day": 84,
+      "title": "하루 영어단어 DAY 84",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "communal", "pronunciation": "커-뮤-널", "meaning": "공동의, 공용의", "stressPart": 2},
-        {"word": "defect", "pronunciation": "디-펙트", "meaning": "결함, 결점", "stressPart": 1},
-        {"word": "durable", "pronunciation": "듀-러-블", "meaning": "내구성 있는", "stressPart": 1},
         {"word": "honeymoon", "pronunciation": "허-니-문", "meaning": "신혼여행", "stressPart": 1},
         {"word": "manifest", "pronunciation": "매-니-페스트", "meaning": "명백한, 나타내다", "stressPart": 1},
         {"word": "obese", "pronunciation": "오-비스", "meaning": "비만의", "stressPart": 2},
@@ -2375,17 +2264,17 @@ window.VOCABULARY_DATA = {
         {"word": "integrity", "pronunciation": "인-테-그러-티", "meaning": "진실성", "stressPart": 2},
         {"word": "dominate", "pronunciation": "다-머-네이트", "meaning": "지배하다", "stressPart": 1},
         {"word": "hypothesis", "pronunciation": "하이-파-써-시스", "meaning": "가설", "stressPart": 2},
-        {"word": "vague", "pronunciation": "베이그", "meaning": "모호한", "stressPart": 1}
+        {"word": "vague", "pronunciation": "베이그", "meaning": "모호한", "stressPart": 1},
+        {"word": "astonishing", "pronunciation": "어-스타-니-싱", "meaning": "놀라운", "stressPart": 2},
+        {"word": "chaotic", "pronunciation": "케이-아-틱", "meaning": "혼돈의", "stressPart": 2},
+        {"word": "commercially", "pronunciation": "커-머-셜-리", "meaning": "상업적으로", "stressPart": 2}
       ]
     },
     {
-      "day": 89,
-      "title": "하루 영어단어 DAY 89",
+      "day": 85,
+      "title": "하루 영어단어 DAY 85",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "astonishing", "pronunciation": "어-스타-니-싱", "meaning": "놀라운", "stressPart": 2},
-        {"word": "chaotic", "pronunciation": "케이-아-틱", "meaning": "혼돈의", "stressPart": 2},
-        {"word": "commercially", "pronunciation": "커-머-셜-리", "meaning": "상업적으로", "stressPart": 2},
         {"word": "focal", "pronunciation": "포-컬", "meaning": "초점의, 중심의", "stressPart": 1},
         {"word": "gladly", "pronunciation": "글래드-리", "meaning": "기꺼이", "stressPart": 1},
         {"word": "harness", "pronunciation": "하-니스", "meaning": "마구, 활용하다", "stressPart": 1},
@@ -2402,17 +2291,17 @@ window.VOCABULARY_DATA = {
         {"word": "molecule", "pronunciation": "말-리-큐-울", "meaning": "분자", "stressPart": 1},
         {"word": "peculiar", "pronunciation": "피-큐-리-어", "meaning": "독특한, 기묘한", "stressPart": 2},
         {"word": "advocate", "pronunciation": "애드-버-캇", "meaning": "옹호하다", "stressPart": 1},
-        {"word": "accelerate", "pronunciation": "액-셀-러-레이트", "meaning": "가속하다", "stressPart": 2}
+        {"word": "accelerate", "pronunciation": "액-셀-러-레이트", "meaning": "가속하다", "stressPart": 2},
+        {"word": "assign", "pronunciation": "어-사인", "meaning": "배정하다, 맡기다", "stressPart": 2},
+        {"word": "bulb", "pronunciation": "벌브", "meaning": "전구, 구근", "stressPart": 1},
+        {"word": "chew", "pronunciation": "추", "meaning": "씹다", "stressPart": 1}
       ]
     },
     {
-      "day": 90,
-      "title": "하루 영어단어 DAY 90",
+      "day": 86,
+      "title": "하루 영어단어 DAY 86",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "assign", "pronunciation": "어-사인", "meaning": "배정하다, 맡기다", "stressPart": 2},
-        {"word": "bulb", "pronunciation": "벌브", "meaning": "전구, 구근", "stressPart": 1},
-        {"word": "chew", "pronunciation": "추", "meaning": "씹다", "stressPart": 1},
         {"word": "demise", "pronunciation": "디-마이즈", "meaning": "종말, 소멸", "stressPart": 2},
         {"word": "dime", "pronunciation": "다임", "meaning": "10센트 동전", "stressPart": 1},
         {"word": "distributor", "pronunciation": "디스-트리-뷰-터", "meaning": "유통업자, 배급자", "stressPart": 2},
@@ -2429,17 +2318,17 @@ window.VOCABULARY_DATA = {
         {"word": "tilt", "pronunciation": "틸트", "meaning": "기울이다", "stressPart": 1},
         {"word": "veil", "pronunciation": "베일", "meaning": "베일, 가리다", "stressPart": 1},
         {"word": "genetically", "pronunciation": "저-네-티-컬-리", "meaning": "유전적으로", "stressPart": 2},
-        {"word": "fragile", "pronunciation": "프래-절", "meaning": "깨지기 쉬운", "stressPart": 1}
+        {"word": "fragile", "pronunciation": "프래-절", "meaning": "깨지기 쉬운", "stressPart": 1},
+        {"word": "anthropology", "pronunciation": "앤-쓰러-팔-러-지", "meaning": "인류학", "stressPart": 3},
+        {"word": "caliber", "pronunciation": "캐-리-버", "meaning": "구경, 역량", "stressPart": 1},
+        {"word": "crest", "pronunciation": "크레스트", "meaning": "꼭대기, 닭볏", "stressPart": 1}
       ]
     },
     {
-      "day": 91,
-      "title": "하루 영어단어 DAY 91",
+      "day": 87,
+      "title": "하루 영어단어 DAY 87",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "anthropology", "pronunciation": "앤-쓰러-팔-러-지", "meaning": "인류학", "stressPart": 3},
-        {"word": "caliber", "pronunciation": "캐-리-버", "meaning": "구경, 역량", "stressPart": 1},
-        {"word": "crest", "pronunciation": "크레스트", "meaning": "꼭대기, 닭볏", "stressPart": 1},
         {"word": "derivative", "pronunciation": "디-리-버-티브", "meaning": "파생물, 파생된", "stressPart": 2},
         {"word": "driveway", "pronunciation": "드라이브-웨이", "meaning": "진입로", "stressPart": 1},
         {"word": "fuzzy", "pronunciation": "퍼-지", "meaning": "솜털 같은, 흐릿한", "stressPart": 1},
@@ -2456,17 +2345,17 @@ window.VOCABULARY_DATA = {
         {"word": "adequately", "pronunciation": "애-디-퀴트-리", "meaning": "충분히, 적절히", "stressPart": 1},
         {"word": "approximate", "pronunciation": "어-프락-서-멋", "meaning": "대략적인", "stressPart": 2},
         {"word": "breakup", "pronunciation": "브레이크-업", "meaning": "결별, 해체", "stressPart": 1},
-        {"word": "cove", "pronunciation": "코브", "meaning": "작은 만", "stressPart": 1}
+        {"word": "cove", "pronunciation": "코브", "meaning": "작은 만", "stressPart": 1},
+        {"word": "deficiency", "pronunciation": "디-피-션-시", "meaning": "결핍, 부족", "stressPart": 2},
+        {"word": "dummy", "pronunciation": "더-미", "meaning": "인체 모형, 가짜의", "stressPart": 1},
+        {"word": "flank", "pronunciation": "플랭크", "meaning": "옆구리, 측면", "stressPart": 1}
       ]
     },
     {
-      "day": 92,
-      "title": "하루 영어단어 DAY 92",
+      "day": 88,
+      "title": "하루 영어단어 DAY 88",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "deficiency", "pronunciation": "디-피-션-시", "meaning": "결핍, 부족", "stressPart": 2},
-        {"word": "dummy", "pronunciation": "더-미", "meaning": "인체 모형, 가짜의", "stressPart": 1},
-        {"word": "flank", "pronunciation": "플랭크", "meaning": "옆구리, 측면", "stressPart": 1},
         {"word": "incidence", "pronunciation": "인-서-던스", "meaning": "발생률", "stressPart": 1},
         {"word": "lever", "pronunciation": "레-버", "meaning": "지렛대", "stressPart": 1},
         {"word": "mutation", "pronunciation": "뮤-테이-션", "meaning": "돌연변이, 변화", "stressPart": 2},
@@ -2483,17 +2372,17 @@ window.VOCABULARY_DATA = {
         {"word": "peacefully", "pronunciation": "피스-펄-리", "meaning": "평화롭게", "stressPart": 1},
         {"word": "portray", "pronunciation": "포-트레이", "meaning": "묘사하다, 연기하다", "stressPart": 2},
         {"word": "reconsider", "pronunciation": "리-컨-시-더", "meaning": "재고하다", "stressPart": 3},
-        {"word": "rite", "pronunciation": "라이트", "meaning": "의식, 의례", "stressPart": 1}
+        {"word": "rite", "pronunciation": "라이트", "meaning": "의식, 의례", "stressPart": 1},
+        {"word": "seldom", "pronunciation": "셀-덤", "meaning": "좀처럼 ~않는", "stressPart": 1},
+        {"word": "subdivision", "pronunciation": "섭-디-비-전", "meaning": "세분, 분양지", "stressPart": 1},
+        {"word": "unavailable", "pronunciation": "언-어-베일-러-블", "meaning": "이용할 수 없는", "stressPart": 3}
       ]
     },
     {
-      "day": 93,
-      "title": "하루 영어단어 DAY 93",
+      "day": 89,
+      "title": "하루 영어단어 DAY 89",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "seldom", "pronunciation": "셀-덤", "meaning": "좀처럼 ~않는", "stressPart": 1},
-        {"word": "subdivision", "pronunciation": "섭-디-비-전", "meaning": "세분, 분양지", "stressPart": 1},
-        {"word": "unavailable", "pronunciation": "언-어-베일-러-블", "meaning": "이용할 수 없는", "stressPart": 3},
         {"word": "warden", "pronunciation": "워-든", "meaning": "감시인, 교도소장", "stressPart": 1},
         {"word": "alpine", "pronunciation": "앨-파인", "meaning": "높은 산의", "stressPart": 1},
         {"word": "barbecue", "pronunciation": "바-비-큐", "meaning": "바비큐", "stressPart": 1},
@@ -2510,17 +2399,17 @@ window.VOCABULARY_DATA = {
         {"word": "drift", "pronunciation": "드리프트", "meaning": "표류하다, 떠내려가다", "stressPart": 1},
         {"word": "persuade", "pronunciation": "퍼-스웨이드", "meaning": "설득하다", "stressPart": 2},
         {"word": "absorb", "pronunciation": "업-솝", "meaning": "흡수하다, 몰두시키다", "stressPart": 2},
-        {"word": "accompany", "pronunciation": "어-컴-퍼-니", "meaning": "동반하다, 반주하다", "stressPart": 2}
+        {"word": "accompany", "pronunciation": "어-컴-퍼-니", "meaning": "동반하다, 반주하다", "stressPart": 2},
+        {"word": "affinity", "pronunciation": "어-피-니-티", "meaning": "친밀감, 유사성", "stressPart": 2},
+        {"word": "chap", "pronunciation": "챕", "meaning": "녀석, 놈", "stressPart": 1},
+        {"word": "enclosure", "pronunciation": "인-클로-저", "meaning": "울타리, 동봉물", "stressPart": 2}
       ]
     },
     {
-      "day": 94,
-      "title": "하루 영어단어 DAY 94",
+      "day": 90,
+      "title": "하루 영어단어 DAY 90",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "affinity", "pronunciation": "어-피-니-티", "meaning": "친밀감, 유사성", "stressPart": 2},
-        {"word": "chap", "pronunciation": "챕", "meaning": "녀석, 놈", "stressPart": 1},
-        {"word": "enclosure", "pronunciation": "인-클로-저", "meaning": "울타리, 동봉물", "stressPart": 2},
         {"word": "factual", "pronunciation": "팩-추-얼", "meaning": "사실의", "stressPart": 1},
         {"word": "fraudulent", "pronunciation": "프로-줄-런트", "meaning": "사기의, 부정한", "stressPart": 1},
         {"word": "geek", "pronunciation": "긱", "meaning": "괴짜, 전문가", "stressPart": 1},
@@ -2537,17 +2426,17 @@ window.VOCABULARY_DATA = {
         {"word": "scarce", "pronunciation": "스케어스", "meaning": "부족한", "stressPart": 1},
         {"word": "slippery", "pronunciation": "슬리-퍼-리", "meaning": "미끄러운", "stressPart": 1},
         {"word": "spectacle", "pronunciation": "스펙-터-클", "meaning": "광경, 구경거리", "stressPart": 1},
-        {"word": "symposium", "pronunciation": "심-포-지-엄", "meaning": "토론회, 심포지엄", "stressPart": 2}
+        {"word": "symposium", "pronunciation": "심-포-지-엄", "meaning": "토론회, 심포지엄", "stressPart": 2},
+        {"word": "unrest", "pronunciation": "언-레스트", "meaning": "불안, 소요", "stressPart": 2},
+        {"word": "weary", "pronunciation": "위-리", "meaning": "피곤한, 지친", "stressPart": 1},
+        {"word": "jasmine", "pronunciation": "재-즈-민", "meaning": "재스민", "stressPart": 1}
       ]
     },
     {
-      "day": 95,
-      "title": "하루 영어단어 DAY 95",
+      "day": 91,
+      "title": "하루 영어단어 DAY 91",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "unrest", "pronunciation": "언-레스트", "meaning": "불안, 소요", "stressPart": 2},
-        {"word": "weary", "pronunciation": "위-리", "meaning": "피곤한, 지친", "stressPart": 1},
-        {"word": "jasmine", "pronunciation": "재-즈-민", "meaning": "재스민", "stressPart": 1},
         {"word": "adjustable", "pronunciation": "어-저스-터-블", "meaning": "조절 가능한", "stressPart": 2},
         {"word": "astronaut", "pronunciation": "애-스트러-노트", "meaning": "우주 비행사", "stressPart": 1},
         {"word": "authenticity", "pronunciation": "오-썬-티-서-티", "meaning": "진짜임, 진정성", "stressPart": 3},
@@ -2564,17 +2453,17 @@ window.VOCABULARY_DATA = {
         {"word": "vacant", "pronunciation": "베이-컨트", "meaning": "비어 있는", "stressPart": 1},
         {"word": "corrupt", "pronunciation": "커-럽트", "meaning": "부패한", "stressPart": 2},
         {"word": "tragedy", "pronunciation": "트래-저-디", "meaning": "비극", "stressPart": 1},
-        {"word": "cooperate", "pronunciation": "코-아-퍼-레이트", "meaning": "협력하다", "stressPart": 2}
+        {"word": "cooperate", "pronunciation": "코-아-퍼-레이트", "meaning": "협력하다", "stressPart": 2},
+        {"word": "distribute", "pronunciation": "디스-트리-뷰트", "meaning": "분배하다", "stressPart": 2},
+        {"word": "neglect", "pronunciation": "니-글렉트", "meaning": "소홀히 하다, 방치", "stressPart": 2},
+        {"word": "browse", "pronunciation": "브라우즈", "meaning": "훑어보다, 검색하다", "stressPart": 1}
       ]
     },
     {
-      "day": 96,
-      "title": "하루 영어단어 DAY 96",
+      "day": 92,
+      "title": "하루 영어단어 DAY 92",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "distribute", "pronunciation": "디스-트리-뷰트", "meaning": "분배하다", "stressPart": 2},
-        {"word": "neglect", "pronunciation": "니-글렉트", "meaning": "소홀히 하다, 방치", "stressPart": 2},
-        {"word": "browse", "pronunciation": "브라우즈", "meaning": "훑어보다, 검색하다", "stressPart": 1},
         {"word": "compatibility", "pronunciation": "컴-패-터-빌-러-티", "meaning": "호환성", "stressPart": 4},
         {"word": "disrupt", "pronunciation": "디스-럽트", "meaning": "방해하다, 혼란시키다", "stressPart": 2},
         {"word": "economical", "pronunciation": "이-커-나-미-컬", "meaning": "경제적인, 절약하는", "stressPart": 3},
@@ -2591,17 +2480,17 @@ window.VOCABULARY_DATA = {
         {"word": "blackout", "pronunciation": "블랙-아웃", "meaning": "정전, 일시적 의식 상실", "stressPart": 1},
         {"word": "competence", "pronunciation": "캄-피-턴스", "meaning": "능력, 역량", "stressPart": 1},
         {"word": "courtroom", "pronunciation": "코트-룸", "meaning": "법정", "stressPart": 1},
-        {"word": "dictate", "pronunciation": "딕-테이트", "meaning": "받아쓰게 하다, 명령하다", "stressPart": 2}
+        {"word": "dictate", "pronunciation": "딕-테이트", "meaning": "받아쓰게 하다, 명령하다", "stressPart": 2},
+        {"word": "influx", "pronunciation": "인-플럭스", "meaning": "유입, 쇄도", "stressPart": 1},
+        {"word": "needy", "pronunciation": "니-디", "meaning": "가난한, 어려운", "stressPart": 1},
+        {"word": "priceless", "pronunciation": "프라이스-리스", "meaning": "값을 매길 수 없는, 매우 귀중한", "stressPart": 1}
       ]
     },
     {
-      "day": 97,
-      "title": "하루 영어단어 DAY 97",
+      "day": 93,
+      "title": "하루 영어단어 DAY 93",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "influx", "pronunciation": "인-플럭스", "meaning": "유입, 쇄도", "stressPart": 1},
-        {"word": "needy", "pronunciation": "니-디", "meaning": "가난한, 어려운", "stressPart": 1},
-        {"word": "priceless", "pronunciation": "프라이스-리스", "meaning": "값을 매길 수 없는, 매우 귀중한", "stressPart": 1},
         {"word": "rotate", "pronunciation": "로-테이트", "meaning": "회전하다, 교대하다", "stressPart": 1},
         {"word": "silently", "pronunciation": "사일-런트-리", "meaning": "조용히, 말없이", "stressPart": 1},
         {"word": "swipe", "pronunciation": "스와이프", "meaning": "훔치다, 긁어 넘기다", "stressPart": 1},
@@ -2618,17 +2507,17 @@ window.VOCABULARY_DATA = {
         {"word": "dwell", "pronunciation": "드웰", "meaning": "살다, 거주하다", "stressPart": 1},
         {"word": "immensely", "pronunciation": "이-멘스-리", "meaning": "엄청나게", "stressPart": 2},
         {"word": "indicative", "pronunciation": "인-디-커-티브", "meaning": "나타내는, 암시하는", "stressPart": 2},
-        {"word": "metropolis", "pronunciation": "머-트라-펄-리스", "meaning": "대도시", "stressPart": 2}
+        {"word": "metropolis", "pronunciation": "머-트라-펄-리스", "meaning": "대도시", "stressPart": 2},
+        {"word": "procession", "pronunciation": "프러-세-션", "meaning": "행렬, 행진", "stressPart": 2},
+        {"word": "satisfactory", "pronunciation": "새-티스-팩-터-리", "meaning": "만족스러운", "stressPart": 3},
+        {"word": "undo", "pronunciation": "언-두", "meaning": "원상태로 돌리다, 풀다", "stressPart": 2}
       ]
     },
     {
-      "day": 98,
-      "title": "하루 영어단어 DAY 98",
+      "day": 94,
+      "title": "하루 영어단어 DAY 94",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "procession", "pronunciation": "프러-세-션", "meaning": "행렬, 행진", "stressPart": 2},
-        {"word": "satisfactory", "pronunciation": "새-티스-팩-터-리", "meaning": "만족스러운", "stressPart": 3},
-        {"word": "undo", "pronunciation": "언-두", "meaning": "원상태로 돌리다, 풀다", "stressPart": 2},
         {"word": "wary", "pronunciation": "웨어-리", "meaning": "경계하는, 조심하는", "stressPart": 1},
         {"word": "invent", "pronunciation": "인-벤트", "meaning": "발명하다", "stressPart": 2},
         {"word": "eternal", "pronunciation": "이-터-널", "meaning": "영원한", "stressPart": 2},
@@ -2645,17 +2534,17 @@ window.VOCABULARY_DATA = {
         {"word": "planetary", "pronunciation": "플래-니-테-리", "meaning": "행성의", "stressPart": 1},
         {"word": "promoter", "pronunciation": "프러-모-터", "meaning": "주최자, 촉진자", "stressPart": 2},
         {"word": "rhyme", "pronunciation": "라임", "meaning": "운, 운이 맞다", "stressPart": 1},
-        {"word": "spree", "pronunciation": "스프리", "meaning": "흥청망청 하기", "stressPart": 1}
+        {"word": "spree", "pronunciation": "스프리", "meaning": "흥청망청 하기", "stressPart": 1},
+        {"word": "sweaty", "pronunciation": "스웨-티", "meaning": "땀에 젖은", "stressPart": 1},
+        {"word": "vapor", "pronunciation": "베이-퍼", "meaning": "증기", "stressPart": 1},
+        {"word": "witty", "pronunciation": "위-티", "meaning": "재치 있는", "stressPart": 1}
       ]
     },
     {
-      "day": 99,
-      "title": "하루 영어단어 DAY 99",
+      "day": 95,
+      "title": "하루 영어단어 DAY 95",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "sweaty", "pronunciation": "스웨-티", "meaning": "땀에 젖은", "stressPart": 1},
-        {"word": "vapor", "pronunciation": "베이-퍼", "meaning": "증기", "stressPart": 1},
-        {"word": "witty", "pronunciation": "위-티", "meaning": "재치 있는", "stressPart": 1},
         {"word": "diploma", "pronunciation": "디-플로-마", "meaning": "졸업장", "stressPart": 2},
         {"word": "attach", "pronunciation": "어-태치", "meaning": "붙이다, 첨부하다", "stressPart": 2},
         {"word": "bind", "pronunciation": "바인드", "meaning": "묶다, 구속하다", "stressPart": 1},
@@ -2672,17 +2561,17 @@ window.VOCABULARY_DATA = {
         {"word": "longevity", "pronunciation": "란-제-버-티", "meaning": "장수, 수명", "stressPart": 2},
         {"word": "luxurious", "pronunciation": "럭-셔-리-어스", "meaning": "호화로운", "stressPart": 2},
         {"word": "mystical", "pronunciation": "미스-티-컬", "meaning": "신비로운", "stressPart": 1},
-        {"word": "penetrate", "pronunciation": "페-너-트레이트", "meaning": "관통하다, 침투하다", "stressPart": 1}
+        {"word": "penetrate", "pronunciation": "페-너-트레이트", "meaning": "관통하다, 침투하다", "stressPart": 1},
+        {"word": "plural", "pronunciation": "플루-럴", "meaning": "복수의", "stressPart": 1},
+        {"word": "rampant", "pronunciation": "램-펀트", "meaning": "만연한, 걷잡을 수 없는", "stressPart": 1},
+        {"word": "safeguard", "pronunciation": "세이프-가드", "meaning": "보호하다, 안전장치", "stressPart": 1}
       ]
     },
     {
-      "day": 100,
-      "title": "하루 영어단어 DAY 100",
+      "day": 96,
+      "title": "하루 영어단어 DAY 96",
       "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "plural", "pronunciation": "플루-럴", "meaning": "복수의", "stressPart": 1},
-        {"word": "rampant", "pronunciation": "램-펀트", "meaning": "만연한, 걷잡을 수 없는", "stressPart": 1},
-        {"word": "safeguard", "pronunciation": "세이프-가드", "meaning": "보호하다, 안전장치", "stressPart": 1},
         {"word": "slang", "pronunciation": "슬랭", "meaning": "속어", "stressPart": 1},
         {"word": "summon", "pronunciation": "서-먼", "meaning": "소환하다, 불러내다", "stressPart": 1},
         {"word": "tuck", "pronunciation": "턱", "meaning": "밀어 넣다, 접어 넣다", "stressPart": 1},
@@ -2699,17 +2588,17 @@ window.VOCABULARY_DATA = {
         {"word": "methane", "pronunciation": "메-테인", "meaning": "메탄", "stressPart": 1},
         {"word": "optimum", "pronunciation": "압-티-멈", "meaning": "최적의", "stressPart": 1},
         {"word": "physiological", "pronunciation": "피-지-얼-라-지-컬", "meaning": "생리학적인", "stressPart": 4},
-        {"word": "quartet", "pronunciation": "쿼-텟", "meaning": "4중주, 4인조", "stressPart": 2}
+        {"word": "quartet", "pronunciation": "쿼-텟", "meaning": "4중주, 4인조", "stressPart": 2},
+        {"word": "restrictive", "pronunciation": "리-스트릭-티브", "meaning": "제한하는", "stressPart": 2},
+        {"word": "screenplay", "pronunciation": "스크린-플레이", "meaning": "시나리오, 극본", "stressPart": 1},
+        {"word": "transcription", "pronunciation": "트랜-스크립-션", "meaning": "필사, 전사", "stressPart": 2}
       ]
     },
     {
-      "day": 101,
-      "title": "하루 영어단어 DAY 101",
-      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 97,
+      "title": "하루 영어단어 DAY 97",
+      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "restrictive", "pronunciation": "리-스트릭-티브", "meaning": "제한하는", "stressPart": 2},
-        {"word": "screenplay", "pronunciation": "스크린-플레이", "meaning": "시나리오, 극본", "stressPart": 1},
-        {"word": "transcription", "pronunciation": "트랜-스크립-션", "meaning": "필사, 전사", "stressPart": 2},
         {"word": "invaluable", "pronunciation": "인-밸-류-어-블", "meaning": "매우 귀중한", "stressPart": 2},
         {"word": "unrealistic", "pronunciation": "언-리-얼-리스-틱", "meaning": "비현실적인", "stressPart": 4},
         {"word": "inevitable", "pronunciation": "인-에-비-터-블", "meaning": "피할 수 없는", "stressPart": 2},
@@ -2726,17 +2615,17 @@ window.VOCABULARY_DATA = {
         {"word": "pastry", "pronunciation": "페이-스트리", "meaning": "페이스트리, 과자류", "stressPart": 1},
         {"word": "persist", "pronunciation": "퍼-시스트", "meaning": "고집하다, 지속하다", "stressPart": 2},
         {"word": "quirky", "pronunciation": "퀴-르키", "meaning": "특이한, 별난", "stressPart": 1},
-        {"word": "recess", "pronunciation": "리-세스", "meaning": "휴식 시간, 휴회", "stressPart": 2}
+        {"word": "recess", "pronunciation": "리-세스", "meaning": "휴식 시간, 휴회", "stressPart": 2},
+        {"word": "residue", "pronunciation": "레-저-듀", "meaning": "잔여물", "stressPart": 1},
+        {"word": "sentimental", "pronunciation": "센-터-멘-틀", "meaning": "감상적인", "stressPart": 3},
+        {"word": "stealth", "pronunciation": "스텔스", "meaning": "몰래 하기, 은밀함", "stressPart": 1}
       ]
     },
     {
-      "day": 102,
-      "title": "하루 영어단어 DAY 102",
-      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 98,
+      "title": "하루 영어단어 DAY 98",
+      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "residue", "pronunciation": "레-저-듀", "meaning": "잔여물", "stressPart": 1},
-        {"word": "sentimental", "pronunciation": "센-터-멘-틀", "meaning": "감상적인", "stressPart": 3},
-        {"word": "stealth", "pronunciation": "스텔스", "meaning": "몰래 하기, 은밀함", "stressPart": 1},
         {"word": "syntax", "pronunciation": "신-택스", "meaning": "구문론, 문장 구조", "stressPart": 1},
         {"word": "unreliable", "pronunciation": "언-리-라이-어-블", "meaning": "믿을 수 없는", "stressPart": 3},
         {"word": "vomit", "pronunciation": "바-밋", "meaning": "토하다", "stressPart": 1},
@@ -2753,17 +2642,17 @@ window.VOCABULARY_DATA = {
         {"word": "dishonest", "pronunciation": "디스-아-니스트", "meaning": "정직하지 않은", "stressPart": 2},
         {"word": "encyclopedia", "pronunciation": "인-사이-클러-피-디-어", "meaning": "백과사전", "stressPart": 4},
         {"word": "enrichment", "pronunciation": "인-리치-먼트", "meaning": "풍부하게 함, 강화", "stressPart": 2},
-        {"word": "eruption", "pronunciation": "이-럽-션", "meaning": "분출, 폭발", "stressPart": 2}
+        {"word": "eruption", "pronunciation": "이-럽-션", "meaning": "분출, 폭발", "stressPart": 2},
+        {"word": "flirt", "pronunciation": "플러트", "meaning": "추파를 던지다, 희롱하다", "stressPart": 1},
+        {"word": "hateful", "pronunciation": "헤이트-펄", "meaning": "미운, 가증스러운", "stressPart": 1},
+        {"word": "inherit", "pronunciation": "인-헤-릿", "meaning": "물려받다", "stressPart": 2}
       ]
     },
     {
-      "day": 103,
-      "title": "하루 영어단어 DAY 103",
-      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 99,
+      "title": "하루 영어단어 DAY 99",
+      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "flirt", "pronunciation": "플러트", "meaning": "추파를 던지다, 희롱하다", "stressPart": 1},
-        {"word": "hateful", "pronunciation": "헤이트-펄", "meaning": "미운, 가증스러운", "stressPart": 1},
-        {"word": "inherit", "pronunciation": "인-헤-릿", "meaning": "물려받다", "stressPart": 2},
         {"word": "platoon", "pronunciation": "플러-툰", "meaning": "소대", "stressPart": 2},
         {"word": "residual", "pronunciation": "리-지-주-얼", "meaning": "잔여의", "stressPart": 2},
         {"word": "sneaky", "pronunciation": "스니-키", "meaning": "몰래 하는, 교활한", "stressPart": 1},
@@ -2780,17 +2669,17 @@ window.VOCABULARY_DATA = {
         {"word": "descend", "pronunciation": "디-센드", "meaning": "내려가다", "stressPart": 2},
         {"word": "diversion", "pronunciation": "다이-버-전", "meaning": "전환, 기분 전환", "stressPart": 2},
         {"word": "incidentally", "pronunciation": "인-서-덴-틀-리", "meaning": "그런데, 부수적으로", "stressPart": 3},
-        {"word": "loft", "pronunciation": "로프트", "meaning": "다락방", "stressPart": 1}
+        {"word": "loft", "pronunciation": "로프트", "meaning": "다락방", "stressPart": 1},
+        {"word": "oversee", "pronunciation": "오-버-시", "meaning": "감독하다", "stressPart": 1},
+        {"word": "parenthood", "pronunciation": "페-런트-후드", "meaning": "부모임", "stressPart": 1},
+        {"word": "procedural", "pronunciation": "프러-시-저-럴", "meaning": "절차상의", "stressPart": 2}
       ]
     },
     {
-      "day": 104,
-      "title": "하루 영어단어 DAY 104",
-      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "day": 100,
+      "title": "하루 영어단어 DAY 100",
+      "description": "고등 핵심 어휘 20개 · 난이도 ★★★★☆ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "oversee", "pronunciation": "오-버-시", "meaning": "감독하다", "stressPart": 1},
-        {"word": "parenthood", "pronunciation": "페-런트-후드", "meaning": "부모임", "stressPart": 1},
-        {"word": "procedural", "pronunciation": "프러-시-저-럴", "meaning": "절차상의", "stressPart": 2},
         {"word": "quotation", "pronunciation": "쿠오-테이-션", "meaning": "인용, 견적", "stressPart": 2},
         {"word": "ridiculously", "pronunciation": "리-디-큘-러스-리", "meaning": "우스꽝스럽게, 터무니없이", "stressPart": 2},
         {"word": "speculative", "pronunciation": "스페-큘-러-티브", "meaning": "추측의, 투기적인", "stressPart": 1},
@@ -2807,17 +2696,17 @@ window.VOCABULARY_DATA = {
         {"word": "overload", "pronunciation": "오-버-로드", "meaning": "과부하, 과적하다", "stressPart": 1},
         {"word": "pilgrimage", "pronunciation": "필-그러-미지", "meaning": "순례", "stressPart": 1},
         {"word": "reconcile", "pronunciation": "레-컨-사일", "meaning": "화해시키다, 조화시키다", "stressPart": 1},
-        {"word": "shovel", "pronunciation": "셔-블", "meaning": "삽", "stressPart": 1}
+        {"word": "shovel", "pronunciation": "셔-블", "meaning": "삽", "stressPart": 1},
+        {"word": "tedious", "pronunciation": "티-디-어스", "meaning": "지루한", "stressPart": 1},
+        {"word": "authentic", "pronunciation": "오-쎈-틱", "meaning": "진짜의", "stressPart": 2},
+        {"word": "magnificent", "pronunciation": "맥-니-피-슨트", "meaning": "웅장한", "stressPart": 2}
       ]
     },
     {
-      "day": 105,
-      "title": "하루 영어단어 DAY 105",
+      "day": 101,
+      "title": "하루 영어단어 DAY 101",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "tedious", "pronunciation": "티-디-어스", "meaning": "지루한", "stressPart": 1},
-        {"word": "authentic", "pronunciation": "오-쎈-틱", "meaning": "진짜의", "stressPart": 2},
-        {"word": "magnificent", "pronunciation": "맥-니-피-슨트", "meaning": "웅장한", "stressPart": 2},
         {"word": "enhance", "pronunciation": "인-핸스", "meaning": "향상시키다", "stressPart": 2},
         {"word": "astronomical", "pronunciation": "애-스트러-나-미-컬", "meaning": "천문학적인, 엄청난", "stressPart": 3},
         {"word": "axle", "pronunciation": "액-슬", "meaning": "차축", "stressPart": 1},
@@ -2834,17 +2723,17 @@ window.VOCABULARY_DATA = {
         {"word": "mindful", "pronunciation": "마인드-펄", "meaning": "유념하는", "stressPart": 1},
         {"word": "myriad", "pronunciation": "미-리-어드", "meaning": "무수한", "stressPart": 1},
         {"word": "negativity", "pronunciation": "네-거-티-비-티", "meaning": "부정적임", "stressPart": 3},
-        {"word": "paddle", "pronunciation": "패-들", "meaning": "노, 노를 젓다", "stressPart": 1}
+        {"word": "paddle", "pronunciation": "패-들", "meaning": "노, 노를 젓다", "stressPart": 1},
+        {"word": "plunge", "pronunciation": "플런지", "meaning": "뛰어들다, 급락하다", "stressPart": 1},
+        {"word": "radiant", "pronunciation": "레이-디-언트", "meaning": "빛나는, 밝은", "stressPart": 1},
+        {"word": "remorse", "pronunciation": "리-몰스", "meaning": "양심의 가책, 후회", "stressPart": 2}
       ]
     },
     {
-      "day": 106,
-      "title": "하루 영어단어 DAY 106",
+      "day": 102,
+      "title": "하루 영어단어 DAY 102",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "plunge", "pronunciation": "플런지", "meaning": "뛰어들다, 급락하다", "stressPart": 1},
-        {"word": "radiant", "pronunciation": "레이-디-언트", "meaning": "빛나는, 밝은", "stressPart": 1},
-        {"word": "remorse", "pronunciation": "리-몰스", "meaning": "양심의 가책, 후회", "stressPart": 2},
         {"word": "showdown", "pronunciation": "쇼-다운", "meaning": "대결, 최후 결전", "stressPart": 1},
         {"word": "supplemental", "pronunciation": "서-플러-멘-틀", "meaning": "보충의", "stressPart": 3},
         {"word": "unconditional", "pronunciation": "언-컨-디-셔-널", "meaning": "무조건적인", "stressPart": 3},
@@ -2861,17 +2750,17 @@ window.VOCABULARY_DATA = {
         {"word": "envoy", "pronunciation": "엔-보이", "meaning": "사절, 특사", "stressPart": 1},
         {"word": "fabrication", "pronunciation": "패-브리-케이-션", "meaning": "제작, 날조", "stressPart": 3},
         {"word": "herring", "pronunciation": "헤-링", "meaning": "청어", "stressPart": 1},
-        {"word": "incompatible", "pronunciation": "인-컴-패-터-블", "meaning": "양립할 수 없는", "stressPart": 3}
+        {"word": "incompatible", "pronunciation": "인-컴-패-터-블", "meaning": "양립할 수 없는", "stressPart": 3},
+        {"word": "kidnap", "pronunciation": "킫-냅", "meaning": "납치하다", "stressPart": 1},
+        {"word": "patiently", "pronunciation": "페이-션트-리", "meaning": "참을성 있게", "stressPart": 1},
+        {"word": "progressively", "pronunciation": "프러-그레-시브-리", "meaning": "점진적으로", "stressPart": 2}
       ]
     },
     {
-      "day": 107,
-      "title": "하루 영어단어 DAY 107",
+      "day": 103,
+      "title": "하루 영어단어 DAY 103",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "kidnap", "pronunciation": "킫-냅", "meaning": "납치하다", "stressPart": 1},
-        {"word": "patiently", "pronunciation": "페이-션트-리", "meaning": "참을성 있게", "stressPart": 1},
-        {"word": "progressively", "pronunciation": "프러-그레-시브-리", "meaning": "점진적으로", "stressPart": 2},
         {"word": "repetition", "pronunciation": "레-피-티-션", "meaning": "반복", "stressPart": 3},
         {"word": "righteousness", "pronunciation": "라이-처스-니스", "meaning": "정의로움, 올바름", "stressPart": 1},
         {"word": "speculate", "pronunciation": "스페-큘-레이트", "meaning": "추측하다, 투기하다", "stressPart": 1},
@@ -2888,17 +2777,17 @@ window.VOCABULARY_DATA = {
         {"word": "landslide", "pronunciation": "랜드-슬라이드", "meaning": "산사태, 압도적 승리", "stressPart": 1},
         {"word": "notation", "pronunciation": "노-테이-션", "meaning": "표기법", "stressPart": 2},
         {"word": "paranormal", "pronunciation": "패-러-노-멀", "meaning": "초자연적인", "stressPart": 3},
-        {"word": "politely", "pronunciation": "펄-라이트-리", "meaning": "공손하게", "stressPart": 2}
+        {"word": "politely", "pronunciation": "펄-라이트-리", "meaning": "공손하게", "stressPart": 2},
+        {"word": "rethink", "pronunciation": "리-씽크", "meaning": "다시 생각하다", "stressPart": 2},
+        {"word": "throttle", "pronunciation": "스롯-틀", "meaning": "조절 밸브, 목을 조르다", "stressPart": 1},
+        {"word": "underage", "pronunciation": "언-더-레이지", "meaning": "미성년의", "stressPart": 1}
       ]
     },
     {
-      "day": 108,
-      "title": "하루 영어단어 DAY 108",
+      "day": 104,
+      "title": "하루 영어단어 DAY 104",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "rethink", "pronunciation": "리-씽크", "meaning": "다시 생각하다", "stressPart": 2},
-        {"word": "throttle", "pronunciation": "스롯-틀", "meaning": "조절 밸브, 목을 조르다", "stressPart": 1},
-        {"word": "underage", "pronunciation": "언-더-레이지", "meaning": "미성년의", "stressPart": 1},
         {"word": "vortex", "pronunciation": "보-텍스", "meaning": "소용돌이", "stressPart": 1},
         {"word": "bizarre", "pronunciation": "비-자", "meaning": "기이한", "stressPart": 2},
         {"word": "confuse", "pronunciation": "컨-퓨즈", "meaning": "혼란시키다", "stressPart": 2},
@@ -2915,17 +2804,17 @@ window.VOCABULARY_DATA = {
         {"word": "criterion", "pronunciation": "크라이-티-리-언", "meaning": "기준", "stressPart": 2},
         {"word": "detachment", "pronunciation": "디-택치-먼트", "meaning": "분리, 초연함", "stressPart": 2},
         {"word": "disclaimer", "pronunciation": "디스-클레이-머", "meaning": "부인 성명, 면책 조항", "stressPart": 2},
-        {"word": "enthusiast", "pronunciation": "인-쑤-지-애스트", "meaning": "열광적인 팬, 열성가", "stressPart": 2}
+        {"word": "enthusiast", "pronunciation": "인-쑤-지-애스트", "meaning": "열광적인 팬, 열성가", "stressPart": 2},
+        {"word": "graphical", "pronunciation": "그래-피-컬", "meaning": "그래프의, 도식의", "stressPart": 1},
+        {"word": "imbalance", "pronunciation": "임-밸-런스", "meaning": "불균형", "stressPart": 2},
+        {"word": "intolerance", "pronunciation": "인-탈-러-런스", "meaning": "편협, 불관용", "stressPart": 2}
       ]
     },
     {
-      "day": 109,
-      "title": "하루 영어단어 DAY 109",
+      "day": 105,
+      "title": "하루 영어단어 DAY 105",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "graphical", "pronunciation": "그래-피-컬", "meaning": "그래프의, 도식의", "stressPart": 1},
-        {"word": "imbalance", "pronunciation": "임-밸-런스", "meaning": "불균형", "stressPart": 2},
-        {"word": "intolerance", "pronunciation": "인-탈-러-런스", "meaning": "편협, 불관용", "stressPart": 2},
         {"word": "obscene", "pronunciation": "업-신", "meaning": "음란한, 외설적인", "stressPart": 2},
         {"word": "propulsion", "pronunciation": "프러-펄-션", "meaning": "추진력", "stressPart": 2},
         {"word": "roam", "pronunciation": "롬", "meaning": "돌아다니다", "stressPart": 1},
@@ -2942,17 +2831,17 @@ window.VOCABULARY_DATA = {
         {"word": "digitally", "pronunciation": "디-지-틀-리", "meaning": "디지털 방식으로", "stressPart": 1},
         {"word": "durability", "pronunciation": "듀-러-빌-러-티", "meaning": "내구성", "stressPart": 3},
         {"word": "finalist", "pronunciation": "파이-널-리스트", "meaning": "결승 진출자", "stressPart": 1},
-        {"word": "hideous", "pronunciation": "히-디-어스", "meaning": "끔찍한, 흉측한", "stressPart": 1}
+        {"word": "hideous", "pronunciation": "히-디-어스", "meaning": "끔찍한, 흉측한", "stressPart": 1},
+        {"word": "implicit", "pronunciation": "임-플리-싯", "meaning": "암시적인, 내포된", "stressPart": 2},
+        {"word": "nostalgic", "pronunciation": "너-스탤-직", "meaning": "향수에 젖은", "stressPart": 2},
+        {"word": "pinnacle", "pronunciation": "피-너-클", "meaning": "정점, 절정", "stressPart": 1}
       ]
     },
     {
-      "day": 110,
-      "title": "하루 영어단어 DAY 110",
+      "day": 106,
+      "title": "하루 영어단어 DAY 106",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "implicit", "pronunciation": "임-플리-싯", "meaning": "암시적인, 내포된", "stressPart": 2},
-        {"word": "nostalgic", "pronunciation": "너-스탤-직", "meaning": "향수에 젖은", "stressPart": 2},
-        {"word": "pinnacle", "pronunciation": "피-너-클", "meaning": "정점, 절정", "stressPart": 1},
         {"word": "qualitative", "pronunciation": "퀄-러-테이-티브", "meaning": "질적인", "stressPart": 1},
         {"word": "recognizable", "pronunciation": "레-컥-나이-저-블", "meaning": "알아볼 수 있는", "stressPart": 3},
         {"word": "rendition", "pronunciation": "렌-디-션", "meaning": "연주, 표현", "stressPart": 2},
@@ -2969,17 +2858,17 @@ window.VOCABULARY_DATA = {
         {"word": "kinetic", "pronunciation": "키-네-틱", "meaning": "운동의, 활발한", "stressPart": 2},
         {"word": "medically", "pronunciation": "메-디-컬-리", "meaning": "의학적으로", "stressPart": 1},
         {"word": "orderly", "pronunciation": "오-덜-리", "meaning": "정돈된, 질서 있는", "stressPart": 1},
-        {"word": "patio", "pronunciation": "패-티-오", "meaning": "테라스, 안뜰", "stressPart": 1}
+        {"word": "patio", "pronunciation": "패-티-오", "meaning": "테라스, 안뜰", "stressPart": 1},
+        {"word": "precursor", "pronunciation": "프리-커-서", "meaning": "선구자, 전조", "stressPart": 2},
+        {"word": "proclamation", "pronunciation": "프라-클러-메이-션", "meaning": "선언, 포고", "stressPart": 3},
+        {"word": "questionnaire", "pronunciation": "퀘스-처-네어", "meaning": "설문지", "stressPart": 3}
       ]
     },
     {
-      "day": 111,
-      "title": "하루 영어단어 DAY 111",
+      "day": 107,
+      "title": "하루 영어단어 DAY 107",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "precursor", "pronunciation": "프리-커-서", "meaning": "선구자, 전조", "stressPart": 2},
-        {"word": "proclamation", "pronunciation": "프라-클러-메이-션", "meaning": "선언, 포고", "stressPart": 3},
-        {"word": "questionnaire", "pronunciation": "퀘스-처-네어", "meaning": "설문지", "stressPart": 3},
         {"word": "reflex", "pronunciation": "리-플렉스", "meaning": "반사 작용", "stressPart": 1},
         {"word": "repayment", "pronunciation": "리-페이-먼트", "meaning": "상환", "stressPart": 2},
         {"word": "rubble", "pronunciation": "러-블", "meaning": "잔해, 돌무더기", "stressPart": 1},
@@ -2996,17 +2885,17 @@ window.VOCABULARY_DATA = {
         {"word": "grit", "pronunciation": "그릿", "meaning": "굳은 의지, 모래", "stressPart": 1},
         {"word": "hostel", "pronunciation": "하-스틀", "meaning": "호스텔, 숙박소", "stressPart": 1},
         {"word": "incompetence", "pronunciation": "인-캄-피-턴스", "meaning": "무능", "stressPart": 2},
-        {"word": "limp", "pronunciation": "림프", "meaning": "절뚝거리다, 축 처진", "stressPart": 1}
+        {"word": "limp", "pronunciation": "림프", "meaning": "절뚝거리다, 축 처진", "stressPart": 1},
+        {"word": "manifestation", "pronunciation": "매-니-페스-테이-션", "meaning": "표명, 징후", "stressPart": 4},
+        {"word": "mildly", "pronunciation": "마일드-리", "meaning": "온화하게, 약간", "stressPart": 1},
+        {"word": "pendant", "pronunciation": "펜-던트", "meaning": "펜던트, 늘어뜨린 장식", "stressPart": 1}
       ]
     },
     {
-      "day": 112,
-      "title": "하루 영어단어 DAY 112",
+      "day": 108,
+      "title": "하루 영어단어 DAY 108",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "manifestation", "pronunciation": "매-니-페스-테이-션", "meaning": "표명, 징후", "stressPart": 4},
-        {"word": "mildly", "pronunciation": "마일드-리", "meaning": "온화하게, 약간", "stressPart": 1},
-        {"word": "pendant", "pronunciation": "펜-던트", "meaning": "펜던트, 늘어뜨린 장식", "stressPart": 1},
         {"word": "repository", "pronunciation": "리-파-지-토-리", "meaning": "저장소, 창고", "stressPart": 2},
         {"word": "shack", "pronunciation": "섁", "meaning": "오두막", "stressPart": 1},
         {"word": "stereotype", "pronunciation": "스테-리-오-타입", "meaning": "고정관념", "stressPart": 1},
@@ -3023,17 +2912,17 @@ window.VOCABULARY_DATA = {
         {"word": "fertilizer", "pronunciation": "퍼-털-라이-저", "meaning": "비료", "stressPart": 1},
         {"word": "hitch", "pronunciation": "히치", "meaning": "걸다, 장애", "stressPart": 1},
         {"word": "inverse", "pronunciation": "인-버스", "meaning": "역의, 반대의", "stressPart": 2},
-        {"word": "lavish", "pronunciation": "래-비쉬", "meaning": "호화로운, 아낌없는", "stressPart": 1}
+        {"word": "lavish", "pronunciation": "래-비쉬", "meaning": "호화로운, 아낌없는", "stressPart": 1},
+        {"word": "override", "pronunciation": "오-버-라이드", "meaning": "무효로 하다, 우선하다", "stressPart": 1},
+        {"word": "physicist", "pronunciation": "피-지-시스트", "meaning": "물리학자", "stressPart": 1},
+        {"word": "proton", "pronunciation": "프로-탄", "meaning": "양성자", "stressPart": 1}
       ]
     },
     {
-      "day": 113,
-      "title": "하루 영어단어 DAY 113",
+      "day": 109,
+      "title": "하루 영어단어 DAY 109",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "override", "pronunciation": "오-버-라이드", "meaning": "무효로 하다, 우선하다", "stressPart": 1},
-        {"word": "physicist", "pronunciation": "피-지-시스트", "meaning": "물리학자", "stressPart": 1},
-        {"word": "proton", "pronunciation": "프로-탄", "meaning": "양성자", "stressPart": 1},
         {"word": "reluctance", "pronunciation": "리-럭-턴스", "meaning": "꺼림, 마지못함", "stressPart": 2},
         {"word": "stumble", "pronunciation": "스텀-블", "meaning": "비틀거리다, 걸려 넘어지다", "stressPart": 1},
         {"word": "triangular", "pronunciation": "트라이-앵-규-러", "meaning": "삼각형의", "stressPart": 2},
@@ -3050,17 +2939,17 @@ window.VOCABULARY_DATA = {
         {"word": "genie", "pronunciation": "지-니", "meaning": "지니, 요정", "stressPart": 1},
         {"word": "hypertension", "pronunciation": "하이-퍼-텐-션", "meaning": "고혈압", "stressPart": 3},
         {"word": "irrespective", "pronunciation": "이-리-스펙-티브", "meaning": "~에 상관없이", "stressPart": 3},
-        {"word": "obituary", "pronunciation": "오-비-추-어-리", "meaning": "부고", "stressPart": 2}
+        {"word": "obituary", "pronunciation": "오-비-추-어-리", "meaning": "부고", "stressPart": 2},
+        {"word": "persuasive", "pronunciation": "퍼-스웨이-시브", "meaning": "설득력 있는", "stressPart": 2},
+        {"word": "prudent", "pronunciation": "프루-던트", "meaning": "신중한", "stressPart": 1},
+        {"word": "solemn", "pronunciation": "살-럼", "meaning": "엄숙한", "stressPart": 1}
       ]
     },
     {
-      "day": 114,
-      "title": "하루 영어단어 DAY 114",
+      "day": 110,
+      "title": "하루 영어단어 DAY 110",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "persuasive", "pronunciation": "퍼-스웨이-시브", "meaning": "설득력 있는", "stressPart": 2},
-        {"word": "prudent", "pronunciation": "프루-던트", "meaning": "신중한", "stressPart": 1},
-        {"word": "solemn", "pronunciation": "살-럼", "meaning": "엄숙한", "stressPart": 1},
         {"word": "substitution", "pronunciation": "섭-스티-튜-션", "meaning": "대체, 교체", "stressPart": 3},
         {"word": "tumble", "pronunciation": "텀-블", "meaning": "굴러 떨어지다, 폭락", "stressPart": 1},
         {"word": "enquiry", "pronunciation": "인-콰이-어-리", "meaning": "문의, 조사", "stressPart": 2},
@@ -3077,17 +2966,17 @@ window.VOCABULARY_DATA = {
         {"word": "housewife", "pronunciation": "하우스-와이프", "meaning": "주부", "stressPart": 1},
         {"word": "insure", "pronunciation": "인-슈어", "meaning": "보험에 들다, 보장하다", "stressPart": 2},
         {"word": "latex", "pronunciation": "레이-텍스", "meaning": "라텍스", "stressPart": 1},
-        {"word": "newcomer", "pronunciation": "뉴-컴-머", "meaning": "새로 온 사람", "stressPart": 1}
+        {"word": "newcomer", "pronunciation": "뉴-컴-머", "meaning": "새로 온 사람", "stressPart": 1},
+        {"word": "recharge", "pronunciation": "리-차지", "meaning": "재충전하다", "stressPart": 2},
+        {"word": "scrape", "pronunciation": "스크레이프", "meaning": "긁다, 긁어내다", "stressPart": 1},
+        {"word": "silicone", "pronunciation": "실-리-콘", "meaning": "실리콘", "stressPart": 1}
       ]
     },
     {
-      "day": 115,
-      "title": "하루 영어단어 DAY 115",
+      "day": 111,
+      "title": "하루 영어단어 DAY 111",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "recharge", "pronunciation": "리-차지", "meaning": "재충전하다", "stressPart": 2},
-        {"word": "scrape", "pronunciation": "스크레이프", "meaning": "긁다, 긁어내다", "stressPart": 1},
-        {"word": "silicone", "pronunciation": "실-리-콘", "meaning": "실리콘", "stressPart": 1},
         {"word": "strife", "pronunciation": "스트라이프", "meaning": "불화, 투쟁", "stressPart": 1},
         {"word": "thrift", "pronunciation": "쓰리프트", "meaning": "절약, 검소", "stressPart": 1},
         {"word": "validate", "pronunciation": "밸-리-데이트", "meaning": "입증하다, 승인하다", "stressPart": 1},
@@ -3104,17 +2993,17 @@ window.VOCABULARY_DATA = {
         {"word": "iteration", "pronunciation": "이-터-레이-션", "meaning": "반복, 되풀이", "stressPart": 3},
         {"word": "melancholy", "pronunciation": "멜-런-칼-리", "meaning": "우울, 우울한", "stressPart": 1},
         {"word": "panorama", "pronunciation": "패-너-라-마", "meaning": "전경, 파노라마", "stressPart": 3},
-        {"word": "predatory", "pronunciation": "프레-더-토-리", "meaning": "약탈하는, 포식하는", "stressPart": 1}
+        {"word": "predatory", "pronunciation": "프레-더-토-리", "meaning": "약탈하는, 포식하는", "stressPart": 1},
+        {"word": "punitive", "pronunciation": "퓨-니-티브", "meaning": "처벌의, 징벌적인", "stressPart": 1},
+        {"word": "sinner", "pronunciation": "시-너", "meaning": "죄인", "stressPart": 1},
+        {"word": "sprinkle", "pronunciation": "스프링-클", "meaning": "뿌리다, 흩뿌리다", "stressPart": 1}
       ]
     },
     {
-      "day": 116,
-      "title": "하루 영어단어 DAY 116",
+      "day": 112,
+      "title": "하루 영어단어 DAY 112",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "punitive", "pronunciation": "퓨-니-티브", "meaning": "처벌의, 징벌적인", "stressPart": 1},
-        {"word": "sinner", "pronunciation": "시-너", "meaning": "죄인", "stressPart": 1},
-        {"word": "sprinkle", "pronunciation": "스프링-클", "meaning": "뿌리다, 흩뿌리다", "stressPart": 1},
         {"word": "subconscious", "pronunciation": "섭-칸-셔스", "meaning": "잠재의식의", "stressPart": 2},
         {"word": "visibly", "pronunciation": "비-저블-리", "meaning": "눈에 띄게", "stressPart": 1},
         {"word": "negligible", "pronunciation": "네-글-리-저-블", "meaning": "무시해도 될 만한", "stressPart": 1},
@@ -3131,17 +3020,17 @@ window.VOCABULARY_DATA = {
         {"word": "incremental", "pronunciation": "인-크리-멘-틀", "meaning": "점진적인, 증가의", "stressPart": 3},
         {"word": "lash", "pronunciation": "래쉬", "meaning": "채찍질하다, 속눈썹", "stressPart": 1},
         {"word": "meridian", "pronunciation": "머-리-디-언", "meaning": "자오선, 정점", "stressPart": 2},
-        {"word": "obnoxious", "pronunciation": "업-낙-셔스", "meaning": "불쾌한, 아주 싫은", "stressPart": 2}
+        {"word": "obnoxious", "pronunciation": "업-낙-셔스", "meaning": "불쾌한, 아주 싫은", "stressPart": 2},
+        {"word": "plainly", "pronunciation": "플레인-리", "meaning": "분명하게, 솔직히", "stressPart": 1},
+        {"word": "retribution", "pronunciation": "레-트러-뷰-션", "meaning": "응징, 보복", "stressPart": 3},
+        {"word": "suffrage", "pronunciation": "서-프리지", "meaning": "참정권", "stressPart": 1}
       ]
     },
     {
-      "day": 117,
-      "title": "하루 영어단어 DAY 117",
+      "day": 113,
+      "title": "하루 영어단어 DAY 113",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "plainly", "pronunciation": "플레인-리", "meaning": "분명하게, 솔직히", "stressPart": 1},
-        {"word": "retribution", "pronunciation": "레-트러-뷰-션", "meaning": "응징, 보복", "stressPart": 3},
-        {"word": "suffrage", "pronunciation": "서-프리지", "meaning": "참정권", "stressPart": 1},
         {"word": "treatise", "pronunciation": "트리-티스", "meaning": "논문, 논고", "stressPart": 1},
         {"word": "waltz", "pronunciation": "왈츠", "meaning": "왈츠", "stressPart": 1},
         {"word": "gratitude", "pronunciation": "그래-티-튜드", "meaning": "감사", "stressPart": 1},
@@ -3158,17 +3047,17 @@ window.VOCABULARY_DATA = {
         {"word": "derive", "pronunciation": "디-라이브", "meaning": "유래하다, 끌어내다", "stressPart": 2},
         {"word": "prohibit", "pronunciation": "프로-히-빗", "meaning": "금지하다", "stressPart": 2},
         {"word": "constitute", "pronunciation": "칸-스티-튜트", "meaning": "구성하다", "stressPart": 1},
-        {"word": "disclose", "pronunciation": "디스-클로즈", "meaning": "공개하다", "stressPart": 2}
+        {"word": "disclose", "pronunciation": "디스-클로즈", "meaning": "공개하다", "stressPart": 2},
+        {"word": "reckless", "pronunciation": "렉-리스", "meaning": "무모한", "stressPart": 1},
+        {"word": "remedy", "pronunciation": "레-머-디", "meaning": "치료법", "stressPart": 1},
+        {"word": "reluctant", "pronunciation": "리-럭-턴트", "meaning": "꺼리는", "stressPart": 2}
       ]
     },
     {
-      "day": 118,
-      "title": "하루 영어단어 DAY 118",
+      "day": 114,
+      "title": "하루 영어단어 DAY 114",
       "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
       "words": [
-        {"word": "reckless", "pronunciation": "렉-리스", "meaning": "무모한", "stressPart": 1},
-        {"word": "remedy", "pronunciation": "레-머-디", "meaning": "치료법", "stressPart": 1},
-        {"word": "reluctant", "pronunciation": "리-럭-턴트", "meaning": "꺼리는", "stressPart": 2},
         {"word": "migrate", "pronunciation": "마이-그레이트", "meaning": "이주하다", "stressPart": 1},
         {"word": "compensate", "pronunciation": "캄-펀-세이트", "meaning": "보상하다", "stressPart": 1},
         {"word": "stubborn", "pronunciation": "스터-번", "meaning": "고집 센", "stressPart": 1},
@@ -3179,8 +3068,119 @@ window.VOCABULARY_DATA = {
         {"word": "sorrow", "pronunciation": "사-로", "meaning": "슬픔", "stressPart": 1},
         {"word": "inquire", "pronunciation": "인-콰이어", "meaning": "묻다, 조사하다", "stressPart": 2},
         {"word": "condemn", "pronunciation": "컨-뎀", "meaning": "비난하다", "stressPart": 2},
+        {"word": "ambiguity", "pronunciation": "앰-비-규-어-티", "meaning": "모호함, 애매함", "stressPart": 3},
+        {"word": "arid", "pronunciation": "애-리드", "meaning": "건조한, 메마른", "stressPart": 1},
+        {"word": "decidedly", "pronunciation": "디-사이-디드-리", "meaning": "확실히, 단호히", "stressPart": 2},
+        {"word": "depreciation", "pronunciation": "디-프리-시-에이-션", "meaning": "가치 하락, 감가상각", "stressPart": 4},
+        {"word": "discontent", "pronunciation": "디스-컨-텐트", "meaning": "불만", "stressPart": 3},
+        {"word": "eclectic", "pronunciation": "이-클렉-틱", "meaning": "절충적인, 다방면의", "stressPart": 2},
+        {"word": "enlist", "pronunciation": "인-리스트", "meaning": "입대시키다, 협조를 구하다", "stressPart": 2},
+        {"word": "illiterate", "pronunciation": "일-리-터-럿", "meaning": "글을 모르는, 문맹의", "stressPart": 2},
+        {"word": "interpersonal", "pronunciation": "인-터-퍼-서-널", "meaning": "대인 관계의", "stressPart": 3},
+        {"word": "predictive", "pronunciation": "프리-딕-티브", "meaning": "예측의", "stressPart": 2}
+      ]
+    },
+    {
+      "day": 115,
+      "title": "하루 영어단어 DAY 115",
+      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
+        {"word": "reuse", "pronunciation": "리-유즈", "meaning": "재사용하다", "stressPart": 2},
+        {"word": "scarcity", "pronunciation": "스케어-시-티", "meaning": "부족, 결핍", "stressPart": 1},
+        {"word": "transient", "pronunciation": "트랜-지-언트", "meaning": "일시적인, 순간적인", "stressPart": 1},
+        {"word": "undisclosed", "pronunciation": "언-디스-클로즈드", "meaning": "공개되지 않은", "stressPart": 3},
+        {"word": "bazaar", "pronunciation": "버-자", "meaning": "시장, 바자회", "stressPart": 2},
+        {"word": "cobalt", "pronunciation": "코-볼트", "meaning": "코발트", "stressPart": 1},
+        {"word": "constellation", "pronunciation": "칸-스털-레이-션", "meaning": "별자리", "stressPart": 3},
+        {"word": "midday", "pronunciation": "미드-데이", "meaning": "정오, 한낮", "stressPart": 1},
+        {"word": "vicar", "pronunciation": "비-커", "meaning": "교구 목사", "stressPart": 1},
+        {"word": "adolescence", "pronunciation": "애-덜-레-슨스", "meaning": "청소년기", "stressPart": 3},
+        {"word": "censor", "pronunciation": "센-서", "meaning": "검열하다", "stressPart": 1},
+        {"word": "cosmopolitan", "pronunciation": "카즈-머-팔-리-턴", "meaning": "세계적인, 국제적인", "stressPart": 3},
+        {"word": "decorate", "pronunciation": "데-커-레이트", "meaning": "장식하다", "stressPart": 1},
+        {"word": "exert", "pronunciation": "이그-저트", "meaning": "발휘하다, 행사하다", "stressPart": 2},
+        {"word": "infect", "pronunciation": "인-펙트", "meaning": "감염시키다", "stressPart": 2},
+        {"word": "intrigue", "pronunciation": "인-트리그", "meaning": "흥미를 끌다, 음모", "stressPart": 2},
+        {"word": "mischief", "pronunciation": "미스-치프", "meaning": "장난, 말썽", "stressPart": 1},
+        {"word": "pathological", "pronunciation": "패-써-라-지-컬", "meaning": "병리학적인", "stressPart": 3},
+        {"word": "revisit", "pronunciation": "리-비-짓", "meaning": "다시 방문하다", "stressPart": 2},
+        {"word": "sparse", "pronunciation": "스파스", "meaning": "드문드문한", "stressPart": 1}
+      ]
+    },
+    {
+      "day": 116,
+      "title": "하루 영어단어 DAY 116",
+      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
+        {"word": "unfairly", "pronunciation": "언-페어-리", "meaning": "불공평하게", "stressPart": 2},
+        {"word": "deductible", "pronunciation": "디-덕-터-블", "meaning": "공제 가능한", "stressPart": 2},
+        {"word": "idiotic", "pronunciation": "이-디-아-틱", "meaning": "바보 같은", "stressPart": 3},
+        {"word": "occupancy", "pronunciation": "아-큐-펀-시", "meaning": "점유, 입주", "stressPart": 1},
         {"word": "comprehend", "pronunciation": "캄-프리-헨드", "meaning": "이해하다", "stressPart": 3},
+        {"word": "clerical", "pronunciation": "클레-리-컬", "meaning": "사무직의, 성직자의", "stressPart": 1},
+        {"word": "computation", "pronunciation": "캄-퓨-테이-션", "meaning": "계산", "stressPart": 3},
+        {"word": "continual", "pronunciation": "컨-티-뉴-얼", "meaning": "계속되는", "stressPart": 2},
+        {"word": "escalate", "pronunciation": "에스-컬-레이트", "meaning": "확대되다, 악화되다", "stressPart": 1},
+        {"word": "fiercely", "pronunciation": "피어스-리", "meaning": "사납게, 격렬하게", "stressPart": 1},
+        {"word": "ignite", "pronunciation": "이그-나이트", "meaning": "불을 붙이다", "stressPart": 2},
+        {"word": "ingenious", "pronunciation": "인-진-여스", "meaning": "독창적인, 기발한", "stressPart": 2},
+        {"word": "prowess", "pronunciation": "프라우-이스", "meaning": "뛰어난 솜씨", "stressPart": 1},
+        {"word": "reimbursement", "pronunciation": "리-임-버스-먼트", "meaning": "상환, 변상", "stressPart": 3},
+        {"word": "unavoidable", "pronunciation": "언-어-보이-더-블", "meaning": "피할 수 없는", "stressPart": 3},
+        {"word": "annuity", "pronunciation": "어-누-이-티", "meaning": "연금", "stressPart": 2},
+        {"word": "azure", "pronunciation": "애-저", "meaning": "하늘색", "stressPart": 1},
+        {"word": "benevolent", "pronunciation": "버-네-벌-런트", "meaning": "자비로운, 인정 많은", "stressPart": 2},
+        {"word": "capitalize", "pronunciation": "캐-피-털-라이즈", "meaning": "대문자로 쓰다, 이용하다", "stressPart": 1},
+        {"word": "deceptive", "pronunciation": "디-셉-티브", "meaning": "기만적인, 현혹하는", "stressPart": 2}
+      ]
+    },
+    {
+      "day": 117,
+      "title": "하루 영어단어 DAY 117",
+      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
+        {"word": "devout", "pronunciation": "디-바우트", "meaning": "독실한", "stressPart": 2},
+        {"word": "folly", "pronunciation": "팔-리", "meaning": "어리석음", "stressPart": 1},
+        {"word": "indispensable", "pronunciation": "인-디스-펜-서-블", "meaning": "없어서는 안 될", "stressPart": 3},
+        {"word": "malice", "pronunciation": "매-리스", "meaning": "악의", "stressPart": 1},
+        {"word": "syllabus", "pronunciation": "실-러-버스", "meaning": "강의 계획서", "stressPart": 1},
+        {"word": "adjective", "pronunciation": "애-직-티브", "meaning": "형용사", "stressPart": 1},
+        {"word": "bungalow", "pronunciation": "벙-걸-로", "meaning": "방갈로", "stressPart": 1},
+        {"word": "interstellar", "pronunciation": "인-터-스텔-러", "meaning": "별과 별 사이의", "stressPart": 3},
+        {"word": "radiator", "pronunciation": "레이-디-에이-터", "meaning": "라디에이터, 방열기", "stressPart": 1},
+        {"word": "relativity", "pronunciation": "렐-러-티-버-티", "meaning": "상대성", "stressPart": 3},
+        {"word": "sinful", "pronunciation": "신-펄", "meaning": "죄 많은", "stressPart": 1},
+        {"word": "socioeconomic", "pronunciation": "소-시-오-에-커-나-믹", "meaning": "사회경제적인", "stressPart": 6},
+        {"word": "wick", "pronunciation": "윅", "meaning": "심지", "stressPart": 1},
         {"word": "skeptical", "pronunciation": "스켑-티-컬", "meaning": "회의적인", "stressPart": 1},
+        {"word": "alteration", "pronunciation": "올-터-레이-션", "meaning": "변경, 수정", "stressPart": 3},
+        {"word": "causal", "pronunciation": "코-절", "meaning": "인과 관계의", "stressPart": 1},
+        {"word": "deficient", "pronunciation": "디-피-션트", "meaning": "부족한, 결함 있는", "stressPart": 2},
+        {"word": "deterrent", "pronunciation": "디-터-런트", "meaning": "억제하는, 방해물", "stressPart": 2},
+        {"word": "informant", "pronunciation": "인-포-먼트", "meaning": "정보 제공자", "stressPart": 2},
+        {"word": "invoke", "pronunciation": "인-보크", "meaning": "호소하다, 불러내다", "stressPart": 2}
+      ]
+    },
+    {
+      "day": 118,
+      "title": "하루 영어단어 DAY 118",
+      "description": "고등·수능 심화 어휘 20개 · 난이도 ★★★★★ — 뜻을 떠올리며 복습해 보세요.",
+      "words": [
+        {"word": "persuasion", "pronunciation": "퍼-스웨이-전", "meaning": "설득", "stressPart": 2},
+        {"word": "prognosis", "pronunciation": "프라그-노-시스", "meaning": "예후, 예측", "stressPart": 2},
+        {"word": "realistically", "pronunciation": "리-얼리스-틱-리", "meaning": "현실적으로", "stressPart": 2},
+        {"word": "scarcely", "pronunciation": "스케어스-리", "meaning": "거의 ~않다", "stressPart": 1},
+        {"word": "thematic", "pronunciation": "씨-매-틱", "meaning": "주제의", "stressPart": 2},
+        {"word": "ungrateful", "pronunciation": "언-그레이트-펄", "meaning": "감사할 줄 모르는", "stressPart": 2},
+        {"word": "vandalism", "pronunciation": "밴-덜-리-즘", "meaning": "공공 기물 파손", "stressPart": 1},
+        {"word": "wrongful", "pronunciation": "롱-펄", "meaning": "부당한", "stressPart": 1},
+        {"word": "hectic", "pronunciation": "헥-틱", "meaning": "정신없이 바쁜", "stressPart": 1},
+        {"word": "molten", "pronunciation": "몰-튼", "meaning": "녹은", "stressPart": 1},
+        {"word": "negligent", "pronunciation": "네-글리-전트", "meaning": "태만한, 부주의한", "stressPart": 1},
+        {"word": "plush", "pronunciation": "플러시", "meaning": "호화로운, 푹신한", "stressPart": 1},
+        {"word": "spade", "pronunciation": "스페이드", "meaning": "삽", "stressPart": 1},
+        {"word": "approximation", "pronunciation": "어-프락-서-메이-션", "meaning": "근사치, 어림", "stressPart": 4},
+        {"word": "oblivion", "pronunciation": "어-블리-비-언", "meaning": "망각, 잊혀짐", "stressPart": 2},
         {"word": "trivial", "pronunciation": "트리-비-얼", "meaning": "사소한", "stressPart": 1},
         {"word": "obsolete", "pronunciation": "압-설-릿", "meaning": "구식의", "stressPart": 1},
         {"word": "dread", "pronunciation": "드레드", "meaning": "두려움", "stressPart": 1},
