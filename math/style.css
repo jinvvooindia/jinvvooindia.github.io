@@ -141,6 +141,11 @@ input[type=date]{border:1px solid #d9dfec;border-radius:10px;padding:9px 12px;fo
 @media print{
   body{background:#fff}
   .site-header,body>footer,.hero,.panel,.actions,.guide,.no-print,nav{display:none!important}
+  /* 광고 스크립트가 어디에 요소를 끼워 넣어도 문제지 외에는 인쇄하지 않음 */
+  body>*:not(main){display:none!important}
+  main>*:not(.sheet){display:none!important}
+  iframe,ins,[class*="ad-"],[id*="ad-"]{display:none!important}
+  .sheet iframe{display:none!important}
   main{padding:0;max-width:none}
   .sheet{border:none;box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none;font-size:14px}
   .sheet-head{padding-bottom:6px}
