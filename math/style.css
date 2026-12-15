@@ -122,7 +122,7 @@ input[type=date]{border:1px solid #d9dfec;border-radius:10px;padding:9px 12px;fo
 .scope td:first-child{white-space:nowrap;font-weight:700;color:var(--blue)}
 .invalid{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;text-align:center;line-height:1.8}
 
-@media (max-width:700px){
+@media screen and (max-width:700px){
   .hero{padding-top:30px}.hero h1{font-size:26px}
   nav{gap:14px;font-size:13px}
   .panel{padding:16px}
@@ -137,8 +137,9 @@ input[type=date]{border:1px solid #d9dfec;border-radius:10px;padding:9px 12px;fo
 }
 
 /* 인쇄: 문제지(또는 정답지)만 A4 한 장 */
-@page{size:A4;margin:9mm}
+@page{size:A4;margin:8mm}
 @media print{
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{background:#fff}
   .site-header,body>footer,.hero,.panel,.actions,.guide,.no-print,nav{display:none!important}
   /* 광고 스크립트가 어디에 요소를 끼워 넣어도 문제지 외에는 인쇄하지 않음 */
@@ -147,28 +148,29 @@ input[type=date]{border:1px solid #d9dfec;border-radius:10px;padding:9px 12px;fo
   iframe,ins,[class*="ad-"],[id*="ad-"]{display:none!important}
   .sheet iframe{display:none!important}
   main{padding:0;max-width:none}
-  .sheet{border:none;box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none;font-size:14px}
-  .sheet-head{padding-bottom:6px}
-  .sheet-title{font-size:20px}
-  .sheet-name{margin:7px 0}
-  .mission{margin:6px 0 6px;padding:6px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .mission.sentence .en{font-size:16.5px;margin:3px 0 1px}
-  .mission.sentence .ko{font-size:12px}
+  html,body{min-width:194mm}
+  .sheet{width:194mm;min-width:194mm;box-sizing:border-box;border:none;box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none;font-size:14px}
+  .sheet-head{padding-bottom:4px}
+  .sheet-title{font-size:18px}
+  .sheet-name{margin:4px 0}
+  .mission{margin:4px 0 4px;padding:4px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mission.sentence .en{font-size:15px;margin:2px 0 0}
+  .mission.sentence .ko{font-size:11px}
   .problems{grid-template-columns:1fr 1fr;column-gap:20px}
-  .prob{min-height:12mm;font-size:16px;padding:1px 0;break-inside:avoid}
-  .prob .no{width:23px;height:23px;font-size:12px}
-  .tier-label{margin:5px 0 1px;font-size:11px;padding:2px 9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cheonja{margin-top:8px;padding:6px 12px;gap:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
-  .cj-char{width:64px;height:64px;font-size:44px}
-  .cj-hun{font-size:17px}.cj-hun b{font-size:20px}
-  .cj-phrase{font-size:16px}
-  .cj-boxes i{width:38px;height:38px}
-  .sheet-foot{margin-top:8px;padding-top:6px;break-inside:avoid}
-  .sheet-foot p{font-size:11.5px}
-  .qr{width:20mm;height:20mm;padding:2px}
+  .prob{min-height:10mm;font-size:15px;padding:0;break-inside:avoid}
+  .prob .no{width:21px;height:21px;font-size:11px}
+  .tier-label{margin:3px 0 0;font-size:10px;padding:1px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cheonja{margin-top:5px;padding:4px 10px;gap:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .cj-char{width:48px;height:48px;font-size:34px}
+  .cj-hun{font-size:14px}.cj-hun b{font-size:17px}
+  .cj-phrase{font-size:14px}
+  .cj-boxes i{width:30px;height:30px}
+  .sheet-foot{margin-top:5px;padding-top:4px;break-inside:avoid}
+  .sheet-foot p{font-size:10.5px}
+  .qr{width:17mm;height:17mm;padding:1px}
   .box,.circ{border-color:#000}
 }
-@media (max-width:700px){.sheet-name{gap:8px 14px}.cheonja{gap:12px}.cj-boxes i{width:40px;height:40px}.sheet-name span{min-width:64px!important}}
+@media screen and (max-width:700px){.sheet-name{gap:8px 14px}.cheonja{gap:12px}.cj-boxes i{width:40px;height:40px}.sheet-name span{min-width:64px!important}}
 
 /* 광고 */
 .ad-slot{max-width:970px;min-height:90px;margin:0 auto 24px;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center}
