@@ -119,9 +119,29 @@
   };
   let G = null, raf = 0, lastTs = 0, lastSec = -1, lock = false;
 
+
+  /* ---------- 게임 중 좌우 광고 (넓은 PC 화면에서만) ---------- */
+  const SIDE_MIN = 1280, SIDE_KEY = '3cf745e7faa978e3a4838e7cc54a0d48';
+  let sideEls = null;
+  function sideAds(on) {
+    const wide = window.innerWidth >= SIDE_MIN;
+    if (on && wide && !sideEls) {
+      sideEls = ['l', 'r'].map(side => {
+        const a = document.createElement('aside');
+        a.className = 'side side-' + side; a.setAttribute('aria-label', '광고 영역');
+        const f = document.createElement('iframe');
+        f.width = 300; f.height = 250; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0'); f.title = '광고';
+        f.srcdoc = '<!doctype html><body style="margin:0;background:transparent"><script>atOptions={"key":"' + SIDE_KEY + '","format":"iframe","height":250,"width":300,"params":{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/' + SIDE_KEY + '"><\/script></body>';
+        a.appendChild(f); document.body.appendChild(a); return a;
+      });
+    }
+    if (sideEls) sideEls.forEach(a => { a.hidden = !(on && wide); });
+  }
+
   function show(name) {
     ['menu', 'play', 'over'].forEach(k => { els[k].hidden = (k !== name); });
     const hm = $('#home'); if (hm) hm.hidden = (name !== 'menu');
+    sideAds(name === 'play');
     document.body.classList.remove('danger');
     window.scrollTo(0, 0);
   }
@@ -335,7 +355,7 @@
   };
   function soundUI() { const b = $('#soundBtn'); b.textContent = soundOn ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'; b.setAttribute('aria-pressed', String(soundOn)); }
   $('#soundBtn').onclick = () => { soundOn = !soundOn; save('oddOneSound', soundOn); soundUI(); if (soundOn) sfx.start(); };
-  window.addEventListener('resize', layout);
+  window.addEventListener('resize', () => { layout(); if (G && !els.play.hidden) sideAds(true); });
   document.addEventListener('visibilitychange', () => { lastTs = 0; });
 
   soundUI(); renderRecords();
