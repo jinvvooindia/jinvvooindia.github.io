@@ -93,7 +93,21 @@
       meaning.className = 'meaning';
       meaning.textContent = item.meaning;
       if (showMeanings) meaning.classList.add('shown');
-      meaning.addEventListener('click', () => meaning.classList.add('shown'));
+      meaning.addEventListener('click', () => { meaning.classList.add('shown'); syncToggle(); });
+
+      // 단어마다 뜻 보이기/가리기 버튼
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'toggle-btn';
+      const syncToggle = () => {
+        const shown = meaning.classList.contains('shown');
+        toggle.textContent = shown ? '가리기' : '보이기';
+        toggle.setAttribute('aria-pressed', shown ? 'true' : 'false');
+        toggle.setAttribute('aria-label', (shown ? '뜻 가리기: ' : '뜻 보이기: ') + item.word);
+      };
+      toggle.addEventListener('click', () => { meaning.classList.toggle('shown'); syncToggle(); });
+      syncToggle();
+      pronunciation.appendChild(toggle);
 
       const hint = document.createElement('small');
       hint.className = 'hint';
@@ -193,10 +207,12 @@
   document.getElementById('showAllBtn').addEventListener('click', () => {
     showMeanings = true;
     wordList.querySelectorAll('.meaning').forEach(el => el.classList.add('shown'));
+    wordList.querySelectorAll('.toggle-btn').forEach(b => { b.textContent = '가리기'; b.setAttribute('aria-pressed', 'true'); });
   });
   document.getElementById('hideAllBtn').addEventListener('click', () => {
     showMeanings = false;
     wordList.querySelectorAll('.meaning').forEach(el => el.classList.remove('shown'));
+    wordList.querySelectorAll('.toggle-btn').forEach(b => { b.textContent = '보이기'; b.setAttribute('aria-pressed', 'false'); });
   });
   document.getElementById('resetProgressBtn').addEventListener('click', () => {
     if (!confirm(`DAY ${currentDay}의 학습 완료 표시를 초기화할까요?`)) return;
