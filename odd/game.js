@@ -123,16 +123,29 @@
   /* ---------- 게임 중 좌우 광고 (넓은 PC 화면에서만) ---------- */
   const SIDE_MIN = 1280, SIDE_KEY = '3cf745e7faa978e3a4838e7cc54a0d48';
   let sideEls = null;
+  let botEl = null;
+  function makeAdFrame() {
+    const f = document.createElement('iframe');
+    f.width = 300; f.height = 250; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0'); f.title = '광고';
+    f.srcdoc = '<!doctype html><body style="margin:0;background:transparent"><script>atOptions={"key":"' + SIDE_KEY + '","format":"iframe","height":250,"width":300,"params":{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/' + SIDE_KEY + '"><\/script></body>';
+    return f;
+  }
+
   function sideAds(on) {
     const wide = window.innerWidth >= SIDE_MIN;
+    // 좁은 화면(폰·태블릿): 판 아래 광고 1개
+    if (!wide) {
+      if (on && !botEl) {
+        botEl = document.createElement('aside'); botEl.className = 'bot-ad'; botEl.setAttribute('aria-label', '광고 영역');
+        const f = makeAdFrame(); botEl.appendChild(f); $('#play').appendChild(botEl);
+      }
+      if (botEl) botEl.hidden = !on;
+    } else if (botEl) botEl.hidden = true;
     if (on && wide && !sideEls) {
       sideEls = ['l', 'r'].map(side => {
         const a = document.createElement('aside');
         a.className = 'side side-' + side; a.setAttribute('aria-label', '광고 영역');
-        const f = document.createElement('iframe');
-        f.width = 300; f.height = 250; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0'); f.title = '광고';
-        f.srcdoc = '<!doctype html><body style="margin:0;background:transparent"><script>atOptions={"key":"' + SIDE_KEY + '","format":"iframe","height":250,"width":300,"params":{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/' + SIDE_KEY + '"><\/script></body>';
-        a.appendChild(f); document.body.appendChild(a); return a;
+        a.appendChild(makeAdFrame()); document.body.appendChild(a); return a;
       });
     }
     if (sideEls) sideEls.forEach(a => { a.hidden = !(on && wide); });
