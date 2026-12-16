@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단어 지렁이 | 뜻을 보고 알파벳을 먹어 영어단어 철자 완성하기 게임</title>
+<meta name="description" content="한글 뜻을 보고 지렁이로 알파벳을 순서대로 먹어 영어 단어를 완성하는 철자 게임. 돌아다니는 다른 알파벳을 피하세요! 단어를 완성할수록 점점 빨라지고, 하트 아이템과 오늘의 챌린지 랭킹까지. 무료.">
+<meta name="keywords" content="영어단어 게임, 영어 철자 게임, 지렁이 게임, 스네이크 게임, 수능 영어단어, 영단어 외우기, 단어 스펠링 게임">
+<meta property="og:title" content="단어 지렁이 | 알파벳을 먹어 단어를 완성하세요">
+<meta property="og:description" content="뜻을 보고 알파벳을 순서대로 먹어 영어단어를 완성하는 지렁이 게임. 틀린 알파벳은 피하세요!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinvvooindia.github.io/snake/">
+<link rel="canonical" href="https://jinvvooindia.github.io/snake/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="vignette" aria-hidden="true"></div>
+<main id="app">
+
+  <section id="menu" class="screen">
+    <div class="logo" aria-hidden="true"><span>W</span><span>O</span><span>R</span><span class="odd">M</span></div>
+    <h1>단어 지렁이</h1>
+    <p class="sub">뜻을 보고 알파벳을 순서대로 먹어<br><b>영어 단어를 완성하세요.</b></p>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnChallenge" type="button"><span>도전 모드</span><small>하트 3개 · 점점 빨라져요 · 하트 아이템</small></button>
+      <button class="btn daily" id="btnDaily" type="button"><span>오늘의 챌린지</span><small id="dailyDate">모두가 오늘 같은 단어</small></button>
+      <button class="btn rankbtn" id="btnRank" type="button"><span>🏆 오늘의 랭킹</span><small>오늘의 챌린지 상위 기록 보기</small></button>
+      <button class="btn calm" id="btnPractice" type="button"><span>연습 모드</span><small>하트 없이 · 다음 알파벳을 반짝여 알려 줘요</small></button>
+    </div>
+    <div class="records" id="records"></div>
+    <details class="how">
+      <summary>게임 방법</summary>
+      <ul>
+        <li>화면 위에 <b>한글 뜻</b>이 나와요. 지렁이는 그 단어의 <b>첫 글자</b>로 시작해요.</li>
+        <li>게임 판을 <b>밀어서(스와이프)</b> 방향을 바꿔요. PC는 방향키나 WASD. 가장자리는 반대편으로 이어져요.</li>
+        <li>돌아다니는 알파벳 중에서 <b>다음 철자를 순서대로</b> 먹어요. 잘못된 알파벳에 닿으면 하트가 하나 깨져요.</li>
+        <li>단어를 완성하면 점수를 받고, 다음 단어는 조금 더 빨라져요. 10번째마다 점수 2배 보스!</li>
+        <li>가끔 나타나는 <b>❤️ 하트</b>를 먹으면 하트가 하나 늘어요 (최대 5개). 오래 두면 사라져요.</li>
+        <li>단어를 <b>완성해야 점수가 인정돼요.</b></li>
+      </ul>
+    </details>
+    <button class="soundbtn" id="soundBtn" type="button" aria-pressed="true">🔊 소리 켜짐</button>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-l"><span class="lbl">단어</span><b id="hStage">1</b></div>
+      <div class="hud-m"><span class="lbl">점수</span><b id="hScore">0</b></div>
+      <div class="hud-r"><span id="hLives" aria-label="하트"></span></div>
+    </div>
+    <div class="combo" id="combo" aria-live="polite"></div>
+    <div class="qcard wq" id="qcard">
+      <div class="q-main" id="qMain"><span class="q-lbl">이 뜻의 영어 단어를 완성하세요</span><div class="q-mean" id="qMean"></div><div class="slots" id="qSlots"></div></div>
+      <div class="q-reveal" id="qReveal" hidden></div>
+    </div>
+    <div class="field" id="field"><canvas id="cv" aria-label="지렁이 게임 화면"></canvas><div class="ready" id="ready">화면을 밀어서(스와이프) 방향을 정해 시작!<br><small>PC: 방향키 · WASD</small></div></div>
+    <div class="banner" id="banner" hidden></div>
+    <div class="ctl"><button class="quit" id="pauseBtn" type="button">⏸ 일시정지</button><button class="quit" id="quitBtn" type="button">그만하기</button></div>
+  </section>
+
+  <section id="over" class="screen" hidden>
+    <h2 id="oTitle">게임 오버</h2>
+    <p class="big"><b id="oStage">0</b><span>단어 완성</span></p>
+    <p class="score"><b id="oScore">0</b>점 <em id="oNew" hidden>NEW BEST!</em></p>
+    <p class="meta" id="oMeta"></p>
+    <div class="missed" id="missedBox" hidden><h3>틀린 단어 복습</h3><ul id="missedList"></ul></div>
+    <div class="rankbox" id="rankBox" hidden>
+      <label for="nick">랭킹에 올릴 닉네임 (최대 12자)</label>
+      <div class="nickrow"><input id="nick" maxlength="12" autocomplete="off" placeholder="닉네임" inputmode="text"><button class="btn hot small" id="btnSubmit" type="button">등록</button></div>
+      <p class="rankmsg" id="rankMsg"></p>
+    </div>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnShare" type="button"><span>결과 공유하기</span><small id="shareHint">문구와 링크가 복사돼요</small></button>
+      <button class="btn daily" id="btnRankOver" type="button" hidden><span>🏆 랭킹 보기</span></button>
+      <button class="btn calm" id="btnRetry" type="button"><span>다시 도전</span></button>
+      <button class="btn ghost" id="btnMenu" type="button"><span>처음으로</span></button>
+    </div>
+  </section>
+
+  <section id="rank" class="screen" hidden>
+    <h2 class="rank-title">🏆 오늘의 챌린지 랭킹</h2>
+    <div class="tabs"><button type="button" class="tab" id="tabToday" aria-pressed="true">오늘</button><button type="button" class="tab" id="tabYesterday" aria-pressed="false">어제</button></div>
+    <p class="rank-sub" id="rankSub"></p>
+    <ol class="rank-list" id="rankList"></ol>
+    <div class="menu-btns"><button class="btn daily" id="btnRankPlay" type="button"><span>오늘의 챌린지 도전</span></button><button class="btn ghost" id="btnRankBack" type="button"><span>처음으로</span></button></div>
+  </section>
+</main>
+
+<div id="home" class="home">
+  <section class="ad-slot ad-728" aria-label="광고 영역">
+    <script>
+    if (window.innerWidth >= 768) {
+      document.write('<scr' + 'ipt>atOptions = {\'key\' : \'12bf72cc78b828f94133d421df6ad411\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</scr' + 'ipt>');
+      document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/12bf72cc78b828f94133d421df6ad411"></scr' + 'ipt>');
+    }
+    </script>
+  </section>
+
+  <section class="info">
+    <h2>단어 지렁이란?</h2>
+    <p>한글 뜻을 보고 <b>지렁이로 알파벳을 순서대로 먹어 영어 단어를 완성하는</b> 철자 게임이에요. 지렁이는 단어의 첫 글자로 시작하고, 화면에는 알파벳들이 이리저리 돌아다녀요. 다음 철자에 맞는 알파벳만 골라 먹고, 틀린 알파벳은 피해야 해요.</p>
+    <p>단어를 하나 완성할 때마다 지렁이와 알파벳이 조금씩 빨라지고, 더 길고 어려운 단어가 나와요. 눈으로만 보던 단어도 직접 한 글자씩 만들어 보면 철자가 훨씬 오래 기억에 남아요.</p>
+
+    <h2>세 가지 모드</h2>
+    <div class="cards">
+      <div class="card"><b>🔥 도전 모드</b><p>하트 3개로 시작해서 몇 단어까지 완성할 수 있는지 도전해요. 하트 아이템을 먹으면 하트가 늘어나요.</p></div>
+      <div class="card"><b>📅 오늘의 챌린지</b><p>날짜마다 모두에게 같은 단어가 나와요. 닉네임으로 랭킹에 도전해 보세요.</p></div>
+      <div class="card"><b>🌱 연습 모드</b><p>하트 없이 편하게 연습해요. 다음에 먹어야 할 알파벳이 반짝여요.</p></div>
+    </div>
+
+    <h2>잘하는 방법</h2>
+    <ul>
+      <li>알파벳을 쫓아가기만 하지 말고, <b>지렁이 앞쪽 길을 미리 보며</b> 이동하세요.</li>
+      <li>같은 글자가 여러 개 있을 땐 <b>가장 가까운 것</b>부터 먹으면 돼요.</li>
+      <li>가장자리는 반대편으로 이어져요. 막다른 길에서는 화면 끝으로 빠져나가 보세요.</li>
+      <li>하트가 나타나면 가까울 때 먹고, 먼 하트는 무리하지 않아도 돼요.</li>
+      <li>틀린 단어는 게임이 끝난 뒤 복습 목록으로 확인할 수 있어요.</li>
+    </ul>
+  </section>
+
+  <section class="ad-slot ad-300" aria-label="광고 영역">
+    <script>
+      atOptions = {'key' : '3cf745e7faa978e3a4838e7cc54a0d48','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/3cf745e7faa978e3a4838e7cc54a0d48"></script>
+  </section>
+
+  <section class="info">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>영어 철자를 외우는 데 도움이 되나요?</summary><p>뜻을 보고 철자를 한 글자씩 직접 골라 먹어야 해서, 눈으로 보는 것보다 철자가 훨씬 오래 기억에 남아요. 틀린 단어는 게임이 끝난 뒤 복습할 수 있어요.</p></details><details><summary>지렁이는 어떻게 움직여요?</summary><p>폰에서는 게임 판을 밀어서 방향을 바꾸고, PC에서는 방향키나 WASD를 써요. 벽이 없고 가장자리는 반대편으로 이어져요.</p></details><details><summary>틀린 알파벳에 닿으면 어떻게 되나요?</summary><p>하트가 하나 깨지고 그 알파벳은 다른 곳에 다시 나타나요. 닿은 직후 잠깐은 무적이라 연속으로 깨지지 않아요. 하트가 모두 깨지면 게임이 끝나요.</p></details><details><summary>하트는 어떻게 늘리나요?</summary><p>가끔 판에 나타나는 ❤️ 아이템을 먹으면 하트가 하나 늘어요. 최대 5개까지이고, 오래 두면 사라져요.</p></details><details><summary>점수는 언제 올라가나요?</summary><p>단어를 끝까지 완성했을 때 올라가요. 길수록, 부딪히지 않고 연속으로 완성할수록 점수가 커지고 10번째 단어마다 2배예요.</p></details><details><summary>무료인가요? 가입이 필요한가요?</summary><p>무료이고 가입도 필요 없어요. 랭킹은 직접 등록할 때만 서버에 올라가요.</p></details></div>
+
+    <h2>다른 사이트도 놀러 오세요</h2>
+    <div class="cards">
+      <a class="card link" href="../"><b>📘 하루영어 20</b><p>하루 20개씩 120일, 한글 발음과 소리로 익히는 영어 단어</p></a>
+      <a class="card link" href="../math/"><b>➗ 오늘의 수학</b><p>매일 새로 만드는 초등 1~6학년 연산 문제지, 정답 QR 제공</p></a>
+      <a class="card link" href="../suneung/"><b>⚡ 수능 단어 번개</b><p>한글 뜻 보고 영어 단어를 4개 중에 빠르게 고르는 퀴즈</p></a>
+      <a class="card link" href="../odd/"><b>👀 다른 하나 찾기</b><p>똑같아 보이는 그림 속 딱 하나 다른 것 찾기 게임</p></a>
+    </div>
+  </section>
+
+  <footer class="home-foot">
+    <p><a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></p>
+    <small>© 2026 단어 지렁이</small>
+  </footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "영어 철자를 외우는 데 도움이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "뜻을 보고 철자를 한 글자씩 직접 골라 먹어야 해서, 눈으로 보는 것보다 철자가 훨씬 오래 기억에 남아요. 틀린 단어는 게임이 끝난 뒤 복습할 수 있어요."}}, {"@type": "Question", "name": "지렁이는 어떻게 움직여요?", "acceptedAnswer": {"@type": "Answer", "text": "폰에서는 게임 판을 밀어서 방향을 바꾸고, PC에서는 방향키나 WASD를 써요. 벽이 없고 가장자리는 반대편으로 이어져요."}}, {"@type": "Question", "name": "틀린 알파벳에 닿으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "하트가 하나 깨지고 그 알파벳은 다른 곳에 다시 나타나요. 닿은 직후 잠깐은 무적이라 연속으로 깨지지 않아요. 하트가 모두 깨지면 게임이 끝나요."}}, {"@type": "Question", "name": "하트는 어떻게 늘리나요?", "acceptedAnswer": {"@type": "Answer", "text": "가끔 판에 나타나는 ❤️ 아이템을 먹으면 하트가 하나 늘어요. 최대 5개까지이고, 오래 두면 사라져요."}}, {"@type": "Question", "name": "점수는 언제 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "단어를 끝까지 완성했을 때 올라가요. 길수록, 부딪히지 않고 연속으로 완성할수록 점수가 커지고 10번째 단어마다 2배예요."}}, {"@type": "Question", "name": "무료인가요? 가입이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "무료이고 가입도 필요 없어요. 랭킹은 직접 등록할 때만 서버에 올라가요."}}]}</script>
+<noscript><p style="color:#fff;text-align:center;padding:30px">게임을 하려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="vocab.js"></script>
+<script src="rank.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
