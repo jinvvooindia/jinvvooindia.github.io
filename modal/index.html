@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조동사 판정단 | would could should 구분 게임</title>
+<meta name="description" content="would, could, should를 상황과 의도에 맞게 구분하는 영어 조동사 게임. 정답이 둘 이상인 문제는 모두 고르기! 목숨 3개, 콤보와 부스터, 오늘의 챌린지 랭킹, 정답마다 쉬운 해설. 무료.">
+<meta name="keywords" content="would could should 차이, 조동사 구분, 영어 조동사 게임, should have p.p., 공손한 부탁 could would, 영어 문법 퀴즈">
+<meta property="og:title" content="조동사 판정단 | would could should 구분 게임">
+<meta property="og:description" content="would, could, should! 상황과 의도에 딱 맞는 조동사는 무엇일까요?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinvvooindia.github.io/modal/">
+<link rel="canonical" href="https://jinvvooindia.github.io/modal/">
+<link rel="stylesheet" href="style.css">
+<script src="/sitenav.js"></script>
+<script src="/ads.js"></script>
+<script src="/boost.js"></script>
+</head>
+<body>
+<div class="vignette" aria-hidden="true"></div>
+<main id="app">
+
+  <section id="menu" class="screen">
+    <div class="logo" aria-hidden="true"><span>would</span><span>could</span><span>should</span><span class="odd">⚖️</span></div>
+    <h1>조동사 판정단</h1>
+    <p class="sub">상황과 의도를 읽고<br><b>알맞은 조동사를 고르세요.</b></p>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnChallenge" type="button"><span>도전 모드</span><small>목숨 3개 · 줄어드는 시간 · 콤보</small></button>
+      <button class="btn daily" id="btnDaily" type="button"><span>오늘의 챌린지</span><small id="dailyDate">모두가 오늘 같은 문제</small></button>
+      <button class="btn rankbtn" id="btnRank" type="button"><span>🏆 오늘의 랭킹</span><small>오늘의 챌린지 상위 기록 보기</small></button>
+      <button class="btn calm" id="btnPractice" type="button"><span>연습 모드</span><small>시간 제한 없이 편하게</small></button>
+    </div>
+    <div class="records" id="records"></div>
+    <details class="how">
+      <summary>게임 방법</summary>
+      <ul>
+        <li>문제마다 <b>상황(📍)</b>과 <b>의도(🎯)</b>가 먼저 나와요. 그 의도에 맞는 조동사를 빈칸에 넣어요.</li>
+        <li><b>정답이 1개</b>인 문제는 보기를 누르면 바로 채점돼요. (PC는 1~4 키)</li>
+        <li><b>"모두 고르세요"</b> 문제는 말이 되는 보기를 모두 눌러 파란색으로 만든 뒤 <b>확인</b>을 눌러요. (PC는 Enter) 정답을 모두, 그리고 정확히 골라야 맞아요.</li>
+        <li>정답이든 오답이든 <b>의도, 왜 맞는지, 다른 보기는 왜 아닌지</b>를 알려 줘요. 읽고 나서 <b>"다음 문제" 버튼</b>을 누르면 넘어가요.</li>
+        <li>틀리거나 시간이 끝나면 목숨이 하나 깨져요. 10단계마다 점수 2배의 <b>보스 단계</b>!</li>
+        <li><b>🔥 부스터</b>: 틀리지 않고 <b>10문제 연속</b> 맞히면 다음 5문제 동안 점수 2배, 시간은 천천히 흘러요!</li>
+      </ul>
+    </details>
+    <button class="soundbtn" id="soundBtn" type="button" aria-pressed="true">🔊 소리 켜짐</button>
+      <a class="btn ghost homelink" href="/"><span>📘 하루영어 20</span><small>영어 단어 공부하러 가기</small></a>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-l"><span class="lbl">단계</span><b id="hStage">1</b></div>
+      <div class="hud-m"><span class="lbl">점수</span><b id="hScore">0</b></div>
+      <div class="hud-r"><span id="hLives" aria-label="목숨"></span></div>
+    </div>
+    <div class="timer" id="timer"><i id="timerBar"></i><span id="timerNum"></span></div>
+    <div class="combo" id="combo" aria-live="polite"></div>
+    <div class="qcard" id="qcard">
+      <div class="q-main" id="qMain"><span class="q-lbl" id="qLbl">알맞은 조동사는?</span><div class="q-mean" id="qMean"></div></div>
+      <div class="q-reveal" id="qReveal" hidden></div>
+    </div>
+    <div class="choices" id="choices" role="group" aria-label="정답 보기"></div>
+    <button class="btn hot confirm" id="btnConfirm" type="button" hidden disabled><span>확인</span></button>
+    <div class="banner" id="banner" hidden></div>
+    <button class="quit" id="quitBtn" type="button">그만하기</button>
+  </section>
+
+  <section id="over" class="screen" hidden>
+    <h2 id="oTitle">게임 오버</h2>
+    <p class="big"><b id="oStage">0</b><span>단계</span></p>
+    <p class="score"><b id="oScore">0</b>점 <em id="oNew" hidden>NEW BEST!</em></p>
+    <p class="meta" id="oMeta"></p>
+    <div class="missed" id="missedBox" hidden><h3>틀린 문제 복습</h3><ul id="missedList"></ul></div>
+    <div class="rankbox" id="rankBox" hidden>
+      <label for="nick">랭킹에 올릴 닉네임 (최대 12자)</label>
+      <div class="nickrow"><input id="nick" maxlength="12" autocomplete="off" placeholder="닉네임" inputmode="text"><button class="btn hot small" id="btnSubmit" type="button">등록</button></div>
+      <p class="rankmsg" id="rankMsg"></p>
+    </div>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnShare" type="button"><span>결과 공유하기</span><small id="shareHint">문구와 링크가 복사돼요</small></button>
+      <button class="btn daily" id="btnRankOver" type="button" hidden><span>🏆 랭킹 보기</span></button>
+      <button class="btn calm" id="btnRetry" type="button"><span>다시 도전</span></button>
+      <button class="btn ghost" id="btnMenu" type="button"><span>처음으로</span></button>
+    </div>
+  
+    <div class="adbox" data-ad="strip" aria-label="광고 영역"></div>
+    <a class="homelink-s" href="/">📘 하루영어 20 (영어 단어 공부)</a>
+  </section>
+
+  <section id="rank" class="screen" hidden>
+    <h2 class="rank-title">🏆 오늘의 챌린지 랭킹</h2>
+    <div class="tabs"><button type="button" class="tab" id="tabToday" aria-pressed="true">오늘</button><button type="button" class="tab" id="tabYesterday" aria-pressed="false">어제</button></div>
+    <p class="rank-sub" id="rankSub"></p>
+    <ol class="rank-list" id="rankList"></ol>
+    <div class="menu-btns"><button class="btn daily" id="btnRankPlay" type="button"><span>오늘의 챌린지 도전</span></button><button class="btn ghost" id="btnRankBack" type="button"><span>처음으로</span></button></div>
+  </section>
+</main>
+
+<div id="home" class="home">
+  <div class="adbox" data-ad="top" aria-label="광고 영역"></div>
+
+  <section class="info">
+    <h2>조동사 판정단이란?</h2>
+    <p><b>would, could, should</b>는 뜻이 비슷해 보여서 많이 헷갈려요. 이 게임은 문장마다 <b>상황과 말하려는 의도</b>를 먼저 알려 주고, 그 의도에 맞는 조동사를 고르게 해요.</p>
+    <p>같은 문장에 여러 조동사가 들어갈 수 있는 경우도 있어요. 그럴 때는 <b>"말이 되는 것을 모두 고르세요"</b> 문제로 나와서, 각각의 느낌 차이를 해설로 확인할 수 있어요.</p>
+
+    <h2>세 가지 모드</h2>
+    <div class="cards">
+      <div class="card"><b>🔥 도전 모드</b><p>목숨 3개, 줄어드는 제한 시간, 연속 정답 콤보와 부스터.</p></div>
+      <div class="card"><b>📅 오늘의 챌린지</b><p>날짜마다 모두에게 같은 문제가 나와요. 닉네임으로 랭킹에 도전해 보세요.</p></div>
+      <div class="card"><b>🌱 연습 모드</b><p>시간도 목숨도 없이 편하게 해설을 읽으며 익혀요.</p></div>
+    </div>
+
+    <h2>이런 내용이 나와요</h2>
+    <ul>
+      <li><b>기본 뜻</b>: should(충고·의무), could(과거의 능력·가능성), would(과거의 습관·고집)</li>
+      <li><b>정중한 표현</b>: Could you ~? Would you mind ~ing? I would like ~</li>
+      <li><b>후회와 추측</b>: should have p.p., could have p.p.</li>
+      <li><b>가정법</b>: If I were you, I would ~ / If I had known, I would have ~</li>
+      <li><b>모두 고르기</b>: 둘 이상이 맞는 문장의 느낌 차이</li>
+    </ul>
+  </section>
+
+  <div class="adbox" data-ad="rect" aria-label="광고 영역"></div>
+
+  <section class="info">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>would, could, should는 어떻게 구분하나요?</summary><p>should는 충고·의무, could는 능력이나 가능성, would는 습관·의지·가정의 결과를 나타내는 게 기본이에요. 이 게임은 문장마다 의도를 알려 주기 때문에 그 의도와 짝지어 익힐 수 있어요.</p></details><details><summary>정답이 둘 이상인 문제는 어떻게 풀어요?</summary><p>'모두 고르세요'라고 적힌 문제는 말이 되는 보기를 모두 눌러 선택한 뒤 확인을 눌러요. 정답을 모두, 정확히 골라야 맞아요.</p></details><details><summary>해설은 어디서 볼 수 있나요?</summary><p>정답이든 오답이든 의도, 왜 맞는지, 다른 보기는 왜 아닌지가 나와요. 다음 문제 버튼을 누르기 전까지 계속 볼 수 있어요.</p></details><details><summary>오늘의 챌린지는 뭔가요?</summary><p>날짜마다 모두에게 같은 순서로 문제가 나오는 모드예요. 점수를 닉네임으로 랭킹에 올려서 다른 사람과 겨룰 수 있어요.</p></details><details><summary>무료인가요? 가입이 필요한가요?</summary><p>무료이고 가입도 필요 없어요. 최고 기록은 내 기기에 저장되고, 랭킹은 직접 등록할 때만 서버에 올라가요.</p></details><details><summary>PC에서 키보드로도 할 수 있나요?</summary><p>네. 1~4 숫자 키로 보기를 고르고, 모두 고르기 문제에서는 Enter로 확인해요. 해설 화면에서는 Enter나 스페이스로 다음 문제로 넘어가요.</p></details></div>
+
+    <h2>다른 사이트도 놀러 오세요</h2>
+    <div class="cards">
+      <a class="card link" href="../"><b>📘 하루영어 20</b><p>하루 20개씩 120일, 한글 발음과 소리로 익히는 영어 단어</p></a>
+      <a class="card link" href="../math/"><b>➗ 오늘의 수학</b><p>매일 새로 만드는 초등 1~6학년 연산 문제지, 정답 QR 제공</p></a>
+      <a class="card link" href="../odd/"><b>👀 다른 하나 찾기</b><p>똑같아 보이는 그림 속 딱 하나 다른 것 찾기 게임</p></a>
+      <a class="card link" href="../suneung/"><b>⚡ 수능 단어 번개</b><p>한글 뜻을 보고 영어 단어를 빠르게 고르는 퀴즈</p></a>
+      <a class="card link" href="../history/"><b>🏯 한능검 번개</b><p>한국사 키워드를 보고 시대·나라·왕을 빠르게 맞히는 퀴즈</p></a>
+      <a class="card link" href="../snake/"><b>🐛 단어 지렁이</b><p>뜻을 보고 알파벳을 먹어 철자를 완성하는 지렁이 게임</p></a>
+      <a class="card link" href="../subject/"><b>🔍 주어 수사대</b><p>영어 문장에서 주어가 끝나는 곳을 찾는 문장 구조 게임</p></a>
+    </div>
+  </section>
+
+  <footer class="home-foot">
+    <p><a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></p>
+    <small>© 2026 조동사 판정단</small>
+  </footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "would, could, should는 어떻게 구분하나요?", "acceptedAnswer": {"@type": "Answer", "text": "should는 충고·의무, could는 능력이나 가능성, would는 습관·의지·가정의 결과를 나타내는 게 기본이에요. 이 게임은 문장마다 의도를 알려 주기 때문에 그 의도와 짝지어 익힐 수 있어요."}}, {"@type": "Question", "name": "정답이 둘 이상인 문제는 어떻게 풀어요?", "acceptedAnswer": {"@type": "Answer", "text": "'모두 고르세요'라고 적힌 문제는 말이 되는 보기를 모두 눌러 선택한 뒤 확인을 눌러요. 정답을 모두, 정확히 골라야 맞아요."}}, {"@type": "Question", "name": "해설은 어디서 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "정답이든 오답이든 의도, 왜 맞는지, 다른 보기는 왜 아닌지가 나와요. 다음 문제 버튼을 누르기 전까지 계속 볼 수 있어요."}}, {"@type": "Question", "name": "오늘의 챌린지는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "날짜마다 모두에게 같은 순서로 문제가 나오는 모드예요. 점수를 닉네임으로 랭킹에 올려서 다른 사람과 겨룰 수 있어요."}}, {"@type": "Question", "name": "무료인가요? 가입이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "무료이고 가입도 필요 없어요. 최고 기록은 내 기기에 저장되고, 랭킹은 직접 등록할 때만 서버에 올라가요."}}, {"@type": "Question", "name": "PC에서 키보드로도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1~4 숫자 키로 보기를 고르고, 모두 고르기 문제에서는 Enter로 확인해요. 해설 화면에서는 Enter나 스페이스로 다음 문제로 넘어가요."}}]}</script>
+<noscript><p style="color:#fff;text-align:center;padding:30px">게임을 하려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="modal.js"></script>
+<script src="rank.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
