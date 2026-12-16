@@ -97,20 +97,16 @@
   let nextT = 0;
 
   /* ---------- 게임 중 광고 (PC: 좌우 / 폰: 아래) ---------- */
-  const SIDE_MIN = 1280, SIDE_KEY = '3cf745e7faa978e3a4838e7cc54a0d48';
+  const SIDE_MIN = 1000;
   let sideEls = null, botEl = null;
-  function makeAdFrame() {
-    const f = document.createElement('iframe');
-    f.width = 300; f.height = 250; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0'); f.title = '광고';
-    f.srcdoc = '<!doctype html><body style="margin:0;background:transparent"><script>atOptions={"key":"' + SIDE_KEY + '","format":"iframe","height":250,"width":300,"params":{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/' + SIDE_KEY + '"><\/script></body>';
-    return f;
-  }
+  function makeAdFrame(t) { return window.SiteAds ? window.SiteAds.frame(t) : document.createElement('span'); }
   function sideAds(on) {
+    document.body.classList.toggle('playing', !!on);
     const wide = window.innerWidth >= SIDE_MIN;
     if (!wide) {
       if (on && !botEl) {
         botEl = document.createElement('aside'); botEl.className = 'bot-ad'; botEl.setAttribute('aria-label', '광고 영역');
-        botEl.appendChild(makeAdFrame()); $('#play').appendChild(botEl);
+        botEl.appendChild(makeAdFrame('rect')); $('#play').appendChild(botEl);
       }
       if (botEl) botEl.hidden = !on;
     } else if (botEl) botEl.hidden = true;
@@ -118,7 +114,7 @@
       sideEls = ['l', 'r'].map(side => {
         const a = document.createElement('aside');
         a.className = 'side side-' + side; a.setAttribute('aria-label', '광고 영역');
-        a.appendChild(makeAdFrame()); document.body.appendChild(a); return a;
+        a.appendChild(makeAdFrame('side')); document.body.appendChild(a); return a;
       });
     }
     if (sideEls) sideEls.forEach(a => { a.hidden = !(on && wide); });
@@ -129,7 +125,7 @@
     const hm = $('#home'); if (hm) hm.hidden = (name !== 'menu');
     sideAds(name === 'play');
     window.scrollTo(0, 0);
-    if (name === 'play') fit();
+    if (name === 'play') { fit(); setTimeout(fit, 60); setTimeout(fit, 400); }
   }
   function recs() { return load(SAVE, { challenge: { score: 0, stage: 0 }, daily: {}, practice: { stage: 0 } }); }
   function renderRecords() {
@@ -149,8 +145,14 @@
 
   /* ---------- 캔버스 크기 ---------- */
   function fit() {
-    const w = Math.floor(els.cv.parentElement.clientWidth);
+    const par = els.cv.parentElement;
+    par.style.maxWidth = ''; par.style.margin = '';
+    let w = Math.floor(par.clientWidth);
     if (!w) return;
+    if (window.innerWidth >= 700) { // PC: 한 화면에 들어오도록 높이에 맞춤
+      const lim = Math.floor(window.innerHeight - (par.getBoundingClientRect().top + window.scrollY) - 16);
+      if (lim > 240 && lim < w) { par.style.maxWidth = lim + 'px'; par.style.margin = '0 auto'; w = lim; }
+    }
     const dpr = window.devicePixelRatio || 1;
     els.cv.style.width = w + 'px'; els.cv.style.height = w + 'px';
     els.cv.width = Math.round(w * dpr); els.cv.height = Math.round(w * dpr);
