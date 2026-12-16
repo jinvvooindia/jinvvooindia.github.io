@@ -1,27 +1,41 @@
-/* 공통 사이트 메뉴 — 모든 페이지 맨 위에 붙는 얇은 바. 사이트를 추가하면 SITES만 고치면 됩니다. */
+/* 공통 사이트 메뉴 — 얇은 바(현재 위치 + 전체 사이트 버튼) + 펼침 카드 목록. 사이트를 추가하면 SITES만 고치면 됩니다. */
 (function () {
   if (window.__sitenav) return; window.__sitenav = true;
+  var GROUPS = { learn: '📚 공부', game: '🎮 게임' };
   var SITES = [
-    { path: '/', ico: '📘', name: '하루영어', grp: 'learn' },
-    { path: '/math/', ico: '➗', name: '오늘의 수학', grp: 'learn' },
-    { path: '/odd/', ico: '👀', name: '다른 하나 찾기', grp: 'game' },
-    { path: '/suneung/', ico: '⚡', name: '수능 단어 번개', grp: 'game' },
-    { path: '/snake/', ico: '🐛', name: '단어 지렁이', grp: 'game' },
-    { path: '/subject/', ico: '🔍', name: '주어 수사대', grp: 'game' }
+    { path: '/', ico: '📘', name: '하루영어 20', desc: '하루 20개, 120일 영어 단어', grp: 'learn' },
+    { path: '/math/', ico: '➗', name: '오늘의 수학', desc: '매일 새 초등 연산 문제지', grp: 'learn' },
+    { path: '/odd/', ico: '👀', name: '다른 하나 찾기', desc: '다른 그림 딱 하나 찾기', grp: 'game' },
+    { path: '/suneung/', ico: '⚡', name: '수능 단어 번개', desc: '뜻 보고 영어 단어 고르기', grp: 'game' },
+    { path: '/snake/', ico: '🐛', name: '단어 지렁이', desc: '알파벳 먹어 철자 완성', grp: 'game' },
+    { path: '/subject/', ico: '🔍', name: '주어 수사대', desc: '영어 문장의 주어 찾기', grp: 'game' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
-  var cur = '/';
-  SITES.forEach(function (s) { if (s.path !== '/' && p.indexOf(s.path) === 0) cur = s.path; });
+  var cur = SITES[0];
+  SITES.forEach(function (s) { if (s.path !== '/' && p.indexOf(s.path) === 0) cur = s; });
 
   var css = document.createElement('style');
   css.textContent =
     '#sitenav{position:relative;z-index:50;background:#14162a;border-bottom:1px solid rgba(255,255,255,.08);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
-    '#sitenav .sn-in{max-width:980px;margin:0 auto;display:flex;gap:6px;align-items:center;padding:7px 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
-    '#sitenav .sn-in::-webkit-scrollbar{display:none}' +
-    '#sitenav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;color:#c9cde6;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;line-height:1;border:1px solid transparent}' +
-    '#sitenav a:hover{background:rgba(255,255,255,.08);color:#fff}' +
-    '#sitenav a.on{background:#fff;color:#14162a;border-color:#fff}' +
-    '#sitenav .sn-sep{flex:0 0 auto;width:1px;height:16px;background:rgba(255,255,255,.18);margin:0 2px}' +
+    '#sitenav .sn-bar{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px}' +
+    '#sitenav .sn-cur{display:flex;align-items:center;gap:8px;color:#fff;font-size:16px;font-weight:800;text-decoration:none;min-width:0}' +
+    '#sitenav .sn-cur span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#sitenav .sn-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}' +
+    '#sitenav .sn-btn:hover{background:rgba(255,255,255,.18)}' +
+    '#sitenav .sn-btn[aria-expanded="true"]{background:#fff;color:#14162a}' +
+    '#sitenav .sn-panel{position:absolute;left:0;right:0;top:100%;background:#14162a;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 14px 30px rgba(0,0,0,.45);max-height:calc(100vh - 56px);overflow-y:auto}' +
+    '#sitenav .sn-panel[hidden]{display:none}' +
+    '#sitenav .sn-pin{max-width:980px;margin:0 auto;padding:6px 12px 14px}' +
+    '#sitenav h3{margin:12px 2px 8px;color:#9aa1c9;font-size:12.5px;font-weight:700;letter-spacing:.3px}' +
+    '#sitenav .sn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+    '@media (max-width:420px){#sitenav .sn-grid{grid-template-columns:1fr}}' +
+    '#sitenav .sn-grid a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;min-height:52px}' +
+    '#sitenav .sn-grid a:hover{background:rgba(255,255,255,.12)}' +
+    '#sitenav .sn-grid a.on{border-color:#ffd60a;background:rgba(255,214,10,.12)}' +
+    '#sitenav .sn-ico{font-size:24px;flex:0 0 auto}' +
+    '#sitenav .sn-t{display:block;font-size:15px;font-weight:800;line-height:1.25}' +
+    '#sitenav .sn-d{display:block;font-size:12px;color:#aeb4d8;line-height:1.35;margin-top:1px}' +
+    '#sitenav .sn-now{margin-left:auto;font-size:11px;font-weight:800;color:#ffd60a;flex:0 0 auto}' +
     '#sitenav .sn-stat{max-width:980px;margin:0 auto;padding:0 14px 7px;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center}' +
     'body.playing #sitenav{display:none}' +
     '@media print{#sitenav{display:none!important}}';
@@ -29,19 +43,28 @@
 
   var nav = document.createElement('nav');
   nav.id = 'sitenav'; nav.setAttribute('aria-label', '사이트 메뉴');
-  var h = '<div class="sn-in">', last = '';
-  SITES.forEach(function (s) {
-    if (last && s.grp !== last) h += '<span class="sn-sep" aria-hidden="true"></span>';
-    last = s.grp;
-    h += '<a href="' + s.path + '"' + (s.path === cur ? ' class="on" aria-current="page"' : '') + '><span aria-hidden="true">' + s.ico + '</span>' + s.name + '</a>';
+  var h = '<div class="sn-bar"><a class="sn-cur" href="' + cur.path + '"><span aria-hidden="true">' + cur.ico + '</span><span>' + cur.name + '</span></a>' +
+    '<button type="button" class="sn-btn" id="sn-btn" aria-expanded="false" aria-controls="sn-panel">☰ 전체 사이트</button></div>' +
+    '<div class="sn-panel" id="sn-panel" hidden><div class="sn-pin">';
+  Object.keys(GROUPS).forEach(function (g) {
+    h += '<h3>' + GROUPS[g] + '</h3><div class="sn-grid">';
+    SITES.forEach(function (s) {
+      if (s.grp !== g) return;
+      var on = s === cur;
+      h += '<a href="' + s.path + '"' + (on ? ' class="on" aria-current="page"' : '') + '><span class="sn-ico" aria-hidden="true">' + s.ico + '</span><span><span class="sn-t">' + s.name + '</span><span class="sn-d">' + s.desc + '</span></span>' + (on ? '<span class="sn-now">현재</span>' : '') + '</a>';
+    });
+    h += '</div>';
   });
-  nav.innerHTML = h + '</div><div class="sn-stat" id="sn-stat" hidden></div>';
+  nav.innerHTML = h + '</div></div><div class="sn-stat" id="sn-stat" hidden></div>';
 
   function mount() {
     document.body.insertBefore(nav, document.body.firstChild);
+    var btn = nav.querySelector('#sn-btn'), panel = nav.querySelector('#sn-panel');
+    function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = open ? '✕ 닫기' : '☰ 전체 사이트'; }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !nav.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     var vs = document.createElement('script'); vs.src = '/visits.js'; vs.async = true; document.head.appendChild(vs);
-    var on = nav.querySelector('a.on'), box = nav.firstChild;
-    if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, on.offsetLeft - 44);
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
