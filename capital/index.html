@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수도 번개 | 세계 수도 맞추기 퀴즈 게임</title>
+<meta name="description" content="국기와 나라 이름을 보고 수도를 4개의 보기 중에서 빠르게 고르는 세계 수도 퀴즈. 쉬움·보통·어려움, 해설과 틀린 문제 복습. 무료.">
+<meta property="og:title" content="수도 번개 | 세계 수도 맞추기">
+<meta property="og:url" content="https://jinvvooindia.github.io/capital/">
+<link rel="canonical" href="https://jinvvooindia.github.io/capital/">
+<link rel="stylesheet" href="style.css">
+<script src="/sitenav.js"></script>
+<script src="/ads.js"></script>
+</head>
+<body>
+<main id="app">
+  <section id="menu" class="screen">
+    <div class="logo" aria-hidden="true">🌍</div>
+    <h1>수도 번개</h1>
+    <p class="sub">나라를 보고<br><b>수도를 빠르게 고르세요.</b></p>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnChallenge" type="button"><span>도전 모드</span><small>목숨 3개 · 문제당 10초 · 콤보</small></button>
+      <button class="btn calm" id="btnPractice" type="button"><span>연습 모드</span><small>시간 제한 없이 편하게</small></button>
+    </div>
+    <div class="diff" id="diffRow" role="group" aria-label="난이도"><span class="dl">난이도</span><button type="button" data-d="1">쉬움</button><button type="button" data-d="2">보통</button><button type="button" data-d="3">어려움</button></div>
+    <div class="records" id="records"></div>
+    <button class="soundbtn" id="soundBtn" type="button">🔊 소리 켜짐</button>
+    <div class="adbox" data-ad="strip" aria-label="광고 영역"></div>
+    <a class="homelink-s" href="/">📘 하루영어 20 (영어 단어 공부)</a>
+  </section>
+  <section id="play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-l"><span class="lbl">문제</span><b id="hStage">1</b></div>
+      <div class="hud-m"><span class="lbl">점수</span><b id="hScore">0</b></div>
+      <div class="hud-r"><span id="hLives" aria-label="목숨"></span></div>
+    </div>
+    <div class="timer" id="timer"><i id="timerBar"></i><span id="timerNum"></span></div>
+    <div class="combo" id="combo" aria-live="polite"></div>
+    <div class="qcard">
+      <div class="q-main" id="qMain"><div class="flag" id="qFlag" aria-hidden="true"></div><div class="q-mean" id="qMean"></div><span class="q-lbl">이 나라의 수도는?</span></div>
+      <div class="q-reveal" id="qReveal" hidden></div>
+    </div>
+    <div class="choices" id="choices" role="group" aria-label="정답 보기"></div>
+    <button class="quit" id="quitBtn" type="button">그만하기</button>
+  </section>
+  <section id="over" class="screen" hidden>
+    <h2>결과</h2>
+    <p class="big"><b id="oStage">0</b><span>개 정답</span></p>
+    <p class="score"><b id="oScore">0</b>점 <em id="oNew" hidden>NEW BEST!</em></p>
+    <p class="meta" id="oMeta"></p>
+    <div class="missed" id="missedBox" hidden><h3>틀린 수도 복습</h3><ul id="missedList"></ul></div>
+    <div class="menu-btns">
+      <button class="btn hot" id="btnShare" type="button"><span>결과 공유하기</span><small id="shareHint">문구와 링크가 복사돼요</small></button>
+      <button class="btn calm" id="btnRetry" type="button"><span>다시 도전</span></button>
+      <button class="btn ghost" id="btnMenu" type="button"><span>처음으로</span></button>
+    </div>
+    <div class="adbox" data-ad="strip" aria-label="광고 영역"></div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

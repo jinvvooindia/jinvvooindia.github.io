@@ -12,6 +12,7 @@
   else if (p.indexOf('/history/') === 0) { site = 'history'; label = '한능검 번개'; }
   else if (p.indexOf('/modal/') === 0) { site = 'modal'; label = '조동사 판정단'; }
   else if (p.indexOf('/calc/') === 0) { site = 'calc'; label = '계산 번개'; }
+  else if (p.indexOf('/capital/') === 0) { site = 'capital'; label = '수도 번개'; }
   var live = location.hostname === 'jinvvooindia.github.io' || window.__VZ_TEST;
   if (!live) return;
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
