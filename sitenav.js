@@ -41,7 +41,17 @@
     '#sitenav .sn-now{margin-left:auto;font-size:11px;font-weight:800;color:#ffd60a;flex:0 0 auto}' +
     '#sitenav .sn-stat{max-width:980px;margin:0 auto;padding:0 14px 7px;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center}' +
     'body.playing #sitenav{display:none}' +
-    '@media print{#sitenav{display:none!important}}';
+    '#sn-stat.sn-bottom{background:#14162a;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
+    '#sn-quick{background:#14162a;padding:4px 12px 14px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
+    '#sn-quick .sq-in{max-width:980px;margin:0 auto}' +
+    '#sn-quick p{margin:6px 2px 8px;color:#ffd60a;font-size:14px;font-weight:800}' +
+    '#sn-quick .sq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}' +
+    '@media (min-width:720px){#sn-quick .sq-grid{grid-template-columns:repeat(8,1fr)}}' +
+    '#sn-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 3px;border-radius:14px;background:#fff;color:#14162a;text-decoration:none;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.35)}' +
+    '#sn-quick a:active{transform:translateY(2px);box-shadow:none}' +
+    '#sn-quick .sq-i{font-size:26px;line-height:1}' +
+    '#sn-quick .sq-n{font-size:12px;font-weight:800;line-height:1.25;word-break:keep-all}' +
+    '@media print{#sitenav,#sn-quick,#sn-stat{display:none!important}}';
   document.head.appendChild(css);
 
   var nav = document.createElement('nav');
@@ -62,6 +72,17 @@
 
   function mount() {
     document.body.insertBefore(nav, document.body.firstChild);
+    if (cur.path === '/') {
+      var quick = document.createElement('nav');
+      quick.id = 'sn-quick'; quick.setAttribute('aria-label', '다른 사이트 바로가기');
+      quick.innerHTML = '<div class="sq-in"><p>👇 누르면 바로 이동해요</p><div class="sq-grid">' + SITES.slice(1).map(function (s) {
+        return '<a href="' + s.path + '"><span class="sq-i" aria-hidden="true">' + s.ico + '</span><span class="sq-n">' + s.name + '</span></a>';
+      }).join('') + '</div></div>';
+      nav.parentNode.insertBefore(quick, nav.nextSibling);
+      var stat = nav.querySelector('#sn-stat'); stat.className = 'sn-bottom';
+      var place = function () { document.body.appendChild(stat); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+    }
     var btn = nav.querySelector('#sn-btn'), panel = nav.querySelector('#sn-panel');
     function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = open ? '✕ 닫기' : '☰ 전체 사이트'; }
     btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
