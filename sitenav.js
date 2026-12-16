@@ -8,7 +8,8 @@
     { path: '/odd/', ico: '👀', name: '다른 하나 찾기', desc: '다른 그림 딱 하나 찾기', grp: 'game' },
     { path: '/suneung/', ico: '⚡', name: '수능 단어 번개', desc: '뜻 보고 영어 단어 고르기', grp: 'game' },
     { path: '/snake/', ico: '🐛', name: '단어 지렁이', desc: '알파벳 먹어 철자 완성', grp: 'game' },
-    { path: '/subject/', ico: '🔍', name: '주어 수사대', desc: '영어 문장의 주어 찾기', grp: 'game' }
+    { path: '/subject/', ico: '🔍', name: '주어 수사대', desc: '영어 문장의 주어 찾기', grp: 'game' },
+    { path: '/history/', ico: '🏯', name: '한능검 번개', desc: '한국사 키워드 4지선다', grp: 'game' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = SITES[0];
