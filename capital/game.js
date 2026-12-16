@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  const LV = { 1: '쉬움', 2: '보통', 3: '어려움' }, LIMIT = 10;
+  const LV = { 1: '쉬움', 2: '보통', 3: '어려움' }, LIMIT = 10, BOOST_AT = 5;
   let level = load('capLevel', 1), soundOn = load('capSound', true), G = null, ac = null, timer = 0;
   if (!LV[level]) level = 1;
 
@@ -20,17 +20,21 @@
   function show(name) {
     ['menu', 'play', 'over'].forEach(k => { $('#' + k).hidden = k !== name; });
     document.body.classList.toggle('playing', name === 'play');
+    if (name !== 'play' && window.Boost) Boost.end();
     window.scrollTo(0, 0);
   }
   function records() {
     const r = load('capBest', {});
-    $('#records').innerHTML = '최고 점수 · ' + [1, 2, 3].map(i => LV[i] + ' <b>' + (r[i] || 0) + '</b>').join(' · ');
-    document.querySelectorAll('#diffRow button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === level));
+    $('#records').innerHTML = '최고 점수 · ' + [1, 2, 3, 0].map(i => (i ? LV[i] : '랜덤') + ' <b>' + (r[i] || 0) + '</b>').join(' · ');
+    document.querySelectorAll('#diffRow button').forEach(b => {
+      b.setAttribute('aria-pressed', +b.dataset.d === level);
+      b.textContent = LV[b.dataset.d] + ' ' + window.CAPS.filter(x => x.lv === +b.dataset.d).length;
+    });
   }
-  function start(practice) {
-    const pool = window.CAPS.filter(x => x.lv === level);
-    G = { practice, pool, deck: shuffle(pool.slice()), n: 0, score: 0, lives: 3, combo: 0, missed: [] };
-    show('play'); next();
+  function start(practice, random) {
+    const pool = random ? window.CAPS.slice() : window.CAPS.filter(x => x.lv === level);
+    G = { practice, random: !!random, key: random ? 0 : level, pool, deck: shuffle(pool.slice()), n: 0, score: 0, lives: 3, combo: 0, missed: [] };
+    show('play'); if (window.Boost) Boost.init(BOOST_AT); next();
   }
   function hud() {
     $('#hStage').textContent = G.n; $('#hScore').textContent = G.score;
@@ -41,7 +45,7 @@
     if (!G.practice && (G.lives <= 0 || !G.deck.length)) return finish();
     if (!G.deck.length) G.deck = shuffle(G.pool.slice());
     const q = G.deck.pop(); G.q = q; G.n++; G.done = false; G.left = LIMIT;
-    const others = shuffle(G.pool.filter(x => x !== q).map(x => x.cap));
+    const others = shuffle(G.pool.filter(x => x !== q && x.lv === q.lv).map(x => x.cap));
     const wrong = (q.trap ? [q.trap] : []).concat(others).slice(0, 3);
     G.opts = shuffle(wrong.concat(q.cap));
     $('#qReveal').hidden = true; $('#qMain').hidden = false;
@@ -67,8 +71,14 @@
       b.disabled = true;
       if (G.opts[k] === q.cap) b.classList.add('right'); else if (k === i) b.classList.add('wrong');
     });
-    if (ok) { G.combo++; G.score += 100 + (G.practice ? 0 : Math.round(G.left * 10)) + Math.min(G.combo - 1, 10) * 10; beep(880, .18); }
-    else { G.combo = 0; if (!G.practice) G.lives--; G.missed.push(q); beep(180, .3); }
+    if (ok) {
+      G.combo++;
+      G.score += (100 + (G.practice ? 0 : Math.round(G.left * 10)) + Math.min(G.combo - 1, 10) * 10) * (G.combo >= BOOST_AT ? 2 : 1);
+      beep(880, .18); boostRight();
+    } else {
+      G.combo = 0; if (!G.practice) G.lives--; G.missed.push(q); beep(180, .3);
+      if (window.Boost) { const was = Boost.on; Boost.end(); if (was) banner('부스터 종료', ''); }
+    }
     const last = !G.practice && (G.lives <= 0 || !G.deck.length);
     const r = $('#qReveal');
     r.className = 'q-reveal ' + (ok ? 'good' : 'bad');
@@ -77,13 +87,38 @@
       '<button type="button" class="nextbtn" id="nextBtn">' + (last ? '결과 보기 ▶' : '다음 문제 ▶') + '</button>';
     r.hidden = false; $('#qMain').hidden = true; hud();
   }
+  /* 5연속 정답부터 부스터: 틀리기 전까지 점수 2배 + 불꽃 효과 */
+  function banner(text, cls) {
+    const b = document.createElement('div'); b.className = 'bbanner ' + cls; b.textContent = text;
+    document.body.appendChild(b); setTimeout(() => b.remove(), 900);
+  }
+  function burst() {
+    const icons = ['🔥', '⚡', '✨', '🌟'];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('span'); s.className = 'bspark'; s.textContent = icons[i % 4];
+      s.style.left = (4 + Math.random() * 88) + 'vw'; s.style.animationDelay = (Math.random() * .25) + 's';
+      document.body.appendChild(s); setTimeout(() => s.remove(), 1400);
+    }
+  }
+  function boostRight() {
+    if (!window.Boost) return;
+    if (G.combo < BOOST_AT) return Boost.set(G.combo);
+    const first = !Boost.on;
+    if (first) Boost.start(''); Boost.left(G.combo + '연속 · 점수 2배');
+    burst();
+    if (first) {
+      banner('🔥 BOOST!', 'boost');
+      [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => beep(f, .14), i * 60));
+      if (navigator.vibrate) navigator.vibrate(60);
+    }
+  }
   function finish() {
     clearInterval(timer);
     const right = G.n - G.missed.length, best = load('capBest', {});
-    const isNew = !G.practice && G.score > (best[level] || 0);
-    if (isNew) { best[level] = G.score; save('capBest', best); }
+    const isNew = !G.practice && G.score > (best[G.key] || 0);
+    if (isNew) { best[G.key] = G.score; save('capBest', best); }
     $('#oStage').textContent = right; $('#oScore').textContent = G.score; $('#oNew').hidden = !isNew;
-    $('#oMeta').textContent = LV[level] + (G.practice ? ' · 연습 모드' : '') + ' · ' + G.n + '문제 중 ' + right + '개 정답';
+    $('#oMeta').textContent = (G.random ? '랜덤' : LV[G.key]) + (G.practice ? ' · 연습 모드' : '') + ' · ' + G.n + '문제 중 ' + right + '개 정답';
     $('#missedBox').hidden = !G.missed.length;
     $('#missedList').innerHTML = G.missed.map(q => '<li><b>' + q.flag + ' ' + q.c + '</b><span>' + q.cap + '</span></li>').join('');
     $('#shareHint').textContent = '문구와 링크가 복사돼요';
@@ -98,7 +133,8 @@
 
   $('#btnChallenge').onclick = () => start(false);
   $('#btnPractice').onclick = () => start(true);
-  $('#btnRetry').onclick = () => start(G.practice);
+  $('#btnRandom').onclick = () => start(false, true);
+  $('#btnRetry').onclick = () => start(G.practice, G.random);
   $('#btnMenu').onclick = () => { records(); show('menu'); };
   $('#quitBtn').onclick = quit;
   $('#diffRow').onclick = e => { const d = +e.target.dataset.d; if (d) { level = d; save('capLevel', d); records(); } };

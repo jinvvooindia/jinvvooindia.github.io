@@ -195,3 +195,13 @@ a.card:hover{border-color:var(--blue)}
 .choice .k{position:static}
 .nextbtn{width:100%;margin-top:14px;min-height:50px;border:0;border-radius:14px;background:#fff;color:#14162a;font-weight:800;font-size:17px}
 @media (min-width:640px){.choices{grid-template-columns:1fr 1fr}.choice{min-height:64px}}
+
+/* 부스터 */
+body.boost .qcard{border-color:#ff8a2a;box-shadow:0 0 26px rgba(255,120,30,.65)}
+body.boost .combo{color:#ff9a3c;font-size:20px;text-shadow:0 0 12px rgba(255,120,20,.9)}
+.bbanner{position:fixed;left:0;right:0;top:36%;z-index:60;text-align:center;pointer-events:none;font-size:30px;font-weight:900;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.8);animation:bb .9s ease both}
+.bbanner.boost{font-size:52px;color:#ffb020;text-shadow:0 0 24px rgba(255,120,20,.95),0 4px 20px rgba(0,0,0,.7)}
+.bspark{position:fixed;bottom:-30px;z-index:55;pointer-events:none;font-size:24px;animation:bs 1s ease-out both}
+@keyframes bb{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes bs{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-70vh) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.bspark{display:none}.bbanner{animation:none}}
