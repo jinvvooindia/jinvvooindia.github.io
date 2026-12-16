@@ -266,7 +266,7 @@
       boostRight();
       revealCard(q, true, '정답! 🎉');
       G.n++;
-      nextT = setTimeout(nextQuestion, 1900);
+      waitNext(nextQuestion, '다음 문제');
     } else {
       if (pick >= 0 && btns[pick]) btns[pick].classList.add('wrong');
       sfx.bad(); buzz(pick >= 0 ? 80 : 150);
@@ -274,13 +274,26 @@
       G.combo = 0; comboUI(); boostLost();
       if (!G.missed.some(m => m.id === q.id)) G.missed.push({ id: q.id, q: q.kind === 'order' ? q.expl : q.prompt, a: q.ans, e: q.expl });
       revealCard(q, false, pick < 0 ? '시간 초과 ⏰' : '아쉬워요! 정답은');
-      if (G.mode === 'practice') { nextT = setTimeout(nextQuestion, 3000); return; }
+      if (G.mode === 'practice') { waitNext(nextQuestion, '다음 문제'); return; }
       G.lives--; livesHTML();
-      if (G.lives <= 0) { sfx.over(); buzz(250); nextT = setTimeout(finish, 3200); return; }
-      nextT = setTimeout(nextQuestion, 3000);
+      if (G.lives <= 0) { sfx.over(); buzz(250); waitNext(finish, '결과 보기'); return; }
+      waitNext(nextQuestion, '다음 문제');
     }
   }
 
+  // 해설을 충분히 읽도록: 버튼(또는 Enter/스페이스/→)을 눌러야 다음으로 넘어가요
+  function waitNext(fn, label) {
+    G.after = fn;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'nextbtn'; b.textContent = label + ' ▶';
+    b.onclick = goNext;
+    els.qReveal.appendChild(b);
+    setTimeout(() => { try { b.focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
+  function goNext() {
+    if (!G || !G.after) return;
+    const f = G.after; G.after = null; f();
+  }
   function onChoice(e) {
     const b = e.target.closest('.choice'); if (!b) return;
     resolve(+b.dataset.i, e);
@@ -389,7 +402,9 @@
   /* ---------- 이벤트 ---------- */
   els.choices.addEventListener('pointerdown', onChoice);
   document.addEventListener('keydown', e => {
-    if (!G || els.play.hidden || lock) return;
+    if (!G || els.play.hidden) return;
+    if (G.after) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); goNext(); } return; }
+    if (lock) return;
     const k = e.key >= '1' && e.key <= '4' ? +e.key - 1 : -1;
     if (k >= 0 && els.choices.children[k]) { e.preventDefault(); resolve(k); }
   });
@@ -409,7 +424,7 @@
   $('#btnRankBack').onclick = () => { renderRecords(); show('menu'); };
   $('#quitBtn').onclick = () => {
     if (!G) return;
-    G.running = false; cancelAnimationFrame(raf); clearTimeout(nextT); lock = true;
+    G.running = false; cancelAnimationFrame(raf); clearTimeout(nextT); if (G) G.after = null; lock = true;
     if (G.mode === 'practice' || G.n > 1) finish(); else { renderRecords(); show('menu'); }
   };
   function soundUI() { const b = $('#soundBtn'); b.textContent = soundOn ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'; b.setAttribute('aria-pressed', String(soundOn)); }
