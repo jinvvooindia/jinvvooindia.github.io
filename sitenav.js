@@ -68,6 +68,7 @@
     document.addEventListener('click', function (e) { if (!panel.hidden && !nav.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     var vs = document.createElement('script'); vs.src = '/visits.js'; vs.async = true; document.head.appendChild(vs);
+    if (cur.grp === 'learn' || cur.path === '/') { var cp = document.createElement('script'); cp.src = '/coupang.js'; cp.async = true; document.head.appendChild(cp); }
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
