@@ -47,6 +47,7 @@
     } catch (e) {}
   }
   const sfx = {
+    boost: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .12, 'sawtooth', .1, i * .06)); },
     eat: k => tone(520 + k * 55, .09, 'triangle', .15),
     hit: () => { tone(170, .3, 'sawtooth', .17, 0, 60); },
     heart: () => { tone(880, .1, 'sine', .16); tone(1175, .16, 'sine', .15, .09); },
@@ -82,8 +83,8 @@
     return r.i(0, NV - 1);
   }
   const wordPoints = (len, combo, boss) => Math.min(1000, (100 + 30 * len) * (1 + Math.min(4, Math.floor(combo / 3))) * (boss ? 2 : 1));
-  const speedOf = n => Math.min(46, 24 + 1.6 * (n - 1));          // 지렁이 속도 (칸/초 아닌 월드 단위/초)
-  const wanderSpeedOf = n => Math.min(18, 6.5 + 0.7 * (n - 1));   // 떠다니는 글자 속도
+  const speedOf = n => Math.min(42, 17 + 1.3 * (n - 1));          // 지렁이 속도 (칸/초 아닌 월드 단위/초)
+  const wanderSpeedOf = n => Math.min(17, 5.5 + 0.65 * (n - 1));   // 떠다니는 글자 속도
   const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
   const hue = ch => (ch.charCodeAt(0) * 47) % 360;
 
@@ -123,6 +124,7 @@
 
   function show(name) {
     ['menu', 'play', 'over', 'rank'].forEach(k => { els[k].hidden = (k !== name); });
+    if (name !== 'play' && window.Boost) Boost.end();
     const hm = $('#home'); if (hm) hm.hidden = (name !== 'menu');
     sideAds(name === 'play');
     window.scrollTo(0, 0);
@@ -166,11 +168,12 @@
   function start(mode) {
     const date = todayKST();
     G = {
-      mode, date, n: 1, lives: 3, score: 0, combo: 0, maxCombo: 0,
+      mode, date, n: 1, lives: 3, score: 0, combo: 0, maxCombo: 0, streak: 0, boostT: 0,
       seed: mode === 'daily' ? 'wm|' + date : 'rnd|' + Math.random().toString(36).slice(2) + Date.now(),
       used: new Set(), missed: [], w: null, running: false, waiting: true, hurt: false
     };
     show('play');
+    if (window.Boost) Boost.init(BOOST_AT);
     els.hLives.style.visibility = mode === 'practice' ? 'hidden' : 'visible';
     sfx.start();
     startWord(true);
@@ -325,6 +328,7 @@
       w.items.splice(w.items.indexOf(it), 1);
       w.got++; w.growAt = w.now;
       sfx.eat(w.got); buzz(15);
+      boostEat();
       slotsUI();
       if (w.got >= w.word.length) { completeWord(); return; }
       ensureSupply();
@@ -335,6 +339,13 @@
   function hurt(it) {
     const w = G.w;
     if (w.now < w.safeUntil) return;       // 막 부딪힌 직후엔 잠깐 무적
+    if (G.boostT > 0) { // 부스터 중엔 틀린 글자가 튕겨 나가요
+      const dx = it.x - w.head.x, dy = it.y - w.head.y, d = Math.hypot(dx, dy) || 1;
+      it.a = Math.atan2(dy, dx); it.x += dx / d * 9; it.y += dy / d * 9;
+      it.x = clamp(it.x, R_ITEM, WORLD - R_ITEM); it.y = clamp(it.y, R_ITEM, WORLD - R_ITEM);
+      float('💥', w.head); tone(300, .08, 'square', .1); return;
+    }
+    G.streak = 0; if (window.Boost) Boost.set(0);
     w.hit = true; G.combo = 0; comboUI();
     sfx.hit(); buzz(120);
     els.qcard.classList.remove('shake'); void els.qcard.offsetWidth; els.qcard.classList.add('shake');
@@ -352,9 +363,26 @@
     document.body.appendChild(f); setTimeout(() => f.remove(), 850);
   }
 
+  const BOOST_AT = 5, BOOST_SEC = 7;
+  function boostEat() {
+    if (G.mode === 'practice' || !window.Boost) return;
+    if (G.boostT > 0) return;
+    G.streak++; Boost.set(G.streak);
+    if (G.streak >= BOOST_AT) {
+      G.streak = 0; G.boostT = BOOST_SEC;
+      Boost.start('남은 ' + BOOST_SEC + '초 · 무적 · 점수 2배 · 글자가 끌려와요');
+      banner('🔥 BOOST!', 'boost', sfx.boost); buzz(60);
+    }
+  }
+
   function stepWorld(dt) {
-    const w = G.w, h = w.head, v = speedOf(G.n);
+    const w = G.w, h = w.head, v = speedOf(G.n) * (G.boostT > 0 ? 1.2 : 1);
     w.now += dt * 1000;
+    if (G.boostT > 0) {
+      const before = Math.ceil(G.boostT); G.boostT -= dt;
+      if (G.boostT <= 0) { G.boostT = 0; if (window.Boost) Boost.end(); banner('부스터 종료', ''); }
+      else if (Math.ceil(G.boostT) !== before && window.Boost) Boost.left('남은 ' + Math.ceil(G.boostT) + '초');
+    }
     // 조향: 키보드 > 손가락/마우스 방향
     let want = null;
     if (keys.size) {
@@ -384,6 +412,10 @@
       if (it.chase && !it.heart && it.ch !== w.word[w.got]) { // 몇몇 글자는 머리 쪽으로 슬금슬금 다가와요
         const dx = h.x - it.x, dy = h.y - it.y;
         if (Math.hypot(dx, dy) < 34) turn = clamp(angDiff(Math.atan2(dy, dx), it.a) * 2, -1.4, 1.4);
+      }
+      if (G.boostT > 0 && !it.heart && it.ch === w.word[w.got]) { // 부스터: 다음 글자가 끌려와요
+        const dx = h.x - it.x, dy = h.y - it.y;
+        if (Math.hypot(dx, dy) < 30) turn = clamp(angDiff(Math.atan2(dy, dx), it.a) * 3, -2.2, 2.2);
       }
       it.a += turn * dt;
       it.x += Math.cos(it.a) * sp * dt; it.y += Math.sin(it.a) * sp * dt;
@@ -435,7 +467,7 @@
     const w = G.w; G.running = false;
     if (!w.hit) { G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); } else G.combo = 0;
     if (w.hit && !G.missed.includes(w.idx)) G.missed.push(w.idx);
-    const pts = G.mode === 'practice' ? 100 : wordPoints(w.word.length, G.combo, w.boss);
+    const pts = G.mode === 'practice' ? 100 : wordPoints(w.word.length, G.combo, w.boss) * (G.boostT > 0 ? 2 : 1);
     G.score += pts; sfx.word(); say(w.word);
     els.hScore.textContent = G.score.toLocaleString(); comboUI();
     float('+' + pts.toLocaleString(), w.head);

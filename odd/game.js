@@ -41,6 +41,7 @@
     } catch (e) {}
   }
   const sfx = {
+    boost: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .12, 'sawtooth', .1, i * .06)); },
     ok: combo => { const b = 660 + Math.min(combo, 8) * 40; tone(b, .1, 'triangle', .16); tone(b * 1.5, .16, 'triangle', .14, .08); },
     bad: () => { tone(180, .28, 'sawtooth', .16, 0, 70); },
     tick: s => { tone(s <= 2 ? 1100 : 880, .06, 'square', .08); },
@@ -149,6 +150,7 @@
 
   function show(name) {
     ['menu', 'play', 'over', 'rank'].forEach(k => { els[k].hidden = (k !== name); });
+    if (name !== 'play' && window.Boost) Boost.end();
     const hm = $('#home'); if (hm) hm.hidden = (name !== 'menu');
     sideAds(name === 'play');
     document.body.classList.remove('danger');
@@ -173,11 +175,12 @@
   function start(mode) {
     const date = todayKST();
     G = {
-      mode, date, n: 1, lives: 3, score: 0, combo: 0, maxCombo: 0,
+      mode, date, n: 1, lives: 3, score: 0, combo: 0, maxCombo: 0, streak: 0, boost: 0,
       seed: mode === 'daily' ? 'odd|' + date : 'rnd|' + Math.random().toString(36).slice(2) + Date.now(),
       stage: null, remain: 0, running: false
     };
     show('play');
+    if (window.Boost) Boost.init(BOOST_AT);
     els.timer.classList.toggle('off', mode === 'practice');
     els.hLives.style.visibility = mode === 'practice' ? 'hidden' : 'visible';
     sfx.start();
@@ -234,7 +237,7 @@
     if (!G || !G.running) return;
     if (lastTs) {
       const dt = Math.min(0.1, (ts - lastTs) / 1000);
-      if (!document.hidden) G.remain -= dt;
+      if (!document.hidden) G.remain -= dt * (G.boost > 0 ? 0.5 : 1); // 부스터: 시간이 천천히 흘러요
       const sec = Math.ceil(G.remain);
       if (G.remain <= 5 && sec !== lastSec && sec > 0) sfx.tick(sec);
       lastSec = sec;
@@ -251,6 +254,19 @@
     document.body.appendChild(f); setTimeout(() => f.remove(), 850);
   }
 
+  const BOOST_AT = 10, BOOST_Q = 5;
+  function boostRight() {
+    if (G.mode === 'practice' || !window.Boost) return;
+    if (G.boost > 0) {
+      G.boost--;
+      if (G.boost > 0) Boost.left('남은 ' + G.boost + '단계'); else { Boost.end(); banner('부스터 종료', ''); }
+    } else {
+      G.streak++; Boost.set(G.streak);
+      if (G.streak >= BOOST_AT) { G.streak = 0; G.boost = BOOST_Q; Boost.start('남은 ' + BOOST_Q + '단계 · 점수 2배 · 시간 느리게'); banner('🔥 BOOST!', 'boost', sfx.boost); buzz(60); }
+    }
+  }
+  function boostLost() { G.streak = 0; G.boost = 0; if (window.Boost) Boost.end(); }
+
   function onPick(e) {
     const btn = e.target.closest('.cell');
     if (!btn || lock || !G || !G.stage) return;
@@ -264,11 +280,14 @@
         G.score += 100; sfx.ok(G.combo); floatText('+100', cx, cy);
       } else {
         const frac = clamp(G.remain / st.T, 0, 1);
-        const pts = (100 + Math.round(frac * 100)) * mult() * (st.boss ? 2 : 1);
+        let pts = (100 + Math.round(frac * 100)) * mult() * (st.boss ? 2 : 1);
+        if (G.boost > 0) pts *= 2;
+        pts = Math.min(2200, pts);
         G.score += pts; sfx.ok(G.combo); floatText('+' + pts.toLocaleString(), cx, cy);
       }
       els.hScore.textContent = G.score.toLocaleString();
       comboUI(); els.combo.classList.remove('pop'); void els.combo.offsetWidth; els.combo.classList.add('pop');
+      boostRight();
       G.n++;
       setTimeout(nextStage, 260);
     } else {
@@ -276,6 +295,7 @@
       btn.classList.add('wrong'); setTimeout(() => btn.classList.remove('wrong'), 350);
       els.board.classList.remove('shake'); void els.board.offsetWidth; els.board.classList.add('shake');
       if (G.mode === 'practice') { G.combo = 0; comboUI(); return; }
+      boostLost();
       G.remain -= 3;
       loseLife('wrong');
     }
@@ -283,7 +303,7 @@
 
   function loseLife(why) {
     if (G.mode === 'practice') return;
-    G.lives--; G.combo = 0; comboUI(); livesHTML();
+    G.lives--; G.combo = 0; comboUI(); livesHTML(); boostLost();
     if (G.lives <= 0) { G.running = false; cancelAnimationFrame(raf); return gameOver(); }
     if (why === 'timeout') {
       lock = true; G.running = false; cancelAnimationFrame(raf);

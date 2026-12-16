@@ -44,6 +44,7 @@
     } catch (e) {}
   }
   const sfx = {
+    boost: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .12, 'sawtooth', .1, i * .06)); },
     ok: combo => { const b = 660 + Math.min(combo, 8) * 40; tone(b, .1, 'triangle', .16); tone(b * 1.5, .16, 'triangle', .14, .08); },
     bad: () => { tone(180, .28, 'sawtooth', .16, 0, 70); },
     tick: s => { tone(s <= 2 ? 1100 : 880, .06, 'square', .08); },
@@ -139,6 +140,7 @@
 
   function show(name) {
     ['menu', 'play', 'over', 'rank'].forEach(k => { els[k].hidden = (k !== name); });
+    if (name !== 'play' && window.Boost) Boost.end();
     const hm = $('#home'); if (hm) hm.hidden = (name !== 'menu');
     sideAds(name === 'play');
     document.body.classList.remove('danger');
@@ -164,11 +166,12 @@
   function start(mode) {
     const date = todayKST();
     G = {
-      mode, date, n: 1, qi: 0, lives: 3, score: 0, combo: 0, maxCombo: 0,
+      mode, date, n: 1, qi: 0, lives: 3, score: 0, combo: 0, maxCombo: 0, streak: 0, boost: 0,
       seed: mode === 'daily' ? 'sun|' + date : 'rnd|' + Math.random().toString(36).slice(2) + Date.now(),
       used: new Set(), missed: [], q: null, remain: 0, running: false
     };
     show('play');
+    if (window.Boost) { Boost.init(BOOST_AT); }
     els.timer.classList.toggle('off', mode === 'practice');
     els.hLives.style.visibility = mode === 'practice' ? 'hidden' : 'visible';
     sfx.start();
@@ -218,7 +221,7 @@
     if (!G || !G.running) return;
     if (lastTs) {
       const dt = Math.min(0.1, (ts - lastTs) / 1000);
-      if (!document.hidden) G.remain -= dt;
+      if (!document.hidden) G.remain -= dt * (G.boost > 0 ? 0.5 : 1); // 부스터: 시간이 천천히 흘러요
       const sec = Math.ceil(G.remain);
       if (G.remain <= 3 && sec !== lastSec && sec > 0) sfx.tick(sec);
       lastSec = sec;
@@ -242,6 +245,19 @@
     els.qReveal.hidden = false;
   }
 
+  const BOOST_AT = 10, BOOST_Q = 5;
+  function boostRight() {
+    if (G.mode === 'practice' || !window.Boost) return;
+    if (G.boost > 0) {
+      G.boost--;
+      if (G.boost > 0) Boost.left('남은 ' + G.boost + '문제'); else { Boost.end(); banner('부스터 종료', ''); }
+    } else {
+      G.streak++; Boost.set(G.streak);
+      if (G.streak >= BOOST_AT) { G.streak = 0; G.boost = BOOST_Q; Boost.start('남은 ' + BOOST_Q + '문제 · 점수 2배 · 시간 느리게'); banner('🔥 BOOST!', 'boost', sfx.boost); buzz(60); }
+    }
+  }
+  function boostLost() { G.streak = 0; G.boost = 0; if (window.Boost) Boost.end(); }
+
   // pick: 고른 보기 번호(0~3), 시간 초과는 -1
   function resolve(pick, ev) {
     if (lock || !G || !G.q) return;
@@ -256,11 +272,14 @@
       if (G.mode !== 'practice') {
         const frac = clamp(G.remain / q.T, 0, 1);
         pts = (100 + Math.round(frac * 100)) * mult() * (q.boss ? 2 : 1);
+        if (G.boost > 0) pts *= 2;
+        pts = Math.min(2200, pts);
       }
       G.score += pts; sfx.ok(G.combo);
       if (ev) { const r = els.qcard.getBoundingClientRect(); floatText('+' + pts.toLocaleString(), r.right - 54, r.top + 16); }
       els.hScore.textContent = G.score.toLocaleString();
       comboUI(); els.combo.classList.remove('pop'); void els.combo.offsetWidth; els.combo.classList.add('pop');
+      boostRight();
       revealCard(q.ans, true, '정답! 🎉');
       say(V[q.ans][0]);
       G.n++;
@@ -269,7 +288,7 @@
       if (pick >= 0 && btns[pick]) btns[pick].classList.add('wrong');
       sfx.bad(); buzz(pick >= 0 ? 80 : 150);
       els.qcard.classList.remove('shake'); void els.qcard.offsetWidth; els.qcard.classList.add('shake');
-      G.combo = 0; comboUI();
+      G.combo = 0; comboUI(); boostLost();
       if (!G.missed.some(m => m === q.ans)) G.missed.push(q.ans);
       revealCard(q.ans, false, pick < 0 ? '시간 초과 ⏰' : '아쉬워요! 정답은');
       if (G.mode === 'practice') { nextT = setTimeout(nextQuestion, 1500); return; }
