@@ -21,6 +21,7 @@
     '#sitenav a:hover{background:rgba(255,255,255,.08);color:#fff}' +
     '#sitenav a.on{background:#fff;color:#14162a;border-color:#fff}' +
     '#sitenav .sn-sep{flex:0 0 auto;width:1px;height:16px;background:rgba(255,255,255,.18);margin:0 2px}' +
+    '#sitenav .sn-stat{max-width:980px;margin:0 auto;padding:0 14px 7px;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center}' +
     'body.playing #sitenav{display:none}' +
     '@media print{#sitenav{display:none!important}}';
   document.head.appendChild(css);
@@ -33,10 +34,11 @@
     last = s.grp;
     h += '<a href="' + s.path + '"' + (s.path === cur ? ' class="on" aria-current="page"' : '') + '><span aria-hidden="true">' + s.ico + '</span>' + s.name + '</a>';
   });
-  nav.innerHTML = h + '</div>';
+  nav.innerHTML = h + '</div><div class="sn-stat" id="sn-stat" hidden></div>';
 
   function mount() {
     document.body.insertBefore(nav, document.body.firstChild);
+    var vs = document.createElement('script'); vs.src = '/visits.js'; vs.async = true; document.head.appendChild(vs);
     var on = nav.querySelector('a.on'), box = nav.firstChild;
     if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, on.offsetLeft - 44);
   }
