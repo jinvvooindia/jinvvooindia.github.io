@@ -6,7 +6,8 @@
     { path: '/math/', ico: '➗', name: '오늘의 수학', grp: 'learn' },
     { path: '/odd/', ico: '👀', name: '다른 하나 찾기', grp: 'game' },
     { path: '/suneung/', ico: '⚡', name: '수능 단어 번개', grp: 'game' },
-    { path: '/snake/', ico: '🐛', name: '단어 지렁이', grp: 'game' }
+    { path: '/snake/', ico: '🐛', name: '단어 지렁이', grp: 'game' },
+    { path: '/subject/', ico: '🔍', name: '주어 수사대', grp: 'game' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = '/';

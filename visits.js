@@ -8,6 +8,7 @@
   else if (p.indexOf('/odd/') === 0) { site = 'odd'; label = '다른 하나 찾기'; }
   else if (p.indexOf('/suneung/') === 0) { site = 'suneung'; label = '수능 단어 번개'; }
   else if (p.indexOf('/snake/') === 0) { site = 'snake'; label = '단어 지렁이'; }
+  else if (p.indexOf('/subject/') === 0) { site = 'subject'; label = '주어 수사대'; }
   var live = location.hostname === 'jinvvooindia.github.io' || window.__VZ_TEST;
   if (!live) return;
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
