@@ -1,12 +1,26 @@
-// 발음: 온라인 영어 음성을 먼저 재생하고, 실패하면 기기 음성으로 대체
-let audio=null;
-function stop(){if(audio){audio.pause();audio=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
+// 발음: 온라인 영어 음성 → 실패하면 기기 영어 음성(TTS)으로 대체
+let audio=null,voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}};
+if('speechSynthesis' in window){loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){speechSynthesis.onvoiceschanged=loadV}}
+const pickV=()=>voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
+function sayMsg(t){const e=document.getElementById('saymsg');if(e)e.textContent=t}
+function stop(){try{if(audio){audio.pause();audio=null}}catch(e){}try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+function device(text){
+  if(!('speechSynthesis' in window)){sayMsg('이 기기에서는 소리를 재생할 수 없어요.');return}
+  const s=speechSynthesis;s.cancel();loadV();
+  const u=new SpeechSynthesisUtterance(text);window.__utt=u;
+  const v=pickV();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.rate=.9;
+  u.onerror=()=>sayMsg('소리를 재생하지 못했어요. 무음 모드와 볼륨을 확인해 주세요.');
+  setTimeout(()=>{s.speak(u);if(s.paused)s.resume()},80);
+}
 function speak(text){
-  stop();
-  const a=audio=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(text));
-  let failed=false;
-  const fail=()=>{if(failed||audio!==a)return;failed=true;if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)};
-  a.onerror=fail;const p=a.play();if(p&&p.catch)p.catch(fail);
+  stop();sayMsg('');
+  const a=new Audio();audio=a;let done=false;
+  const fail=()=>{if(done||audio!==a)return;done=true;try{a.pause()}catch(e){}audio=null;device(text)};
+  a.onerror=fail;a.onplaying=()=>{done=true};
+  a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(text);
+  try{const p=a.play();if(p&&p.catch)p.catch(fail)}catch(e){fail()}
+  setTimeout(()=>{if(!done)fail()},3000);
 }
 const app=document.getElementById('app');
 const load=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}};
@@ -54,7 +68,7 @@ function pick(i){
   const last=S.i===S.list.length-1;
   document.getElementById('after').innerHTML=`<div class="card"><p class="res" style="color:var(--${ok?'ok':'no'})">${ok?'정답!':'아쉬워요'}</p>
   <p><b>${esc(D[q.d][0])}</b></p><p>${esc(D[q.d][1])}</p>${q.n?`<p class="mu">※ ${esc(q.n)}</p>`:''}</div>
-  <div class="stack"><button id="say">🔊 문장 듣기</button><button class="main" id="next">${last?'결과 보기':'다음 문제 →'}</button></div>`;
+  <div class="stack"><button id="say">🔊 문장 듣기</button><p class="mu" id="saymsg" aria-live="polite"></p><button class="main" id="next">${last?'결과 보기':'다음 문제 →'}</button></div>`;
   document.getElementById('say').onclick=()=>speak((q.p+q.a+q.s).replace(/[AB]: /g,'').replace(/ \/ /g,' '));
   document.getElementById('next').onclick=next;
 }
