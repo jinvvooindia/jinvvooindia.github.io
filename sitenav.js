@@ -10,7 +10,8 @@
     { path: '/snake/', ico: '🐛', name: '단어 지렁이', desc: '알파벳 먹어 철자 완성', grp: 'game' },
     { path: '/subject/', ico: '🔍', name: '주어 수사대', desc: '영어 문장의 주어 찾기', grp: 'game' },
     { path: '/history/', ico: '🏯', name: '한능검 번개', desc: '한국사 키워드 4지선다', grp: 'game' },
-    { path: '/modal/', ico: '⚖️', name: '조동사 판정단', desc: 'would·could·should 구분', grp: 'game' }
+    { path: '/modal/', ico: '⚖️', name: '조동사 판정단', desc: 'would·could·should 구분', grp: 'game' },
+    { path: '/calc/', ico: '🧮', name: '계산 번개', desc: '사칙연산 4지선다 스피드', grp: 'game' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = SITES[0];
