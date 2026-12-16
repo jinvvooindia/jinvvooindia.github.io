@@ -152,10 +152,10 @@
     par.style.maxWidth = ''; par.style.margin = '';
     let w = Math.floor(par.clientWidth);
     if (!w) return;
-    if (window.innerWidth >= 700) { // PC: 한 화면에 들어오도록 높이에 맞춤
-      const lim = Math.floor(window.innerHeight - (par.getBoundingClientRect().top + window.scrollY) - 16);
-      if (lim > 240 && lim < w) { par.style.maxWidth = lim + 'px'; par.style.margin = '0 auto'; w = lim; }
-    }
+    const below = (pad ? pad.offsetHeight + 10 : 0) + ((document.querySelector('.ctl') || {}).offsetHeight || 40) + 28;
+    const lim = Math.floor(window.innerHeight - (par.getBoundingClientRect().top + window.scrollY) - below);
+    if (lim > 200 && lim < w) { par.style.maxWidth = lim + 'px'; par.style.margin = '0 auto'; w = lim; }
+    if (pad) { pad.style.maxWidth = par.offsetWidth + 'px'; stickIdle(); }
     const dpr = window.devicePixelRatio || 1;
     els.cv.style.width = w + 'px'; els.cv.style.height = w + 'px';
     els.cv.width = Math.round(w * dpr); els.cv.height = Math.round(w * dpr);
@@ -251,15 +251,15 @@
   }
 
   /* ---------- 입력 (자유 이동: 손가락·마우스가 가리키는 쪽으로 몸을 틀어요) ---------- */
-  const keys = new Set(), ptr = { on: false, down: false, x: 0, y: 0 };
-  const AIM = { up: 'u', down: 'd', left: 'l', right: 'r' };
+  const keys = new Set(), stick = { on: false, ang: 0, mag: 0 };
+  let padVec = null;
+  const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   function begin() { if (G && G.waiting) { G.waiting = false; G.running = true; els.ready.hidden = true; } }
   function setDir(d) { // 방향 이름 또는 각도(라디안)로 조향 (키보드·점검용)
     if (!G || els.play.hidden || G.paused || !G.w) return;
     G.w.tang = typeof d === 'number' ? d : Math.atan2(DIRV[d][1], DIRV[d][0]);
     begin();
   }
-  const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const KEYS = { ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r', w: 'u', s: 'd', a: 'l', d: 'r', W: 'u', S: 'd', A: 'l', D: 'r' };
   document.addEventListener('keydown', e => {
     if (!G || els.play.hidden) return;
@@ -269,25 +269,60 @@
   });
   document.addEventListener('keyup', e => { const k = KEYS[e.key]; if (k) keys.delete(k); });
   window.addEventListener('blur', () => keys.clear());
-  const area = $('#field');
-  function setPtr(e) {
-    const r = els.cv.getBoundingClientRect();
-    ptr.x = (e.clientX - r.left) / r.width * WORLD; ptr.y = (e.clientY - r.top) / r.height * WORLD;
+
+  /* 가상 조이스틱: 아래 패드 어디든 누르면 그 자리에 스틱이 생겨요. 손을 떼면 마지막 방향으로 계속 가요. */
+  const pad = $('#pad'), sbase = $('#sbase'), sknob = $('#sknob'), STICK_R = 44, DEAD = 9;
+  let sOx = 0, sOy = 0, sId = null;
+  function stickSet(cx, cy, dx, dy) {
+    sbase.style.left = cx + 'px'; sbase.style.top = cy + 'px';
+    sknob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
   }
-  area.addEventListener('pointerdown', e => {
-    if (!G || !G.w || G.paused || e.target.closest('button,a,input')) return;
-    ptr.down = true; ptr.on = true; setPtr(e); begin();
-    try { area.setPointerCapture(e.pointerId); } catch (x) {}
+  function stickIdle() {
+    stick.on = false; sId = null; pad.classList.remove('on');
+    stickSet(pad.clientWidth / 2, pad.clientHeight / 2, 0, 0);
+  }
+  pad.addEventListener('pointerdown', e => {
+    if (!G || !G.w || G.paused || sId !== null) return;
+    e.preventDefault(); sId = e.pointerId;
+    try { pad.setPointerCapture(e.pointerId); } catch (x) {}
+    const r = pad.getBoundingClientRect();
+    sOx = e.clientX - r.left; sOy = e.clientY - r.top;
+    pad.classList.add('on'); stickSet(sOx, sOy, 0, 0); stick.on = false; begin();
   });
-  area.addEventListener('pointermove', e => {
-    if (!G || !G.w) return;
-    if (e.pointerType === 'mouse') { ptr.on = true; setPtr(e); }
-    else if (ptr.down) setPtr(e);
+  pad.addEventListener('pointermove', e => {
+    if (e.pointerId !== sId) return;
+    const r = pad.getBoundingClientRect();
+    let dx = e.clientX - r.left - sOx, dy = e.clientY - r.top - sOy;
+    const d = Math.hypot(dx, dy);
+    if (d > STICK_R) { dx = dx / d * STICK_R; dy = dy / d * STICK_R; }
+    stickSet(sOx, sOy, dx, dy);
+    if (d > DEAD) { stick.on = true; stick.ang = Math.atan2(dy, dx); } else stick.on = false;
   });
-  const endPtr = e => { ptr.down = false; if (e.pointerType !== 'mouse') ptr.on = false; };
-  area.addEventListener('pointerup', endPtr); area.addEventListener('pointercancel', endPtr);
-  area.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ptr.on = false; });
-  const READY_HTML = '화면을 터치하면 그쪽으로 움직여요!<br><small>손가락을 대고 끌면 따라와요 · PC: 마우스 클릭 · 방향키 · WASD</small>';
+  const endStick = e => { if (e.pointerId === sId) stickIdle(); };
+  pad.addEventListener('pointerup', endStick); pad.addEventListener('pointercancel', endStick);
+  stickIdle();
+
+  /* 게임패드(Xbox·PS 컨트롤러 등): 왼쪽 스틱 또는 십자키, A/시작 버튼 */
+  let gpWas = false;
+  function pollGamepad() {
+    padVec = null;
+    const list = navigator.getGamepads ? navigator.getGamepads() : [];
+    for (const g of list) {
+      if (!g || !g.connected) continue;
+      let x = g.axes[0] || 0, y = g.axes[1] || 0;
+      if (Math.hypot(x, y) < 0.35) {
+        x = 0; y = 0;
+        const b = i => g.buttons[i] && g.buttons[i].pressed;
+        if (b(14)) x -= 1; if (b(15)) x += 1; if (b(12)) y -= 1; if (b(13)) y += 1;
+      }
+      if (x || y) { padVec = { x, y }; if (G && G.waiting) begin(); }
+      const press = (g.buttons[0] && g.buttons[0].pressed) || (g.buttons[9] && g.buttons[9].pressed);
+      if (press && !gpWas) { if (G && G.waiting) begin(); else togglePause(); }
+      gpWas = !!press;
+      return;
+    }
+  }
+  const READY_HTML = '아래 🕹️ 조이스틱 영역을 누르고 끌어서 시작!<br><small>PC: 방향키 · WASD · 게임패드 · 마우스로 패드 끌기</small>';
   function togglePause() {
     if (!G || !G.w || G.waiting || G.over) return;
     G.paused = !G.paused;
@@ -389,9 +424,10 @@
       let vx = 0, vy = 0;
       if (keys.has('l')) vx--; if (keys.has('r')) vx++; if (keys.has('u')) vy--; if (keys.has('d')) vy++;
       if (vx || vy) want = Math.atan2(vy, vx);
-    } else if (ptr.on) {
-      const dx = ptr.x - h.x, dy = ptr.y - h.y;
-      if (Math.hypot(dx, dy) > 3) want = Math.atan2(dy, dx);
+    } else if (stick.on) {
+      want = stick.ang;
+    } else if (padVec) {
+      want = Math.atan2(padVec.y, padVec.x);
     }
     if (want !== null) w.tang = want;
     const mt = TURN * dt;
@@ -450,6 +486,7 @@
   function loop(ts) {
     if (!G || !G.w) return;
     raf = requestAnimationFrame(loop);
+    if (!els.play.hidden) pollGamepad();
     if (lastTs) {
       const dt = Math.min(0.1, (ts - lastTs) / 1000) * speedMul;
       if (G.running && !G.paused && !document.hidden) {
@@ -562,12 +599,6 @@
         ctx.beginPath(); ctx.arc(it.x * S, it.y * S, (R_ITEM + 1.4) * S, 0, Math.PI * 2); ctx.stroke();
       }
     });
-    // 손가락/마우스 방향 표시
-    if (ptr.on && G.running && !G.paused) {
-      ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 2; ctx.setLineDash([4, 6]);
-      ctx.beginPath(); ctx.moveTo(w.head.x * S, w.head.y * S); ctx.lineTo(ptr.x * S, ptr.y * S); ctx.stroke(); ctx.setLineDash([]);
-      ctx.beginPath(); ctx.arc(ptr.x * S, ptr.y * S, 2.2 * S, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.stroke();
-    }
     const segs = segPositions(w), blink = w.now < w.safeUntil && Math.floor(t / 90) % 2 === 0, al = blink ? 0.4 : 1;
     // 몸통 연결선
     if (segs.length > 1) {
