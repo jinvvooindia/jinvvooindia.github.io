@@ -14,6 +14,7 @@
   else if (p.indexOf('/calc/') === 0) { site = 'calc'; label = '계산 번개'; }
   else if (p.indexOf('/capital/') === 0) { site = 'capital'; label = '수도 번개'; }
   else if (p.indexOf('/flag/') === 0) { site = 'flag'; label = '국기 번개'; }
+  else if (p.indexOf('/expression/') === 0) { site = 'expression'; label = '표현 번개'; }
   var live = location.hostname === 'jinvvooindia.github.io' || window.__VZ_TEST;
   if (!live) return;
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);

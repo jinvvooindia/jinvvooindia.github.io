@@ -13,7 +13,8 @@
     { path: '/modal/', ico: '⚖️', name: '조동사 판정단', desc: 'would·could·should 구분', grp: 'game' },
     { path: '/calc/', ico: '🧮', name: '계산 번개', desc: '사칙연산 4지선다 스피드', grp: 'game' },
     { path: '/capital/', ico: '🌍', name: '수도 번개', desc: '세계 수도 4지선다', grp: 'game' },
-    { path: '/flag/', ico: '🚩', name: '국기 번개', desc: '국기 보고 나라 맞히기', grp: 'game' }
+    { path: '/flag/', ico: '🚩', name: '국기 번개', desc: '국기 보고 나라 맞히기', grp: 'game' },
+    { path: '/expression/', ico: '💬', name: '표현 번개', desc: '원어민 일상 표현 빈칸 퀴즈', grp: 'game' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = SITES[0];

@@ -1,0 +1,29 @@
+/* 표현 번개: 다른 번개 게임들과 같은 어두운 색 */
+:root{--bg:#0e1020;--card:#171a33;--tx:#f3f5ff;--mu:#9aa1c9;--line:#2a2f57;--ac:#ffc83d;--ok:#3ddc97;--okbg:#143a33;--no:#ff4d6d;--nobg:#3d1a32}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;word-break:keep-all}
+#app{max-width:640px;margin:0 auto;padding:20px 16px max(32px,env(safe-area-inset-bottom))}
+h1{font-size:32px}
+.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px}
+:where(#app) button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;cursor:pointer;width:100%}
+:where(#app) button:disabled{cursor:default}
+:where(#app) button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+:where(#app) button.main{background:linear-gradient(135deg,#ff4d6d,#ff7a45);border-color:transparent;color:#fff;font-weight:800}
+.stack{display:grid;gap:10px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.grid button{padding:8px 0;font-size:14px}
+.grid button.done{border-color:var(--ok);background:var(--okbg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top button{width:auto;padding:6px 12px;font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.en{font-size:21px;font-weight:700;margin-top:10px}
+.blank{display:inline-block;min-width:76px;border-bottom:3px solid var(--ac);color:var(--ac);text-align:center}
+.opts button{text-align:left;font-size:17px}
+.opts button:disabled{opacity:.5}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);opacity:1}
+.opts button.no{background:var(--nobg);border-color:var(--no);opacity:1}
+.res{font-weight:800;font-size:18px}
+.wrong{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.homelink{display:block;text-align:center;color:var(--mu);font-size:14px;margin-top:8px}
