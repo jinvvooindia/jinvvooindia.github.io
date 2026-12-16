@@ -132,3 +132,7 @@ a.card:hover{border-color:var(--blue)}
 .rank-list .sc{font-size:13px;color:var(--mute);white-space:nowrap}.rank-list .sc b{color:var(--gold);font-size:16px}
 
 .screen .adbox{margin:18px auto 0}
+
+.homelink{display:block;text-align:center;text-decoration:none;margin:14px auto 0;max-width:420px}
+.homelink small{display:block;opacity:.75;font-weight:400;margin-top:2px}
+.homelink-s{display:block;text-align:center;margin:12px auto 0;color:var(--mute);font-size:14px;text-decoration:underline}
