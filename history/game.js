@@ -225,7 +225,14 @@
   }
   function revealCard(q, good, tag) {
     els.qReveal.className = 'q-reveal ' + (good ? 'good' : 'bad');
-    els.qReveal.innerHTML = '<span class="tag">' + tag + '</span><div class="w' + (q.ans.length > 7 ? ' sm' : '') + '">' + esc(q.ans) + '</div><div class="m">' + esc(q.expl) + '</div>';
+    els.qReveal.innerHTML = '<span class="tag">' + tag + '</span><div class="w' + (q.ans.length > 7 ? ' sm' : '') + '">' + esc(q.ans) + '</div><div class="m">' + esc(q.expl) + '</div>' +
+      '<button type="button" class="recallbtn" aria-expanded="false">📋 문제 다시 보기</button>' +
+      '<div class="recall" hidden><span class="rl">' + esc(q.lab) + '</span>' + esc(q.prompt) + '</div>';
+    const rb = els.qReveal.querySelector('.recallbtn'), rc = els.qReveal.querySelector('.recall');
+    rb.onclick = () => {
+      const open = rc.hidden; rc.hidden = !open;
+      rb.setAttribute('aria-expanded', String(open)); rb.textContent = open ? '📋 문제 닫기' : '📋 문제 다시 보기';
+    };
     els.qReveal.hidden = false; els.qMain.hidden = true;
   }
 
