@@ -12,7 +12,8 @@
     { path: '/history/', ico: '🏯', name: '한능검 번개', desc: '한국사 키워드 4지선다', grp: 'game' },
     { path: '/modal/', ico: '⚖️', name: '조동사 판정단', desc: 'would·could·should 구분', grp: 'game' },
     { path: '/calc/', ico: '🧮', name: '계산 번개', desc: '사칙연산 4지선다 스피드', grp: 'game' },
-    { path: '/capital/', ico: '🌍', name: '수도 번개', desc: '세계 수도 4지선다', grp: 'game' }
+    { path: '/capital/', ico: '🌍', name: '수도 번개', desc: '세계 수도 4지선다', grp: 'game' },
+    { path: '/flag/', ico: '🚩', name: '국기 번개', desc: '국기 보고 나라 맞히기', grp: 'game' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = SITES[0];
@@ -47,7 +48,7 @@
     '#sn-quick .sq-in{max-width:980px;margin:0 auto}' +
     '#sn-quick p{margin:6px 2px 8px;color:#ffd60a;font-size:14px;font-weight:800}' +
     '#sn-quick .sq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}' +
-    '@media (min-width:720px){#sn-quick .sq-grid{grid-template-columns:repeat(9,1fr)}}' +
+    '@media (min-width:720px){#sn-quick .sq-grid{grid-template-columns:repeat(5,1fr)}}' +
     '#sn-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 3px;border-radius:14px;background:#fff;color:#14162a;text-decoration:none;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.35)}' +
     '#sn-quick a:active{transform:translateY(2px);box-shadow:none}' +
     '#sn-quick .sq-i{font-size:26px;line-height:1}' +
