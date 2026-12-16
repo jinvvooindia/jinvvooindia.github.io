@@ -237,7 +237,7 @@
       ? '<span class="sw' + (i === 0 ? ' st' : '') + (i === q.end ? ' en' : '') + '">' + esc(w) + '</span>'
       : '<span class="rw">' + esc(w) + '</span>').join(' ');
     els.qReveal.className = 'q-reveal ' + (good ? 'good' : 'bad');
-    els.qReveal.innerHTML = '<span class="tag">' + tag + '</span><div class="sent">' + parts + '</div><div class="why">' + esc(S[q.si].why) + '</div><div class="nxt">화면을 누르면 다음 문제 ▶</div>';
+    els.qReveal.innerHTML = '<span class="tag">' + tag + '</span><div class="sent">' + parts + '</div><div class="why">' + esc(S[q.si].why) + '</div>';
     els.qReveal.hidden = false; els.qMain.hidden = true;
   }
 
@@ -254,7 +254,15 @@
   }
   function boostLost() { G.streak = 0; G.boost = 0; if (window.Boost) Boost.end(); }
 
-  function later(fn, ms) { G.after = () => { G.after = null; fn(); }; nextT = setTimeout(G.after, ms); }
+  // 해설을 충분히 읽도록: 버튼(또는 Enter/스페이스/→)을 눌러야 다음으로 넘어가요
+  function later(fn, label) {
+    G.after = () => { G.after = null; fn(); };
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'nextbtn'; b.textContent = label + ' ▶';
+    b.onclick = () => { if (G && G.after) G.after(); };
+    els.qReveal.appendChild(b);
+    setTimeout(() => { try { b.focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
   function markPick(pick, q) {
     els.qSent.querySelectorAll('.wd[data-w]').forEach(b => { b.disabled = true; if (+b.dataset.w === q.end) b.classList.add('right'); else if (+b.dataset.w === pick) b.classList.add('wrong'); });
     for (const b of els.choices.children) { b.disabled = true; if (+b.dataset.w === q.end) b.classList.add('right'); else if (+b.dataset.w === pick) b.classList.add('wrong'); }
@@ -284,17 +292,17 @@
       revealCard(q, true, '정답! ' + (G.mode === 'practice' ? '' : '⭐'.repeat(stars)));
       say(text);
       G.n++;
-      later(nextQuestion, 3200);
+      later(nextQuestion, '다음 문제');
     } else {
       sfx.bad(); buzz(pick >= 0 ? 80 : 150);
       els.qcard.classList.remove('shake'); void els.qcard.offsetWidth; els.qcard.classList.add('shake');
       G.combo = 0; comboUI(); boostLost();
       if (!G.missed.some(m => m === q.si)) G.missed.push(q.si);
       revealCard(q, false, pick < 0 ? '시간 초과 ⏰ 주어는 여기까지예요' : '아쉬워요! 주어는 여기까지예요');
-      if (G.mode === 'practice') { later(nextQuestion, 4200); return; }
+      if (G.mode === 'practice') { later(nextQuestion, '다음 문제'); return; }
       G.lives--; livesHTML();
-      if (G.lives <= 0) { sfx.over(); buzz(250); later(finish, 3600); return; }
-      later(nextQuestion, 4200);
+      if (G.lives <= 0) { sfx.over(); buzz(250); later(finish, '결과 보기'); return; }
+      later(nextQuestion, '다음 문제');
     }
   }
   function onWord(e) {
@@ -405,9 +413,10 @@
   /* ---------- 이벤트 ---------- */
   els.choices.addEventListener('pointerdown', onWord);
   els.qSent.addEventListener('pointerdown', onWord);
-  els.qReveal.addEventListener('pointerdown', () => { if (G && G.after && !els.qReveal.hidden) { const f = G.after; G.after = null; clearTimeout(nextT); f(); } });
   document.addEventListener('keydown', e => {
-    if (!G || els.play.hidden || lock) return;
+    if (!G || els.play.hidden) return;
+    if (G.after) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); G.after(); } return; }
+    if (lock) return;
     const k = e.key >= '1' && e.key <= '3' ? +e.key - 1 : -1;
     if (k >= 0 && !els.choices.hidden && els.choices.children[k]) { e.preventDefault(); resolve(+els.choices.children[k].dataset.w); }
   });
