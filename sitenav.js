@@ -1,7 +1,7 @@
 /* 공통 사이트 메뉴 — 얇은 바(현재 위치 + 전체 사이트 버튼) + 펼침 카드 목록. 사이트를 추가하면 SITES만 고치면 됩니다. */
 (function () {
   if (window.__sitenav) return; window.__sitenav = true;
-  var GROUPS = { learn: '📚 공부', game: '🎮 게임' };
+  var GROUPS = { learn: '📚 공부', game: '🎮 게임', blog: '📝 블로그' };
   var SITES = [
     { path: '/', ico: '📘', name: '하루영어 20', desc: '하루 20개, 120일 영어 단어', grp: 'learn' },
     { path: '/math/', ico: '➗', name: '오늘의 수학', desc: '매일 새 초등 연산 문제지', grp: 'learn' },
@@ -14,7 +14,8 @@
     { path: '/calc/', ico: '🧮', name: '계산 번개', desc: '사칙연산 4지선다 스피드', grp: 'game' },
     { path: '/capital/', ico: '🌍', name: '수도 번개', desc: '세계 수도 4지선다', grp: 'game' },
     { path: '/flag/', ico: '🚩', name: '국기 번개', desc: '국기 보고 나라 맞히기', grp: 'game' },
-    { path: '/expression/', ico: '💬', name: '표현 번개', desc: '원어민 일상 표현 빈칸 퀴즈', grp: 'game' }
+    { path: '/expression/', ico: '💬', name: '표현 번개', desc: '원어민 일상 표현 빈칸 퀴즈', grp: 'game' },
+    { path: '/blog/', ico: '📝', name: '운영자 블로그', desc: '생활 정보·육아·상식 최신 글', grp: 'blog' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = SITES[0];
