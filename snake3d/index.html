@@ -153,6 +153,14 @@
 <script src="rank.js"></script>
 <script src="game.js"></script>
 <!-- 3D 종이 디오라마: xikhar/papercraft 키트(MIT) 위에 만들었어요 -->
+<script>
+  // 3D 화면에서 오류가 나면 메뉴에 이유를 보여준다 (핸드폰에서 원인을 알 수 있게)
+  function showErr(m) { var p = document.getElementById('menu'); if (!p || document.getElementById('errbox')) return;
+    var d = document.createElement('p'); d.id = 'errbox'; d.style.cssText = 'color:#c8452d;font-size:13px;word-break:break-all';
+    d.textContent = '오류: ' + m + ' (이 화면을 캡처해 알려 주세요)'; p.appendChild(d); }
+  addEventListener('unhandledrejection', function (e) { showErr((e.reason && e.reason.message) || String(e.reason)); });
+  addEventListener('error', function (e) { if (e.target && e.target !== window) return; showErr(e.message || '알 수 없음'); });
+</script>
 <script type="module" src="worm3d.js"></script>
 </body>
 </html>

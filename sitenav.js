@@ -7,7 +7,7 @@
     { path: '/math/', ico: '➗', name: '오늘의 수학', desc: '매일 새 초등 연산 문제지', grp: 'learn' },
     { path: '/odd/', ico: '👀', name: '다른 하나 찾기', desc: '다른 그림 딱 하나 찾기', grp: 'game' },
     { path: '/suneung/', ico: '⚡', name: '영어 단어 게임', desc: '뜻 보고 영어 단어 고르기', grp: 'game' },
-    { path: '/snake/', ico: '🐛', name: '단어 지렁이', desc: '알파벳 먹어 철자 완성', grp: 'game' },
+    { path: '/snake3d/', ico: '🐛', name: '단어 지렁이', desc: '알파벳 먹어 철자 완성', grp: 'game' },
     { path: '/subject/', ico: '🔍', name: '주어 찾기 게임', desc: '영어 문장의 주어 찾기', grp: 'game' },
     { path: '/history/', ico: '🏯', name: '한국사 퀴즈', desc: '한국사 키워드 4지선다', grp: 'game' },
     { path: '/modal/', ico: '⚖️', name: '조동사 찾기 게임', desc: 'would·could·should 구분', grp: 'game' },

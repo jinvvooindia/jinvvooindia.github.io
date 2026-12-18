@@ -7,7 +7,7 @@
   if (p.indexOf('/math/') === 0) { site = 'math'; label = '오늘의 수학'; }
   else if (p.indexOf('/odd/') === 0) { site = 'odd'; label = '다른 하나 찾기'; }
   else if (p.indexOf('/suneung/') === 0) { site = 'suneung'; label = '영어 단어 게임'; }
-  else if (p.indexOf('/snake/') === 0) { site = 'snake'; label = '단어 지렁이'; }
+  else if (p.indexOf('/snake/') === 0 || p.indexOf('/snake3d/') === 0) { site = 'snake'; label = '단어 지렁이'; }
   else if (p.indexOf('/subject/') === 0) { site = 'subject'; label = '주어 찾기 게임'; }
   else if (p.indexOf('/history/') === 0) { site = 'history'; label = '한국사 퀴즈'; }
   else if (p.indexOf('/modal/') === 0) { site = 'modal'; label = '조동사 찾기 게임'; }
