@@ -151,7 +151,7 @@
   const soundUI = () => { $('#soundBtn').textContent = soundOn ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'; };
   $('#soundBtn').onclick = () => { soundOn = !soundOn; save('flagSound', soundOn); soundUI(); };
   $('#btnShare').onclick = async () => {
-    const text = '🚩 국기 번개 ' + $('#oMeta').textContent + ', ' + G.score + '점! https://jinvvooindia.github.io/flag/';
+    const text = '🚩 국기 맞추기 게임 ' + $('#oMeta').textContent + ', ' + G.score + '점! https://jinvvooindia.github.io/flag/';
     try {
       if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $('#shareHint').textContent = '복사했어요!'; }
     } catch (e) {}

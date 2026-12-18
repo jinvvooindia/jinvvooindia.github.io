@@ -6,15 +6,15 @@
   var p = location.pathname, site = 'root', label = '하루영어';
   if (p.indexOf('/math/') === 0) { site = 'math'; label = '오늘의 수학'; }
   else if (p.indexOf('/odd/') === 0) { site = 'odd'; label = '다른 하나 찾기'; }
-  else if (p.indexOf('/suneung/') === 0) { site = 'suneung'; label = '수능 단어 번개'; }
+  else if (p.indexOf('/suneung/') === 0) { site = 'suneung'; label = '영어 단어 게임'; }
   else if (p.indexOf('/snake/') === 0) { site = 'snake'; label = '단어 지렁이'; }
-  else if (p.indexOf('/subject/') === 0) { site = 'subject'; label = '주어 수사대'; }
-  else if (p.indexOf('/history/') === 0) { site = 'history'; label = '한능검 번개'; }
-  else if (p.indexOf('/modal/') === 0) { site = 'modal'; label = '조동사 판정단'; }
-  else if (p.indexOf('/calc/') === 0) { site = 'calc'; label = '계산 번개'; }
-  else if (p.indexOf('/capital/') === 0) { site = 'capital'; label = '수도 번개'; }
-  else if (p.indexOf('/flag/') === 0) { site = 'flag'; label = '국기 번개'; }
-  else if (p.indexOf('/expression/') === 0) { site = 'expression'; label = '표현 번개'; }
+  else if (p.indexOf('/subject/') === 0) { site = 'subject'; label = '주어 찾기 게임'; }
+  else if (p.indexOf('/history/') === 0) { site = 'history'; label = '한국사 퀴즈'; }
+  else if (p.indexOf('/modal/') === 0) { site = 'modal'; label = '조동사 찾기 게임'; }
+  else if (p.indexOf('/calc/') === 0) { site = 'calc'; label = '사칙연산 게임'; }
+  else if (p.indexOf('/capital/') === 0) { site = 'capital'; label = '수도 찾기 게임'; }
+  else if (p.indexOf('/flag/') === 0) { site = 'flag'; label = '국기 맞추기 게임'; }
+  else if (p.indexOf('/expression/') === 0) { site = 'expression'; label = '영어 표현 찾기 게임'; }
   var live = location.hostname === 'jinvvooindia.github.io' || window.__VZ_TEST;
   if (!live) return;
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);

@@ -11,7 +11,7 @@
     appId: "1:474212156927:web:087be0abbb678a0f9d13ca"
   };
   const BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
-  const COL = 'wdaily'; // 조동사 판정단 오늘의 챌린지 랭킹
+  const COL = 'wdaily'; // 조동사 찾기 게임 오늘의 챌린지 랭킹
   let boot = null;
 
   function init() {

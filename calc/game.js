@@ -355,7 +355,7 @@
 
   function shareText() {
     const label = G.mode === 'daily' ? '오늘의 챌린지 ' + G.date.replace(/-/g, '.') : (G.mode === 'practice' ? '연습 모드' : '도전 모드 · ' + DIFF[G.diff].name);
-    return '🧮 계산 번개 · ' + label + '\n' + G.final.stage + '단계 · ' + G.score.toLocaleString() + '점 · 최대 ' + G.maxCombo + '콤보\n나보다 멀리 갈 수 있어? ' + SITE_URL;
+    return '🧮 사칙연산 게임 · ' + label + '\n' + G.final.stage + '단계 · ' + G.score.toLocaleString() + '점 · 최대 ' + G.maxCombo + '콤보\n나보다 멀리 갈 수 있어? ' + SITE_URL;
   }
   async function share() {
     const text = shareText(); let done = false;

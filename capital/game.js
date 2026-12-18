@@ -143,7 +143,7 @@
   const soundUI = () => { $('#soundBtn').textContent = soundOn ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'; };
   $('#soundBtn').onclick = () => { soundOn = !soundOn; save('capSound', soundOn); soundUI(); };
   $('#btnShare').onclick = async () => {
-    const text = '🌍 수도 번개 ' + $('#oMeta').textContent + ', ' + G.score + '점! https://jinvvooindia.github.io/capital/';
+    const text = '🌍 수도 찾기 게임 ' + $('#oMeta').textContent + ', ' + G.score + '점! https://jinvvooindia.github.io/capital/';
     try {
       if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $('#shareHint').textContent = '복사했어요!'; }
     } catch (e) {}

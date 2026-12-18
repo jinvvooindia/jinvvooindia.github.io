@@ -119,7 +119,7 @@ function screen(playing){if(!playing)tStop();if(!playing){ban.hidden=true;docume
 function home(){
   stop();S=null;
   const w=Q.filter(q=>wrong.has(q.id)).length;
-  app.innerHTML=`<div class="hero"><div class="logo" aria-hidden="true">💬</div><h1>표현 번개</h1><p class="mu">원어민 일상 표현 빈칸 맞히기 · ${Q.length}문제</p>${best?`<p class="rec">최고 점수 <b>${best}</b>점</p>`:''}</div>
+  app.innerHTML=`<div class="hero"><div class="logo" aria-hidden="true">💬</div><h1>영어 표현 찾기 게임</h1><p class="mu">원어민 일상 표현 빈칸 맞히기 · ${Q.length}문제</p>${best?`<p class="rec">최고 점수 <b>${best}</b>점</p>`:''}</div>
   <div class="stack"><button class="main" data-n="10">랜덤 10문제</button><button data-n="20">랜덤 20문제</button>
   <button id="rv" ${w?'':'disabled'}>오답 복습 (${w}문제)</button></div>
   <p class="mu tip">하트 ❤️ ${LIVES}개로 시작해요. 연속 ${BOOST_AT}문제를 맞히면 🔥부스터(점수 2배),<br>부스터 중에 ${BOOST_Q}문제를 더 맞히면 ❤️+1 (최대 ${MAX_LIVES}개)</p>
