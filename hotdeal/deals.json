@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "deals": [
     {
       "id": "2026-12-18-01",
@@ -204,6 +204,126 @@
       "extra": "사이즈·색상은 쿠팡에서 선택",
       "checked": "2026-12-18",
       "url": "https://link.coupang.com/a/jAkJGhrhrE"
+    },
+    {
+      "id": "2026-12-19-01",
+      "cat": "가전·디지털",
+      "title": "블루밍 안심세척 방수비데 IPX500A PLUS (고객직접설치)",
+      "was": 279000,
+      "normal": 0,
+      "wow": 169000,
+      "tag": "",
+      "extra": "",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtrcqreyO"
+    },
+    {
+      "id": "2026-12-19-02",
+      "cat": "가전·디지털",
+      "title": "필립스 보풀제거기 GC-026 (블루)",
+      "was": 0,
+      "normal": 0,
+      "wow": 9520,
+      "tag": "",
+      "extra": "",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtrwvpS3M"
+    },
+    {
+      "id": "2026-12-19-03",
+      "cat": "생활·주방",
+      "title": "탐사 미니 미용티슈 250매 × 12개",
+      "was": 0,
+      "normal": 0,
+      "wow": 10490,
+      "tag": "",
+      "extra": "10매당 35원",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtrQ1QtvE"
+    },
+    {
+      "id": "2026-12-19-04",
+      "cat": "건강·뷰티",
+      "title": "셀리맥스 어성초 BHA 지우개 필링 패드 125ml (60매입)",
+      "was": 0,
+      "normal": 0,
+      "wow": 8550,
+      "tag": "",
+      "extra": "",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtsa7TI2C"
+    },
+    {
+      "id": "2026-12-19-05",
+      "cat": "식품·음료",
+      "title": "마가렛트 구운모카 352g",
+      "was": 0,
+      "normal": 0,
+      "wow": 3450,
+      "tag": "",
+      "extra": "",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtsu9tbYO"
+    },
+    {
+      "id": "2026-12-19-06",
+      "cat": "식품·음료",
+      "title": "쵸코하임 142g × 3개",
+      "was": 0,
+      "normal": 0,
+      "wow": 5430,
+      "tag": "",
+      "extra": "100g당 1,275원",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAttWVxtzU"
+    },
+    {
+      "id": "2026-12-19-07",
+      "cat": "식품·음료",
+      "title": "꽃게랑 오리지널맛 70g × 6개",
+      "was": 0,
+      "normal": 0,
+      "wow": 5640,
+      "tag": "",
+      "extra": "100g당 1,343원",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtugP9Vp6"
+    },
+    {
+      "id": "2026-12-19-08",
+      "cat": "식품·음료",
+      "title": "코코라 올레즈 치즈 초코 크래커 10g × 120개",
+      "was": 0,
+      "normal": 0,
+      "wow": 9900,
+      "tag": "",
+      "extra": "100g당 825원",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtuAH41V6"
+    },
+    {
+      "id": "2026-12-19-09",
+      "cat": "식품·음료",
+      "title": "오레오 웨하스스틱 초코 510g × 2개",
+      "was": 0,
+      "normal": 0,
+      "wow": 18490,
+      "tag": "",
+      "extra": "100g당 1,813원",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtuUnNMmO"
+    },
+    {
+      "id": "2026-12-19-10",
+      "cat": "식품·음료",
+      "title": "농심 튀김우동 큰사발면 111g × 32개",
+      "was": 0,
+      "normal": 0,
+      "wow": 26260,
+      "tag": "",
+      "extra": "개당 820원",
+      "checked": "2026-12-19",
+      "url": "https://link.coupang.com/a/jAtven5u7E"
     }
   ]
 }
