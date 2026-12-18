@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쿠팡 핫딜 소개소 | 지금 살 만한 쿠팡 딜</title>
+<meta name="description" content="쿠팡에서 지금 살 만한 딜만 골라 소개합니다. 가격 확인 날짜와 쿠팡 파트너스 링크 여부를 함께 적습니다.">
+<meta property="og:title" content="쿠팡 핫딜 소개소">
+<meta property="og:url" content="https://jinvvooindia.github.io/hotdeal/">
+<link rel="canonical" href="https://jinvvooindia.github.io/hotdeal/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script src="/sitenav.js"></script>
+<style>
+  :root{--ac:#C8341D;--bg:#F5F4F1;--ink:#1B1B19;--sub:#5F5E58;--line:#E3E1DB;--line2:#D5D2CA;--ok:#0F6B4A}
+  body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:inherit;text-decoration:none}a:hover{color:var(--ac)}
+  button{font-family:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px}
+
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.5px}
+  .logo i{width:32px;height:32px;border-radius:8px;background:var(--ac);display:flex;align-items:center;justify-content:center}
+  .menu{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;font-weight:500}
+  .menu a:first-child{color:var(--ac);font-weight:700}
+  .search{margin-left:auto;display:flex;flex:1 1 260px;max-width:380px}
+  .search input{flex:1;min-width:0;height:44px;box-sizing:border-box;border:1px solid var(--line2);border-right:0;border-radius:10px 0 0 10px;padding:0 14px;font-size:15px;font-family:inherit;background:#FAFAF8}
+  .search button{width:48px;height:44px;border:0;border-radius:0 10px 10px 0;background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+  main{padding-top:28px;padding-bottom:40px}
+  h1{margin:0;font-size:32px;font-weight:900;letter-spacing:-1px}
+  .lead{margin:6px 0 20px;font-size:15px;color:var(--sub)}
+  .promise{list-style:none;margin:0 0 20px;padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px}
+  .promise li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+  .promise svg{flex:0 0 auto;margin-top:1px}
+  .promise small{display:block;font-size:14px;color:var(--sub)}
+
+  .cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  #deals{flex:999 1 600px;min-width:0}
+  aside{flex:1 1 280px;max-width:100%;display:flex;flex-direction:column;gap:16px}
+
+  .warn{display:flex;gap:10px;align-items:flex-start;background:#FFF6DB;border:1px solid #F0DC9A;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.5;color:#4A3B05}
+  .warn svg{flex:0 0 auto;margin-top:2px}
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .cats button{height:40px;box-sizing:border-box;padding:0 16px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line2);background:#fff;color:#2B2A27}
+  .cats button[aria-pressed="true"]{border-color:var(--ac);background:var(--ac);color:#fff}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+  .bar .n{font-size:14px;color:var(--sub)}.bar .n strong{color:var(--ink)}
+  .sorts{display:flex;gap:4px;background:#E9E7E1;border-radius:10px;padding:4px}
+  .sorts button{height:36px;box-sizing:border-box;padding:0 14px;border:0;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;background:transparent;color:#55544E}
+  .sorts button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+  #list{display:flex;flex-direction:column;gap:12px}
+  .deal{padding:14px;display:flex;gap:16px;align-items:stretch}
+  .thumb{flex:0 0 auto;width:104px;min-height:104px;border-radius:10px;color:#3A3935;font-size:13px;font-weight:700;text-align:center;padding:0 6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+  .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12px;font-weight:500;color:#4B4A45;background:#EFEDE7;border-radius:6px;padding:3px 8px}
+  .chip.st{font-weight:700;color:#7A2112;background:#FCE7E2}
+  .deal h2{margin:0;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:-.3px}
+  .extra{font-size:13px;color:var(--sub);margin-top:auto}
+  .chk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px;color:var(--ok);font-weight:500}
+  .chk span{display:flex;align-items:center;gap:4px}
+  .chk a{color:var(--sub);text-decoration:underline}
+  .price{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;text-align:right}
+  .was{font-size:13px;color:#6B6A64;text-decoration:line-through}
+  .now{font-size:22px;font-weight:900;letter-spacing:-.5px}
+  .note{font-size:12px;color:var(--sub);margin-top:2px}
+  .act{display:flex;align-items:center;gap:8px}
+  .off{font-size:14px;font-weight:900;color:var(--ac)}
+  .pt{font-size:12px;font-weight:500;color:var(--sub);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .buy{height:36px;box-sizing:border-box;padding:0 14px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+  .buy:hover{color:#fff;background:#000}
+  .buy[aria-disabled="true"]{background:#BDBAB2;cursor:not-allowed}
+  .empty{padding:32px;text-align:center;color:var(--sub);font-size:15px}
+
+  aside section{padding:18px}
+  aside h2{margin:0 0 12px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+  #top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  #top a{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #EFEDE7}
+  #top .k{flex:0 0 auto;width:24px;height:24px;border-radius:6px;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;background:#EFEDE7;color:#2B2A27}
+  #top li:nth-child(-n+3) .k{background:var(--ac);color:#fff}
+  #top .t{flex:1;min-width:0;font-size:14px;line-height:1.4;font-weight:500}
+  #top .p{font-size:13px;font-weight:700;color:var(--ac)}
+  .how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+  .notice{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+  .notice li{display:flex;gap:8px}
+  .notice b{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;height:20px;box-sizing:border-box;margin-top:2px;line-height:16px}
+  .dark{background:var(--ink);color:#fff;border-radius:14px}
+  .dark p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#D8D6CF}
+  .dark a{height:44px;border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+
+  footer{border-top:1px solid var(--line);background:#fff}
+  footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:13px;line-height:1.7;color:var(--sub)}
+  footer p{margin:0}
+  footer a{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+  @media (max-width:600px){
+    .wrap{padding:0 14px}
+    h1{font-size:26px}
+    .search{max-width:none}
+    .deal{flex-wrap:wrap;gap:12px}
+    .thumb{width:64px;min-height:64px;font-size:11px}
+    .price{flex:1 1 100%;flex-direction:row;align-items:flex-end;text-align:left;border-top:1px solid #EFEDE7;padding-top:10px}
+    .act{flex-wrap:wrap;justify-content:flex-end}
+  }
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+  <a class="logo" href="#main"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.5 1.5-3.5C9.5 10 10 10.5 11 10.5 11 8 11 5.5 12 3z"/><path d="M6 14.5A6.5 6.5 0 0 0 18 15"/></svg></i>쿠팡 핫딜 소개소</a>
+  <nav class="menu" aria-label="게시판 메뉴">
+    <a href="#deals">핫딜</a><a href="#ranking">할인율 TOP</a><a href="#notice">공지</a><a href="#games">게임</a>
+  </nav>
+  <form class="search" role="search" id="sf">
+    <label for="q" class="sr">핫딜 검색</label>
+    <input id="q" type="search" placeholder="상품명으로 검색" autocomplete="off">
+    <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  </form>
+</div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>쿠팡 핫딜 소개소</h1>
+  <p class="lead">쿠팡에서 지금 살 만한 딜만 골라 소개합니다. 가격 확인 날짜와 광고 여부도 함께 적습니다.</p>
+
+  <ul class="promise card" aria-label="이 게시판의 약속">
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>가격 확인 날짜 표시</strong><small>올린 뒤에도 가격이 바뀌면 고칩니다.</small></span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg><span><strong>쿠팡 파트너스 링크 표시</strong><small>수수료를 받는 링크에는 라벨을 붙입니다.</small></span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>종료·품절은 바로 표시</strong><small>끝난 딜은 눈에 띄게 닫습니다.</small></span></li>
+  </ul>
+
+  <div class="cols">
+  <section id="deals" aria-label="핫딜 목록">
+    <div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A5B00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <span>가격은 <b id="upd">-</b> 기준입니다. 골드박스·와우 특가는 밤 시간대에 품절되거나 가격이 바뀌는 일이 잦으니, 구매 전 쿠팡에서 현재가를 한 번 더 확인하세요. 아래 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></div>
+    <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
+    <div class="bar">
+      <div class="n" aria-live="polite">총 <strong id="cnt">0</strong>개의 딜</div>
+      <div class="sorts" id="sorts" role="group" aria-label="정렬">
+        <button type="button" data-k="rec" aria-pressed="true">추천순</button><button type="button" data-k="pct" aria-pressed="false">할인율순</button><button type="button" data-k="low" aria-pressed="false">낮은 가격순</button>
+      </div>
+    </div>
+    <div id="list"><p class="empty card">딜을 불러오는 중…</p></div>
+  </section>
+
+  <aside>
+    <section id="ranking" class="card" aria-labelledby="rk">
+      <h2 id="rk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8341D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.5 1.5-3.5C9.5 10 10 10.5 11 10.5 11 8 11 5.5 12 3z"/></svg>할인율 TOP 5</h2>
+      <ol id="top"></ol>
+    </section>
+    <section class="card" aria-labelledby="ab">
+      <h2 id="ab">딜은 이렇게 고릅니다</h2>
+      <ol class="how">
+        <li>쿠팡 상품 페이지에서 가격을 직접 확인합니다.</li>
+        <li>쿠폰·카드 조건이 있으면 함께 적습니다.</li>
+        <li>가격이 바뀌거나 품절이면 글을 수정합니다.</li>
+      </ol>
+    </section>
+    <section id="notice" class="card" aria-labelledby="nt">
+      <h2 id="nt">공지</h2>
+      <ul class="notice">
+        <li><b style="color:#fff;background:#1B1B19">필독</b><span>할인율은 기존가와 와우가로 계산한 값입니다. 와우 회원이 아니면 일반가를 확인하세요.</span></li>
+        <li><b style="color:#4B4A45;background:#EFEDE7">안내</b><a href="#aff">제휴 링크 이용 안내</a></li>
+      </ul>
+    </section>
+    <section id="games" class="dark" aria-labelledby="gm" style="padding:18px">
+      <h2 id="gm">쉬어가기</h2>
+      <p>딜 구경하다 지루할 때, 짧게 한 판.</p>
+      <a href="/odd/">게임하러 가기</a>
+    </section>
+  </aside>
+  </div>
+</main>
+
+<footer id="aff">
+<div class="wrap">
+  <div style="flex:2 1 420px;color:#3A3935">
+    <p style="font-weight:700;margin-bottom:8px">이 사이트의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>수수료와 관계없이 가격은 쿠팡 상품 페이지에서 확인한 값을 적습니다. 가격과 재고는 바뀔 수 있으니 구매 전 꼭 다시 확인하세요. 이 사이트는 쿠팡(주)이 운영하는 공식 사이트가 아닌 개인이 운영하는 소개 사이트입니다.</p>
+  </div>
+  <div style="flex:1 1 220px">
+    운영자: 하루영어 20<br>
+    문의·정정 요청: <a href="/contact.html">문의하기</a><br>
+    <a href="/privacy.html">개인정보 처리방침</a>
+  </div>
+</div>
+</footer>
+
+<script>
+(function () {
+  var CATS = ['전체', '가전·디지털', '생활·주방', '식품·음료', '건강·뷰티'];
+  var TINT = { '가전·디지털': '#DCE6F7', '생활·주방': '#E3F0E2', '식품·음료': '#F7E6D4', '건강·뷰티': '#F6DCE4' };
+  var st = { cat: '전체', sort: 'rec', q: '' }, all = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
+  var md = function (d) { var p = String(d).split('-'); return p.length === 3 ? +p[1] + '/' + +p[2] : d; };
+  // 할인율은 화면에 보이는 기존가 → 와우가로만 계산 (기존가 없으면 표시 안 함)
+  var pct = function (x) { return x.was > 0 && x.wow > 0 && x.wow < x.was ? Math.round((1 - x.wow / x.was) * 100) : 0; };
+  // 쿠팡 링크만 버튼으로 연결 (그 외·빈 값은 '링크 준비 중')
+  var okUrl = function (u) { return /^https:\/\/(coupa\.ng|link\.coupang\.com|(www\.|m\.)?coupang\.com)\//.test(u || ''); };
+  console.assert(pct({ was: 186330, wow: 44110 }) === 76 && pct({ was: 0, wow: 9900 }) === 0 && md('2026-12-18') === '12/18', 'hotdeal self-check');
+
+  $('cats').innerHTML = CATS.map(function (c) { return '<button type="button" aria-pressed="' + (c === st.cat) + '">' + c + '</button>'; }).join('');
+  $('cats').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.cat = b.textContent; draw(); } });
+  $('sorts').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.sort = b.dataset.k; draw(); } });
+  $('q').addEventListener('input', function () { st.q = this.value.trim().toLowerCase(); draw(); });
+  $('sf').addEventListener('submit', function (e) { e.preventDefault(); $('deals').scrollIntoView({ behavior: 'smooth' }); });
+
+  function card(x) {
+    var p = pct(x), ok = okUrl(x.url);
+    return '<article class="deal card">' +
+      '<div class="thumb" style="background:' + (TINT[x.cat] || '#EFEDE7') + '" aria-hidden="true">' + esc(x.cat) + '</div>' +
+      '<div class="body"><div class="chips"><span class="chip st">쿠팡</span>' + (x.tag ? '<span class="chip">' + esc(x.tag) + '</span>' : '') + '</div>' +
+      '<h2>' + (ok ? '<a href="' + esc(x.url) + '" target="_blank" rel="sponsored noopener">' + esc(x.title) + '</a>' : esc(x.title)) + '</h2>' +
+      '<div class="extra">' + esc(x.extra || '') + '</div>' +
+      '<div class="chk"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>가격 확인 ' + esc(md(x.checked)) + '</span>' +
+      '<a href="/contact.html">정보가 다르면 알려주세요</a></div></div>' +
+      '<div class="price"><div>' +
+        (x.was ? '<div class="was"><span class="sr">기존가 </span>' + won(x.was) + '</div>' : '') +
+        '<div class="now">' + won(x.wow) + '</div>' +
+        '<div class="note">' + (x.normal ? '와우가 · 일반 ' + won(x.normal) : '핫딜가') + '</div></div>' +
+      '<div class="act">' + (p ? '<span class="off">' + p + '%↓</span>' : '') + '<span class="pt">쿠팡 파트너스</span>' +
+        (ok ? '<a class="buy" href="' + esc(x.url) + '" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>'
+            : '<span class="buy" aria-disabled="true">링크 준비 중</span>') + '</div></div>' +
+      '</article>';
+  }
+
+  function draw() {
+    [].forEach.call($('cats').children, function (b) { b.setAttribute('aria-pressed', b.textContent === st.cat); });
+    [].forEach.call($('sorts').children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === st.sort); });
+    var list = all.filter(function (x) { return (st.cat === '전체' || x.cat === st.cat) && (!st.q || x.title.toLowerCase().indexOf(st.q) >= 0); });
+    if (st.sort === 'pct') list.sort(function (a, b) { return pct(b) - pct(a); });
+    if (st.sort === 'low') list.sort(function (a, b) { return a.wow - b.wow; });
+    $('cnt').textContent = list.length;
+    $('list').innerHTML = list.length ? list.map(card).join('') : '<p class="empty card">조건에 맞는 딜이 없습니다.</p>';
+  }
+
+  fetch('deals.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
+    all = (d.deals || []).filter(function (x) { return x && x.title && x.wow > 0; });
+    $('upd').textContent = md(d.updated);
+    $('top').innerHTML = all.filter(pct).sort(function (a, b) { return pct(b) - pct(a); }).slice(0, 5).map(function (x, i) {
+      return '<li><a href="#deals"><span class="k">' + (i + 1) + '</span><span class="t">' + esc(x.title) + '</span><span class="p">' + pct(x) + '%↓</span></a></li>';
+    }).join('');
+    draw();
+  }).catch(function () { $('list').innerHTML = '<p class="empty card">딜 목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>'; });
+})();
+</script>
+</body>
+</html>

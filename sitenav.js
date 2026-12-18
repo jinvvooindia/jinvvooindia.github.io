@@ -1,7 +1,7 @@
 /* 공통 사이트 메뉴 — 얇은 바(현재 위치 + 전체 사이트 버튼) + 펼침 카드 목록. 사이트를 추가하면 SITES만 고치면 됩니다. */
 (function () {
   if (window.__sitenav) return; window.__sitenav = true;
-  var GROUPS = { learn: '📚 공부', game: '🎮 게임', blog: '📝 블로그' };
+  var GROUPS = { learn: '📚 공부', game: '🎮 게임', blog: '📝 블로그', shop: '🛒 쇼핑' };
   var SITES = [
     { path: '/', ico: '📘', name: '하루영어 20', desc: '하루 20개, 120일 영어 단어', grp: 'learn' },
     { path: '/math/', ico: '➗', name: '오늘의 수학', desc: '매일 새 초등 연산 문제지', grp: 'learn' },
@@ -16,7 +16,8 @@
     { path: '/flag/', ico: '🚩', name: '국기 맞추기 게임', desc: '국기 보고 나라 맞히기', grp: 'game' },
     { path: '/expression/', ico: '💬', name: '영어 표현 찾기 게임', desc: '원어민 일상 표현 빈칸 퀴즈', grp: 'game' },
     { path: '/papercraft-roadtrip/game.html', ico: '🚐', name: '웅덩이 피하기', desc: '종이 세상 운전, 돌·웅덩이 피하기', grp: 'game' },
-    { path: '/blog/', ico: '📝', name: '운영자 블로그', desc: '생활 정보·육아·상식 최신 글', grp: 'blog' }
+    { path: '/blog/', ico: '📝', name: '운영자 블로그', desc: '생활 정보·육아·상식 최신 글', grp: 'blog' },
+    { path: '/hotdeal/', ico: '🔥', name: '쿠팡 핫딜 소개소', desc: '지금 살 만한 쿠팡 딜 모음', grp: 'shop' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = SITES[0];
