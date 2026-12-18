@@ -50,7 +50,7 @@ def card(x):
 
 def build():
     data = json.loads((HERE / 'deals.json').read_text(encoding='utf-8'))
-    deals = [x for x in data['deals'] if x.get('title') and x.get('wow', 0) > 0]
+    deals = sorted([x for x in data['deals'] if x.get('title') and x.get('wow', 0) > 0], key=lambda x: x.get('id', ''), reverse=True)  # 최신순 (index.html 과 같은 규칙)
     top = sorted([x for x in deals if pct(x)], key=lambda x: -pct(x))[:5]
     top_html = ''.join(f'<li><a href="#deals"><span class="k">{i + 1}</span><span class="t">{e(x["title"])}</span>'
                        f'<span class="p">{pct(x)}%↓</span></a></li>' for i, x in enumerate(top))
