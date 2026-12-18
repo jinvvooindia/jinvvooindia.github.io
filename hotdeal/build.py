@@ -6,6 +6,7 @@ import json, math, re, pathlib
 from html import escape as e
 
 HERE = pathlib.Path(__file__).parent
+SHOW = 10  # 화면에 보일 딜 수: 가장 최근 10개. 오래된 딜은 deals.json 에 남지만 안 보인다
 TINT = {'가전·디지털': '#DCE6F7', '생활·주방': '#E3F0E2', '식품·음료': '#F7E6D4', '건강·뷰티': '#F6DCE4', '취미·완구': '#EFE3F6', '패션·잡화': '#E6E4DE'}
 OK_URL = re.compile(r'^https://(coupa\.ng|link\.coupang\.com|(www\.|m\.)?coupang\.com)/')
 CHECK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6B4A" stroke-width="2.4" '
@@ -50,7 +51,7 @@ def card(x):
 
 def build():
     data = json.loads((HERE / 'deals.json').read_text(encoding='utf-8'))
-    deals = sorted([x for x in data['deals'] if x.get('title') and x.get('wow', 0) > 0], key=lambda x: x.get('id', ''), reverse=True)  # 최신순 (index.html 과 같은 규칙)
+    deals = sorted([x for x in data['deals'] if x.get('title') and x.get('wow', 0) > 0], key=lambda x: x.get('id', ''), reverse=True)[:SHOW]  # 최신순 10개만 (index.html 과 같은 규칙)
     top = sorted([x for x in deals if pct(x)], key=lambda x: -pct(x))[:5]
     top_html = ''.join(f'<li><a href="#deals"><span class="k">{i + 1}</span><span class="t">{e(x["title"])}</span>'
                        f'<span class="p">{pct(x)}%↓</span></a></li>' for i, x in enumerate(top))
