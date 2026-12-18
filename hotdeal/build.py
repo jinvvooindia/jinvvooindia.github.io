@@ -6,7 +6,7 @@ import json, math, re, pathlib
 from html import escape as e
 
 HERE = pathlib.Path(__file__).parent
-TINT = {'가전·디지털': '#DCE6F7', '생활·주방': '#E3F0E2', '식품·음료': '#F7E6D4', '건강·뷰티': '#F6DCE4'}
+TINT = {'가전·디지털': '#DCE6F7', '생활·주방': '#E3F0E2', '식품·음료': '#F7E6D4', '건강·뷰티': '#F6DCE4', '취미·완구': '#EFE3F6', '패션·잡화': '#E6E4DE'}
 OK_URL = re.compile(r'^https://(coupa\.ng|link\.coupang\.com|(www\.|m\.)?coupang\.com)/')
 CHECK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6B4A" stroke-width="2.4" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>')
