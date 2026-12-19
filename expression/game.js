@@ -114,7 +114,7 @@ function tStart(){
 }
 
 /* ---------- 화면 ---------- */
-const ad='<div class="adbox" data-ad="strip" aria-label="광고 영역"></div>';
+const ad=''; // 광고 없음
 function screen(playing){if(!playing)tStop();if(!playing){ban.hidden=true;document.querySelectorAll('.float').forEach(f=>f.remove())}hud.hidden=!playing;document.body.classList.toggle('playing',playing);if(!playing&&window.Boost)Boost.end();if(window.SiteAds)SiteAds.scan()}
 function home(){
   stop();S=null;

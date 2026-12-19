@@ -131,6 +131,7 @@
   function makeAdFrame(t) { return window.SiteAds ? window.SiteAds.frame(t) : document.createElement('span'); }
   function sideAds(on) {
     document.body.classList.toggle('playing', !!on);
+    if (!window.SiteAds) return; // 광고 없음: 빈 광고 칸을 만들지 않음
     const wide = window.innerWidth >= SIDE_MIN;
     if (!wide) {
       if (on && !botEl) {
