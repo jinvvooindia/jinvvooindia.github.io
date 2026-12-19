@@ -148,7 +148,7 @@
   <aside>
     <section id="ranking" class="card" aria-labelledby="rk">
       <h2 id="rk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8341D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.5 1.5-3.5C9.5 10 10 10.5 11 10.5 11 8 11 5.5 12 3z"/></svg>할인율 TOP 5</h2>
-      <ol id="top"><!--top--><!--/top--></ol>
+      <ol id="top"><!--top--><li><a href="https://link.coupang.com/a/jBrW4PGyJx" target="_blank" rel="sponsored noopener"><span class="k">1</span><span class="t">ELLE PARIS EXO 하이드라 수딩크림 100ml</span><span class="p">80%↓</span></a></li><li><a href="https://link.coupang.com/a/jAgWLPuSuO" target="_blank" rel="sponsored noopener"><span class="k">2</span><span class="t">지아자 산양유 바디로션 400ml + 산양유 바디워시 500ml 세트</span><span class="p">78%↓</span></a></li><li><a href="https://link.coupang.com/a/jBrLUzguY0" target="_blank" rel="sponsored noopener"><span class="k">3</span><span class="t">온메이드 남성용 프리미엄 무지 중목 양말 10켤레</span><span class="p">77%↓</span></a></li><li><a href="https://link.coupang.com/a/jBrXrci28G" target="_blank" rel="sponsored noopener"><span class="k">4</span><span class="t">AHC 바이탈 골든 콜라겐 유스 토탈 케어 5종 세트</span><span class="p">75%↓</span></a></li><li><a href="https://link.coupang.com/a/jBrX9yP7xQ" target="_blank" rel="sponsored noopener"><span class="k">5</span><span class="t">한일의료기 탄소열선 고급전기요 비숑 HL-203D(22) L</span><span class="p">71%↓</span></a></li><!--/top--></ol>
     </section>
     <section class="card" aria-labelledby="ab">
       <h2 id="ab">딜은 이렇게 고릅니다</h2>
@@ -242,10 +242,11 @@
   fetch('deals.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
     all = (d.deals || []).filter(function (x) { return x && x.title && x.wow > 0; });
     // 가장 최근에 올린 10개만 보여준다 (오래된 딜은 가격이 자주 틀려서). build.py 의 SHOW 와 같은 수
+    var every = all;
     all = all.sort(function (a, b) { return a.id < b.id ? 1 : a.id > b.id ? -1 : 0; }).slice(0, 10);
     $('upd').textContent = md(d.updated);
-    $('top').innerHTML = all.filter(pct).sort(function (a, b) { return pct(b) - pct(a); }).slice(0, 5).map(function (x, i) {
-      return '<li><a href="#deals"><span class="k">' + (i + 1) + '</span><span class="t">' + esc(x.title) + '</span><span class="p">' + pct(x) + '%↓</span></a></li>';
+    $('top').innerHTML = every.filter(function (x) { return pct(x) && okUrl(x.url); }).sort(function (a, b) { return pct(b) - pct(a); }).slice(0, 5).map(function (x, i) {
+      return '<li><a href="' + esc(x.url) + '" target="_blank" rel="sponsored noopener"><span class="k">' + (i + 1) + '</span><span class="t">' + esc(x.title) + '</span><span class="p">' + pct(x) + '%↓</span></a></li>';
     }).join('');
     $('ranking').hidden = !$('top').children.length;   // 기존가가 있는 딜이 없으면 TOP 5 칸을 숨김
     draw();
