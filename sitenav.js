@@ -16,6 +16,7 @@
     { path: '/flag/', ico: '🚩', name: '국기 맞추기 게임', desc: '국기 보고 나라 맞히기', grp: 'game' },
     { path: '/expression/', ico: '💬', name: '영어 표현 찾기 게임', desc: '원어민 일상 표현 빈칸 퀴즈', grp: 'game' },
     { path: '/papercraft-roadtrip/game.html', ico: '🚐', name: '웅덩이 피하기', desc: '종이 세상 운전, 돌·웅덩이 피하기', grp: 'game' },
+    { path: '/fridge/', ico: '🐭', name: '쥐가 가져갔어!', desc: '냉장고에서 달라진 칸 찾기', grp: 'game' },
     { path: '/blog/', ico: '📝', name: '운영자 블로그', desc: '생활 정보·육아·상식 최신 글', grp: 'blog' },
     { path: '/hotdeal/', ico: '🔥', name: '쿠팡 핫딜 소개소', desc: '지금 살 만한 쿠팡 딜 모음', grp: 'shop' }
   ];
