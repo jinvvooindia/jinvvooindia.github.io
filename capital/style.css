@@ -205,3 +205,7 @@ body.boost .combo{color:#ff9a3c;font-size:20px;text-shadow:0 0 12px rgba(255,120
 @keyframes bb{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1;transform:scale(1)}100%{opacity:0}}
 @keyframes bs{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-70vh) rotate(40deg)}}
 @media (prefers-reduced-motion:reduce){.bspark{display:none}.bbanner{animation:none}}
+/* 다음 문제 버튼: 스크롤 없이 엄지로 누르게 화면 아래에 고정 */
+.nextbtn{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(528px,calc(100% - 32px));margin:0;z-index:20;box-shadow:0 -10px 24px rgba(10,12,30,.9),0 6px 18px rgba(0,0,0,.35)}
+.nextbtn:active{transform:translateX(-50%) scale(.98)}
+#app:has(.nextbtn){padding-bottom:calc(96px + env(safe-area-inset-bottom))}

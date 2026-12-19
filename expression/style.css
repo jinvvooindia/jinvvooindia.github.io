@@ -64,3 +64,6 @@ body.danger::before{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .hearts.pop{animation:pop .35s}
 .banner.heart{color:#ff6b8a}
 .banner.boost{color:#ffb020;text-shadow:0 0 24px rgba(255,120,20,.9),0 4px 20px rgba(0,0,0,.7)}
+/* 다음 문제 버튼: 스크롤 없이 엄지로 누르게 화면 아래에 고정 */
+#next{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(608px,calc(100% - 32px));padding:17px;font-size:18px;z-index:20;box-shadow:0 -10px 24px rgba(10,12,30,.9),0 6px 18px rgba(255,77,109,.35)}
+#app:has(#next){padding-bottom:calc(100px + env(safe-area-inset-bottom))}
