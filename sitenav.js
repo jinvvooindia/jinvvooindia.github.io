@@ -49,18 +49,20 @@
     '#sitenav .sn-stat{max-width:980px;margin:0 auto;padding:0 14px 7px;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center}' +
     'body.playing #sitenav{display:none}' +
     '#sn-stat.sn-bottom{background:#14162a;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
-    '#sn-quick{background:#14162a;padding:4px 12px 14px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
+    '#sn-quick{display:block;background:#f6f7fb;border-top:1px solid #e8ebf1;border-bottom:1px solid #e8ebf1;padding:14px 12px 16px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
     '#sn-quick .sq-in{max-width:980px;margin:0 auto}' +
-    '#sn-quick p{margin:6px 2px 8px;color:#ffd60a;font-size:14px;font-weight:800}' +
-    '#sn-quick .sq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}' +
-    '@media (min-width:720px){#sn-quick .sq-grid{grid-template-columns:repeat(5,1fr)}}' +
-    '#sn-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 3px;border-radius:14px;background:#fff;color:#14162a;text-decoration:none;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.35)}' +
-    '#sn-quick a:active{transform:translateY(2px);box-shadow:none}' +
-    '#sn-quick .sq-i{font-size:26px;line-height:1}' +
-    '#sn-quick .sq-n{font-size:12px;font-weight:800;line-height:1.25;word-break:keep-all}' +
+    '#sn-quick .sq-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px;color:#202633;font-size:15px;font-weight:800}' +
+    '#sn-quick .sq-h small{font-size:12px;font-weight:700;color:#3157f6}' +
+    '#sn-quick .sq-grid{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}' +
+    '#sn-quick .sq-grid::-webkit-scrollbar{display:none}' +
+    '#sn-quick a{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:9px 14px;border:1px solid #e2e6ef;border-radius:14px;background:#fff;color:#202633;text-decoration:none;scroll-snap-align:start}' +
+    '#sn-quick a:active{transform:translateY(1px)}' +
+    '#sn-quick .sq-i{font-size:19px;line-height:1}' +
+    '#sn-quick .sq-n{font-size:13px;font-weight:700;white-space:nowrap}' +
+    '@media (min-width:720px){#sn-quick .sq-h small{display:none}#sn-quick .sq-grid{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}#sn-quick a{flex-direction:column;justify-content:center;min-height:76px;padding:8px 3px;text-align:center}#sn-quick .sq-i{font-size:26px}#sn-quick .sq-n{font-size:12px;white-space:normal;word-break:keep-all}}' +
     '#sn-cp{max-width:680px;min-height:140px;margin:14px auto 0;overflow:hidden;text-align:center}' +
     '#sn-cp iframe{max-width:100%}' +
-    '#sn-quick p.sq-ad{margin:6px 0 0;text-align:center;color:#9aa0b4;font-size:11px;font-weight:400}' +
+    '#sn-quick p.sq-ad{margin:6px 0 0;text-align:center;color:#7b8493;font-size:11px;font-weight:400}' +
     '@media print{#sitenav,#sn-quick,#sn-stat{display:none!important}}';
   document.head.appendChild(css);
 
@@ -85,11 +87,13 @@
     if (cur.path === '/') {
       var quick = document.createElement('nav');
       quick.id = 'sn-quick'; quick.setAttribute('aria-label', '다른 사이트 바로가기');
-      quick.innerHTML = '<div class="sq-in"><p>👇 누르면 바로 이동해요</p><div class="sq-grid">' + SITES.slice(1).map(function (s) {
+      quick.innerHTML = '<div class="sq-in"><p class="sq-h">공부 끝! 쉬어가기 <small>옆으로 밀어 보세요 ›</small></p><div class="sq-grid">' + SITES.slice(1).map(function (s) {
         return '<a href="' + s.path + '"><span class="sq-i" aria-hidden="true">' + s.ico + '</span><span class="sq-n">' + s.name + '</span></a>';
       }).join('') + '</div><div id="sn-cp" role="complementary" aria-label="쿠팡 파트너스 광고"></div>' +
         '<p class="sq-ad">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>';
-      nav.parentNode.insertBefore(quick, nav.nextSibling);
+      // 수정안 2: 바로가기 줄과 배너는 하루영어 첫 화면(.hero) 아래에. hero 가 없으면 메뉴 바로 아래
+      var hero = document.querySelector('main .hero');
+      if (hero) hero.parentNode.insertBefore(quick, hero.nextSibling); else nav.parentNode.insertBefore(quick, nav.nextSibling);
       // 쿠팡 파트너스 다이나믹 배너 (홈 메뉴 아래). g.js 의 container 옵션으로 #sn-cp 안에 넣는다
       var gs = document.createElement('script'); gs.src = 'https://ads-partners.coupang.com/g.js'; gs.async = true;
       gs.onload = function () { new PartnersCoupang.G({ id: 1069554, template: 'carousel', trackingCode: 'AF1293721', width: '680', height: '140', tsource: '', container: '#sn-cp' }); };
