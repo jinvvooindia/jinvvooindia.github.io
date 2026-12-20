@@ -1,3 +1,5 @@
+// 구글 발음 서버는 다른 사이트 주소(Referer)가 붙은 요청을 막으므로, 소리를 받는 동안만 주소를 보내지 않음
+function noReferrer(a){const m=document.createElement('meta');m.name='referrer';m.content='no-referrer';document.head.appendChild(m);const off=()=>m.remove();a.addEventListener('loadeddata',off,{once:true});a.addEventListener('error',off,{once:true});setTimeout(off,6000);}
 // 발음: 아이폰은 버튼을 누른 그 순간에 바로 기기 음성으로 읽어야 소리가 나요(지연하면 막힘).
 // 기기 음성이 없거나 실패하면 온라인 영어 음성으로 대체해요.
 let audio=null,voices=[];
@@ -11,6 +13,7 @@ function online(text){
   const a=new Audio();audio=a;let ok=false;
   const fail=()=>{if(ok||audio!==a)return;audio=null;sayMsg('소리를 재생하지 못했어요. 무음 모드와 볼륨을 확인해 주세요.')};
   a.onerror=fail;a.onplaying=()=>{ok=true};
+  noReferrer(a);
   a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(text);
   try{const p=a.play();if(p&&p.catch)p.catch(fail)}catch(e){fail()}
 }

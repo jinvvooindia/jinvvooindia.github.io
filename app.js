@@ -1,3 +1,5 @@
+// 구글 발음 서버는 다른 사이트 주소(Referer)가 붙은 요청을 막으므로, 소리를 받는 동안만 주소를 보내지 않음
+function noReferrer(a){const m=document.createElement('meta');m.name='referrer';m.content='no-referrer';document.head.appendChild(m);const off=()=>m.remove();a.addEventListener('loadeddata',off,{once:true});a.addEventListener('error',off,{once:true});setTimeout(off,6000);}
 (() => {
   const data = window.VOCABULARY_DATA;
   const daySelect = document.getElementById('daySelect');
@@ -148,15 +150,15 @@
   function speakWithDevice(word, button) {
     const synth = window.speechSynthesis;
     const voice = ('speechSynthesis' in window) ? pickVoice() : null;
-    if (!synth || !voice) {
+    if (!synth) {
       alert('발음을 재생하지 못했어요. 인터넷 연결과 기기 소리(무음 모드·볼륨)를 확인해 주세요.');
       return;
     }
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(word);
     window.__lastUtterance = utterance; // 일부 브라우저에서 재생 도중 사라지는 문제 방지
-    utterance.voice = voice;
-    utterance.lang = voice.lang || 'en-US';
+    if (voice) utterance.voice = voice;
+    utterance.lang = (voice && voice.lang) || 'en-US';
     utterance.rate = 0.85;
     utterance.onstart = () => button.classList.add('speaking');
     utterance.onend = utterance.onerror = () => button.classList.remove('speaking');
@@ -181,6 +183,7 @@
     audio.onended = () => { button.classList.remove('speaking'); if (currentAudio === audio) currentAudio = null; };
     audio.onerror = fail;
     button.classList.add('speaking');
+    noReferrer(audio);
     audio.src = url;
     const p = audio.play();
     if (p && p.catch) p.catch(fail);
