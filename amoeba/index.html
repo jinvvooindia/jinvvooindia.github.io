@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>아메바 키우기 | 먹고 크고 둘로 나뉘는 현미경 게임</title>
+<meta name="description" content="진짜 아메바처럼 위족으로 기어가 박테리아를 감싸 먹고, 몸이 크면 둘로 나뉘어요. 수축포로 물을 빼지 않으면 펑! 무료 생물 게임.">
+<meta property="og:title" content="아메바 키우기 | 현미경 속 생존 게임">
+<meta property="og:description" content="먹고, 크고, 둘로 나뉘자! 아메바는 몇 번이나 분열할 수 있을까요?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinvvooindia.github.io/amoeba/">
+<link rel="canonical" href="https://jinvvooindia.github.io/amoeba/">
+<script src="/sitenav.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1f3a3a;
+    background: #0d2326; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; }
+  .scene { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; z-index: 0; overflow: hidden; touch-action: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hud { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; pointer-events: none; font-weight: 800; }
+  .pill { background: rgba(255,255,255,.82); border-radius: 999px; padding: 5px 12px; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.15); white-space: nowrap; }
+  .bars { margin-left: auto; display: flex; flex-direction: column; gap: 4px; width: min(38vw, 190px); }
+  .bar { position: relative; height: 16px; background: rgba(255,255,255,.75); border-radius: 999px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; }
+  .bar b { position: relative; display: block; font-size: 11px; line-height: 16px; padding-left: 8px; color: #1f3a3a; }
+  #grow i { background: linear-gradient(90deg, #ffb3c7, #ff7aa2); }
+  #water i { background: linear-gradient(90deg, #8fd3ff, #3f8cff); }
+  #water.danger { animation: shake .3s infinite; }
+  #water.danger i { background: linear-gradient(90deg, #ff9b8f, #ff3f5a); }
+  @keyframes shake { 50% { transform: translateX(2px); } }
+  .pump { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 92px; height: 92px; border-radius: 50%;
+    border: 4px solid #fff; background: radial-gradient(circle at 35% 30%, #bfe8ff, #3f8cff); color: #fff; font: 800 15px/1.15 inherit; font-family: inherit;
+    box-shadow: 0 4px 12px rgba(0,0,0,.3); cursor: pointer; touch-action: none; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .pump.on { transform: scale(.92); background: radial-gradient(circle at 35% 30%, #e1f4ff, #2a6fe0); }
+  .pump small { display: block; font-size: 11px; font-weight: 700; opacity: .9; }
+  .fact { position: absolute; left: 12px; right: 120px; bottom: calc(16px + env(safe-area-inset-bottom)); max-width: 460px; background: rgba(255,255,255,.93);
+    border-radius: 14px; padding: 10px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 4px 12px rgba(0,0,0,.25); pointer-events: none;
+    opacity: 0; transform: translateY(10px); transition: .35s; }
+  .fact.show { opacity: 1; transform: none; }
+  .fact b { color: #e0527d; }
+  .overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8,30,34,.55); padding: 16px; z-index: 2; }
+  .overlay[hidden] { display: none; }
+  .card { background: #fffdf7; border-radius: 22px; padding: 22px 22px 18px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .card h1 { margin: 0 0 4px; font-size: 28px; color: #e0527d; }
+  .card h2 { margin: 0 0 8px; font-size: 22px; color: #e0527d; }
+  .card p { margin: 6px 0; font-size: 14.5px; line-height: 1.5; }
+  .card ul { text-align: left; padding-left: 20px; margin: 10px 0; font-size: 14px; line-height: 1.55; }
+  .card .big { font-size: 20px; font-weight: 800; }
+  .card button { margin-top: 12px; border: 0; border-radius: 999px; padding: 12px 34px; font: 800 18px inherit; font-family: inherit;
+    background: #ff7aa2; color: #fff; cursor: pointer; box-shadow: 0 4px 0 #c94d75; }
+  .card button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c94d75; }
+  .card .why { background: #eef8f6; border-radius: 12px; padding: 8px 10px; font-size: 13.5px; text-align: left; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <canvas id="c"></canvas>
+  <div class="hud">
+    <span class="pill">점수 <span id="score">0</span></span>
+    <span class="pill">분열 <span id="gen">0</span>번</span>
+    <div class="bars">
+      <div class="bar" id="grow"><i></i><b>몸 크기 → 분열</b></div>
+      <div class="bar" id="water"><i></i><b>몸 속 물</b></div>
+    </div>
+  </div>
+  <div class="fact" id="fact"></div>
+  <button class="pump" id="pump" aria-label="수축포로 물 빼기">수축포<small>꾹 눌러<br>물 빼기</small></button>
+
+  <div class="overlay" id="start">
+    <div class="card">
+      <h1>아메바 키우기</h1>
+      <p>현미경 속 작은 연못. 꼬마 아메바를 키워 둘로 나눠 보세요!</p>
+      <ul>
+        <li><b>이동</b>: 마우스·손가락이 있는 쪽으로 위족을 뻗어 기어가요 (방향키·WASD도 OK)</li>
+        <li><b>먹기</b>: 박테리아·조류에 몸을 겹치면 감싸서 꿀꺽</li>
+        <li><b>분열</b>: 분홍 막대가 차면 둘로 나뉘어요</li>
+        <li><b>물 빼기</b>: 파란 막대가 차면 펑! <b>수축포</b> 버튼(스페이스바)을 꾹</li>
+        <li><b>짚신벌레</b>: 작을 땐 부딪히면 아파요. 크면 먹을 수 있어요</li>
+      </ul>
+      <p>최고 점수 <b id="best0">0</b></p>
+      <button id="go">시작!</button>
+    </div>
+  </div>
+  <div class="overlay" id="over" hidden>
+    <div class="card">
+      <h2 id="ovTitle">펑!</h2>
+      <p class="big">점수 <span id="ovScore">0</span> · 분열 <span id="ovGen">0</span>번</p>
+      <p>최고 점수 <b id="ovBest">0</b> <span id="ovNew"></span></p>
+      <p class="why" id="ovWhy"></p>
+      <button id="again">다시 하기</button>
+    </div>
+  </div>
+</div>
+<script>
+'use strict';
+const TAU = Math.PI * 2, $ = id => document.getElementById(id);
+const scene = $('scene'), cv = $('c'), ctx = cv.getContext('2d');
+let W = 0, H = 0, S = 1;
+function resize() {
+  const r = scene.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; S = Math.max(.72, Math.min(1.15, Math.min(W, H) / 640));
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', resize); resize();
+
+const BEST_KEY = 'amoeba-best';
+let best = +localStorage.getItem(BEST_KEY) || 0;
+$('best0').textContent = best;
+
+// 생물 설명: 처음 일어날 때 한 번씩
+const FACTS = {
+  move: '아메바는 몸 일부를 쭉 내밀어 <b>위족(헛발)</b>을 만들고, 세포질을 그쪽으로 흘려보내며 기어가요.',
+  eat: '아메바는 입이 없어요. 위족으로 먹이를 감싸 삼키는 <b>식세포 작용</b>으로 먹고, 먹이는 <b>식포</b> 안에서 소화돼요.',
+  water: '민물에 사는 아메바 몸에는 물이 계속 스며들어요. <b>수축포</b>가 물을 모아 밖으로 짜내야 터지지 않아요.',
+  fission: '짝 없이 둘로! 핵이 먼저 나뉘고 몸이 갈라지는 <b>이분법</b>이에요. 엄마·아기가 아니라 똑같은 쌍둥이 둘이 돼요.',
+  para: '짚신벌레는 몸을 덮은 수많은 <b>섬모</b>를 노처럼 저어 헤엄쳐요. 큰 아메바는 짚신벌레도 잡아먹어요!',
+  eatPara: '냠! 아메바 프로테우스는 0.2~0.7mm쯤으로, 단세포치고 커서 짚신벌레를 통째로 삼키기도 해요.',
+};
+const seen = {};
+let factTimer = 0;
+function fact(key) {
+  if (seen[key]) return; seen[key] = 1;
+  $('fact').innerHTML = '<b>알고 보니</b> · ' + FACTS[key]; $('fact').classList.add('show'); factTimer = 5.5;
+}
+
+// ---------- 말랑한 몸 ----------
+const N = 22;
+function makeCell(x, y, mass) {
+  return { x, y, vx: 0, vy: 0, mass, seed: Math.random() * 99, ang: 0, blink: 2,
+    pts: Array.from({ length: N }, () => ({ o: 1, v: 0 })), vac: [] };
+}
+const radius = c => 4 * Math.sqrt(c.mass) * S;
+
+function updBody(c, dt, t, moveAng, spd, reachAng, reach) {
+  const p = c.pts;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * TAU;
+    let tgt = 1 + .05 * Math.sin(t * 2.3 + i * 1.7 + c.seed) + .03 * Math.sin(t * 3.7 - i * 2.3);
+    if (spd > 0) { const d = Math.cos(a - moveAng); tgt += d > 0 ? Math.pow(d, 6) * .34 * spd * (.7 + .3 * Math.sin(t * 5 + c.seed)) : d * .07 * spd; }
+    if (reach > 0) { const d = Math.cos(a - reachAng); if (d > 0) tgt += Math.pow(d, 10) * .3 * reach; }
+    p[i].v += (tgt - p[i].o) * 60 * dt; p[i].v *= Math.exp(-8 * dt); p[i].o += p[i].v * dt;
+  }
+  for (let i = 0; i < N; i++) p[i].o = p[i].o * .85 + (p[(i + 1) % N].o + p[(i + N - 1) % N].o) * .075;
+}
+function bodyPath(c, cx, cy, r) {
+  const P = c.pts.map((p, i) => [cx + Math.cos(i / N * TAU) * r * p.o, cy + Math.sin(i / N * TAU) * r * p.o]);
+  const mid = i => [(P[i][0] + P[(i + 1) % N][0]) / 2, (P[i][1] + P[(i + 1) % N][1]) / 2];
+  ctx.beginPath(); const s = mid(N - 1); ctx.moveTo(s[0], s[1]);
+  for (let i = 0; i < N; i++) { const e = mid(i); ctx.quadraticCurveTo(P[i][0], P[i][1], e[0], e[1]); }
+  ctx.closePath();
+}
+// 몸 여러 개(분열 중)를 한 덩어리처럼: 테두리 먼저, 채우기 나중
+function drawCells(list) {
+  for (const d of list) { bodyPath(d.c, d.x, d.y, d.r); ctx.lineWidth = 7 * S; ctx.strokeStyle = d.hurt ? '#ff6b6b' : '#c77d9b'; ctx.stroke(); }
+  for (const d of list) {
+    bodyPath(d.c, d.x, d.y, d.r);
+    const g = ctx.createRadialGradient(d.x - d.r * .3, d.y - d.r * .4, d.r * .1, d.x, d.y, d.r * 1.2);
+    const w = d.water || 0;
+    g.addColorStop(0, '#fff4f8'); g.addColorStop(.6, mix('#ffd3e2', '#cfe6ff', w)); g.addColorStop(1, mix('#f5b3cd', '#a9cfff', w));
+    ctx.fillStyle = g; ctx.fill();
+  }
+  for (const d of list) drawInside(d);
+}
+function mix(a, b, t) {
+  const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+  const A = p(a), B = p(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')';
+}
+function drawInside(d) {
+  const { c, x, y, r } = d, fa = c.ang, fx = Math.cos(fa), fy = Math.sin(fa);
+  // 작은 알갱이(세포질)
+  ctx.fillStyle = 'rgba(200,120,160,.35)';
+  for (let i = 0; i < 7; i++) {
+    const a = i * 2.4 + c.seed + T * .3 * (i % 2 ? 1 : -1), rr = r * (.35 + .3 * ((i * 37) % 10) / 10);
+    ctx.beginPath(); ctx.arc(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 2.2 * S, 0, TAU); ctx.fill();
+  }
+  // 식포 속 먹이
+  for (const v of c.vac) {
+    const k = 1 - v.t / v.dur, vx = x + v.ox * r, vy = y + v.oy * r;
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(vx, vy, (v.size * .9 + 3) * S * (.4 + .6 * k), 0, TAU); ctx.fill();
+    ctx.save(); ctx.globalAlpha = .3 + .7 * k; drawFood({ kind: v.kind, x: vx, y: vy, a: v.a, t: 0, scale: .4 + .5 * k }); ctx.restore();
+  }
+  // 수축포 (물이 찰수록 커짐)
+  if (d.water != null) {
+    const vr = (3 + d.water * 13) * S * (d.pumping ? .55 + .2 * Math.sin(T * 25) : 1);
+    ctx.fillStyle = 'rgba(120,180,255,.75)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x - fx * r * .5 + fy * r * .2, y - fy * r * .5 - fx * r * .2, vr, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  // 핵
+  const nx = x - fx * r * .28 - fy * r * .25, ny = y - fy * r * .28 + fx * r * .25;
+  ctx.fillStyle = 'rgba(176,96,150,.35)'; ctx.beginPath(); ctx.ellipse(nx, ny, r * .22, r * .19, fa, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(150,70,130,.45)'; ctx.beginPath(); ctx.arc(nx + r * .04, ny - r * .03, r * .07, 0, TAU); ctx.fill();
+  // 얼굴 (가는 쪽을 조금 바라봄)
+  const ex = x + fx * r * .18, ey = y + fy * r * .12 - r * .05, es = r * .19, gap = r * .28;
+  const blink = c.blink < .12, dead = d.face;
+  for (const s of [-1, 1]) {
+    const cx2 = ex + s * gap;
+    if (dead === 'x') { ctx.strokeStyle = '#3b2b3a'; ctx.lineWidth = 3 * S; ctx.beginPath(); ctx.moveTo(cx2 - es * .6, ey - es * .6); ctx.lineTo(cx2 + es * .6, ey + es * .6); ctx.moveTo(cx2 + es * .6, ey - es * .6); ctx.lineTo(cx2 - es * .6, ey + es * .6); ctx.stroke(); continue; }
+    if (blink || dead === 'z' || d.happy) {
+      ctx.strokeStyle = '#3b2b3a'; ctx.lineWidth = 3 * S; ctx.lineCap = 'round'; ctx.beginPath();
+      if (d.happy) ctx.arc(cx2, ey + es * .3, es * .6, Math.PI * 1.15, Math.PI * 1.85); else { ctx.moveTo(cx2 - es * .6, ey); ctx.lineTo(cx2 + es * .6, ey); }
+      ctx.stroke(); continue;
+    }
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(cx2, ey, es, es * 1.15, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#2d2236'; ctx.beginPath(); ctx.ellipse(cx2 + fx * es * .25, ey + fy * es * .25 + es * .1, es * .68, es * .8, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx2 + fx * es * .25 - es * .25, ey - es * .3, es * .28, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx2 + fx * es * .25 + es * .22, ey + es * .25, es * .12, 0, TAU); ctx.fill();
+  }
+  // 볼터치
+  ctx.fillStyle = 'rgba(255,120,160,.45)';
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(ex + s * gap * 1.55, ey + es * 1.2, es * .6, es * .35, 0, 0, TAU); ctx.fill(); }
+  // 입
+  ctx.strokeStyle = '#3b2b3a'; ctx.lineWidth = 2.5 * S; ctx.lineCap = 'round'; ctx.beginPath();
+  if (d.chomp > 0) { ctx.fillStyle = '#c4466e'; ctx.ellipse(ex, ey + es * 1.45, es * .4, es * .45 * Math.min(1, d.chomp * 4), 0, 0, TAU); ctx.fill(); }
+  else if (dead === 'x') { ctx.moveTo(ex - es * .4, ey + es * 1.6); ctx.lineTo(ex + es * .4, ey + es * 1.6); ctx.stroke(); }
+  else { ctx.arc(ex, ey + es * 1.1, es * .38, .15 * Math.PI, .85 * Math.PI); ctx.stroke(); }
+}
+
+// ---------- 먹이와 짚신벌레 ----------
+const KINDS = {
+  bac: { size: 7, gain: 8, pts: 10 },
+  alga: { size: 10, gain: 18, pts: 20 },
+  para: { size: 20, gain: 45, pts: 50 },
+};
+function drawFood(f) {
+  const s = (f.scale || 1) * S, t = T + (f.seed || 0);
+  ctx.save(); ctx.translate(f.x, f.y);
+  if (f.kind === 'bac') {
+    ctx.rotate(f.a);
+    ctx.strokeStyle = '#4a9d5b'; ctx.lineWidth = 1.5 * s; ctx.beginPath(); ctx.moveTo(-9 * s, 0);
+    for (let i = 1; i <= 6; i++) ctx.lineTo(-9 * s - i * 2.5 * s, Math.sin(t * 14 + i) * 2.5 * s); ctx.stroke();
+    ctx.fillStyle = '#8fe0a0'; ctx.strokeStyle = '#4a9d5b'; ctx.lineWidth = 2 * s;
+    rrect(-10 * s, -5 * s, 20 * s, 10 * s, 5 * s); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#244a2c'; ctx.beginPath(); ctx.arc(4 * s, -1.5 * s, 1.4 * s, 0, TAU); ctx.arc(7 * s, -1.5 * s, 1.4 * s, 0, TAU); ctx.fill();
+  } else if (f.kind === 'alga') {
+    const r = 10 * s * (1 + .04 * Math.sin(t * 3));
+    ctx.fillStyle = '#5cc472'; ctx.strokeStyle = '#2f8a48'; ctx.lineWidth = 2 * s; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3aa556'; ctx.beginPath(); ctx.arc(0, r * .15, r * .7, .1 * Math.PI, .9 * Math.PI); ctx.fill(); // 엽록체
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(-r * .4, -r * .4, r * .22, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#1f5a2f'; ctx.lineWidth = 1.5 * s; ctx.lineCap = 'round';
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * r * .35, -r * .02, r * .15, 1.1 * Math.PI, 1.9 * Math.PI); ctx.stroke(); }
+  } else {
+    ctx.rotate(f.a);
+    const L = 24 * s, Wd = 11 * s, scared = f.edible;
+    ctx.strokeStyle = '#d9a24a'; ctx.lineWidth = 1.2 * s; // 섬모
+    for (let i = 0; i < 26; i++) {
+      const a = i / 26 * TAU, px = Math.cos(a) * L, py = Math.sin(a) * Wd, w = Math.sin(t * 18 - i * .9) * .5;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(a + w) * 5 * s, py + Math.sin(a + w) * 5 * s); ctx.stroke();
+    }
+    ctx.fillStyle = '#ffd48a'; ctx.strokeStyle = '#d9a24a'; ctx.lineWidth = 2 * s;
+    ctx.beginPath(); ctx.ellipse(0, 0, L, Wd, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#e8b464'; ctx.beginPath(); ctx.moveTo(-L * .2, Wd * .9); ctx.quadraticCurveTo(L * .1, Wd * .2, L * .3, Wd * .7); ctx.stroke(); // 구강 홈
+    ctx.fillStyle = '#2d2236';
+    for (const sy of [-1, 1]) { ctx.beginPath(); ctx.arc(L * .55, sy * Wd * .35, (scared ? 2.6 : 2) * s, 0, TAU); ctx.fill(); }
+    ctx.strokeStyle = '#2d2236'; ctx.lineWidth = 1.6 * s; ctx.beginPath();
+    if (scared) { ctx.arc(L * .78, 0, 2.5 * s, 0, TAU); } // 놀란 입
+    else { for (const sy of [-1, 1]) { ctx.moveTo(L * .45, sy * Wd * .75); ctx.lineTo(L * .65, sy * Wd * .45); } } // 화난 눈썹
+    ctx.stroke();
+    if (scared) { ctx.fillStyle = 'rgba(120,200,255,.9)'; ctx.beginPath(); ctx.ellipse(L * .3, -Wd * 1.1, 2 * s, 3 * s, 0, 0, TAU); ctx.fill(); }
+  }
+  ctx.restore();
+}
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+// ---------- 게임 상태 ----------
+let T = 0, state = 'start', player, foods, kids, parts, texts, score, gen, water, pumping, hurtT, fis, deadT, deadWhy, elapsed;
+const keys = {}, ptr = { on: false, x: 0, y: 0 };
+
+function reset() {
+  player = makeCell(W / 2, H / 2, 100); foods = []; kids = []; parts = []; texts = [];
+  score = 0; gen = 0; water = .15; pumping = false; hurtT = 0; fis = -1; deadT = -1; elapsed = 0;
+  ptr.on = false;
+}
+function spawn(kind) {
+  const r = radius(player) + 80 * S;
+  let x, y, n = 0;
+  do { x = 20 + Math.random() * (W - 40); y = 60 + Math.random() * (H - 80); } while (Math.hypot(x - player.x, y - player.y) < r && ++n < 20);
+  const sp = kind === 'para' ? 60 : kind === 'bac' ? 25 : 8;
+  foods.push({ kind, x, y, a: Math.random() * TAU, vx: 0, vy: 0, sp: sp * S, seed: Math.random() * 9, born: 0 });
+}
+function burst(x, y, n, col, sp) {
+  for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = (.3 + Math.random()) * sp * S;
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .6 + Math.random() * .5, t: 0, col, r: (2 + Math.random() * 3) * S }); }
+}
+function floatText(x, y, s, col) { texts.push({ x, y, s, col, t: 0 }); }
+
+function update(dt) {
+  T += dt;
+  if (factTimer > 0 && (factTimer -= dt) <= 0) $('fact').classList.remove('show');
+  for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96; }
+  parts = parts.filter(p => p.t < p.life);
+  for (const t of texts) t.t += dt; texts = texts.filter(t => t.t < 1);
+  if (state !== 'play') { for (const f of foods) moveFood(f, dt); return; }
+  elapsed += dt;
+  const c = player, r = radius(c);
+
+  if (deadT >= 0) { deadT += dt; if (deadT > 1.3) gameOver(); return; }
+
+  // 분열 연출 중
+  if (fis >= 0) {
+    fis += dt; updBody(c, dt, T, 0, 0, 0, 0);
+    if (fis >= 1.6) finishFission();
+    return;
+  }
+
+  // 이동 (위족: 몸이 출렁이며 조금씩 밀려감)
+  let dx = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0);
+  let dy = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0);
+  if (!dx && !dy && ptr.on) { dx = ptr.x - c.x; dy = ptr.y - c.y; if (Math.hypot(dx, dy) < r * .3) dx = dy = 0; }
+  const len = Math.hypot(dx, dy), maxV = 150 * S * Math.pow(40 / (r / S), .35) * (pumping ? .5 : 1);
+  if (len) {
+    const flow = .75 + .4 * Math.sin(T * 4 + c.seed);
+    c.vx += (dx / len * maxV * flow - c.vx) * 4 * dt; c.vy += (dy / len * maxV * flow - c.vy) * 4 * dt;
+    if (elapsed > 1.5) fact('move');
+  } else { c.vx *= Math.exp(-4 * dt); c.vy *= Math.exp(-4 * dt); }
+  c.x += c.vx * dt; c.y += c.vy * dt;
+  c.x = Math.max(r * .8, Math.min(W - r * .8, c.x)); c.y = Math.max(r * .8, Math.min(H - r * .8, c.y));
+  const spd = Math.hypot(c.vx, c.vy);
+  if (spd > 5) { const ta = Math.atan2(c.vy, c.vx); c.ang += Math.atan2(Math.sin(ta - c.ang), Math.cos(ta - c.ang)) * Math.min(1, 6 * dt); }
+
+  // 가까운 먹이 쪽으로 위족 뻗기
+  let near = null, nd = 1e9;
+  for (const f of foods) { const d = Math.hypot(f.x - c.x, f.y - c.y); if (d < nd && (f.kind !== 'para' || f.edible)) { nd = d; near = f; } }
+  const reach = near && nd < r * 1.8 ? 1 - (nd - r) / (r * .8) : 0;
+  updBody(c, dt, T, c.ang, Math.min(1, spd / maxV), near ? Math.atan2(near.y - c.y, near.x - c.x) : 0, Math.max(0, Math.min(1, reach)));
+  c.blink -= dt; if (c.blink < 0) c.blink = 2 + Math.random() * 3;
+  c.chomp = Math.max(0, (c.chomp || 0) - dt);
+
+  // 물: 민물이라 계속 스며듦 (분열할수록 빨라짐)
+  pumping = keys[' '] || pumpHeld;
+  water += dt * (.04 + gen * .006);
+  if (pumping && water > 0) { water -= dt * .4; c.mass -= dt * 2; if (Math.random() < dt * 20) { const a = c.ang + Math.PI + (Math.random() - .5); burst(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r, 1, '#7fc4ff', 60); } }
+  water = Math.max(0, water);
+  if (water > .5) fact('water');
+  if (water >= 1) return die('burst');
+
+  // 대사: 가만히 있어도 조금씩 에너지를 씀
+  c.mass -= dt * (1 + gen * .1);
+  if (c.mass < 55) return die('starve');
+
+  // 식포 소화
+  for (const v of c.vac) { v.t += dt; v.ox *= 1 - dt * .3; v.oy *= 1 - dt * .3; if (v.t >= v.dur) { c.mass += v.gain; } }
+  c.vac = c.vac.filter(v => v.t < v.dur);
+
+  // 먹이 움직임·먹기·부딪힘
+  hurtT = Math.max(0, hurtT - dt);
+  const edibleR = 56 * S;
+  for (const f of foods) {
+    if (f.kind === 'para') f.edible = r > edibleR;
+    moveFood(f, dt);
+    const d = Math.hypot(f.x - c.x, f.y - c.y);
+    if (f.kind === 'para' && !f.edible && d < r + 16 * S) {
+      if (hurtT <= 0) { hurtT = 1.2; c.mass -= 15; burst(c.x, c.y, 10, '#ff9bb8', 120); floatText(c.x, c.y - r, '아야! -15', '#ff4d6d'); }
+      const nx = (c.x - f.x) / (d || 1), ny = (c.y - f.y) / (d || 1);
+      c.vx += nx * 260 * S; c.vy += ny * 260 * S; f.a = Math.atan2(-ny, -nx); f.x -= nx * 10; f.y -= ny * 10;
+      continue;
+    }
+    if (d < r * .85 && f.born > .3) {
+      f.gone = true; const K = KINDS[f.kind];
+      c.vac.push({ kind: f.kind, a: f.a, size: K.size, ox: (f.x - c.x) / r, oy: (f.y - c.y) / r, t: 0, dur: f.kind === 'para' ? 2 : 1.2, gain: K.gain });
+      score += K.pts; c.chomp = .35; floatText(f.x, f.y, '+' + K.pts, '#2f8a48');
+      fact(f.kind === 'para' ? 'eatPara' : 'eat');
+    }
+  }
+  foods = foods.filter(f => !f.gone);
+  const want = { bac: 11, alga: 4, para: Math.min(4, 1 + Math.floor(elapsed / 35)) };
+  for (const k in want) { let n = foods.filter(f => f.kind === k).length; while (n++ < want[k]) spawn(k); }
+  if (foods.some(f => f.kind === 'para' && Math.hypot(f.x - c.x, f.y - c.y) < r * 3)) fact('para');
+
+  // 분열 시작
+  if (c.mass >= 240) { for (const v of c.vac) c.mass += v.gain; c.vac = []; fis = 0; c.vx = c.vy = 0; c.fisA = c.ang + Math.PI / 2; }
+
+  // 아기 아메바들은 둥둥 떠나감
+  for (const k of kids) { k.t += dt; k.x += k.vx * dt; k.y += k.vy * dt; k.vx *= Math.exp(-.6 * dt); k.vy *= Math.exp(-.6 * dt); k.blink -= dt; if (k.blink < 0) k.blink = 2 + Math.random() * 3; updBody(k, dt, T, k.ang, .6, 0, 0); }
+  kids = kids.filter(k => k.t < 4);
+  updateHud();
+}
+function moveFood(f, dt) {
+  f.born += dt;
+  if (f.kind === 'para') {
+    let turn = Math.sin(T * .7 + f.seed * 3) * .8;
+    if (f.edible && player) { const d = Math.hypot(f.x - player.x, f.y - player.y); if (d < radius(player) * 2.5) { const away = Math.atan2(f.y - player.y, f.x - player.x); turn += Math.atan2(Math.sin(away - f.a), Math.cos(away - f.a)) * 3; } }
+    f.a += turn * dt;
+    const v = f.sp * (f.edible ? 1.15 : 1);
+    f.x += Math.cos(f.a) * v * dt; f.y += Math.sin(f.a) * v * dt;
+  } else {
+    f.a += Math.sin(T + f.seed) * dt; f.x += Math.cos(f.a) * f.sp * dt; f.y += Math.sin(f.a) * f.sp * dt;
+  }
+  if (f.x < 20 || f.x > W - 20) { f.a = Math.PI - f.a; f.x = Math.max(20, Math.min(W - 20, f.x)); }
+  if (f.y < 50 || f.y > H - 20) { f.a = -f.a; f.y = Math.max(50, Math.min(H - 20, f.y)); }
+}
+function finishFission() {
+  const c = player, half = c.mass / 2, ax = Math.cos(c.fisA), ay = Math.sin(c.fisA), sep = radius(c) * .75;
+  const kid = makeCell(c.x - ax * sep, c.y - ay * sep, half);
+  kid.pts = c.pts.map(p => ({ o: p.o, v: 0 })); kid.vx = -ax * 120 * S; kid.vy = -ay * 120 * S; kid.ang = c.fisA + Math.PI; kid.t = 0;
+  kids.push(kid);
+  c.x += ax * sep; c.y += ay * sep; c.mass = half; c.vx = ax * 60 * S; c.vy = ay * 60 * S;
+  gen++; score += 100 * gen; fis = -1;
+  floatText(c.x, c.y - radius(c) - 10, '분열 성공! +' + 100 * gen, '#e0527d');
+  floatText(kid.x, kid.y - radius(kid) - 10, '안녕~ 쌍둥이!', '#e0527d');
+  burst((c.x + kid.x) / 2, (c.y + kid.y) / 2, 18, '#ffd3e2', 140);
+  fact('fission'); updateHud();
+}
+function die(why) {
+  deadT = 0; deadWhy = why;
+  if (why === 'burst') { burst(player.x, player.y, 50, '#9fd0ff', 260); burst(player.x, player.y, 20, '#ffd3e2', 200); }
+}
+function gameOver() {
+  state = 'over';
+  const isNew = score > best; if (isNew) { best = score; localStorage.setItem(BEST_KEY, best); }
+  $('ovTitle').textContent = deadWhy === 'burst' ? '펑! 물이 꽉 찼어요' : '배고파서 잠들었어요';
+  $('ovWhy').innerHTML = deadWhy === 'burst'
+    ? '<b>알고 보니</b> · 수축포가 물을 못 빼면 민물 아메바는 부풀어 터져요. 파란 막대가 차기 전에 수축포를 꾹!'
+    : '<b>알고 보니</b> · 먹이가 모자라면 어떤 아메바는 단단한 껍질(<b>포낭</b>)을 만들고 잠든 채 버텨요. 짚신벌레에 부딪히거나 물 빼기를 오래 하면 에너지가 줄어요.';
+  $('ovScore').textContent = score; $('ovGen').textContent = gen; $('ovBest').textContent = best; $('ovNew').textContent = isNew ? '🎉 신기록!' : '';
+  $('over').hidden = false;
+}
+function updateHud() {
+  $('score').textContent = score; $('gen').textContent = gen;
+  $('grow').firstElementChild.style.width = Math.max(0, Math.min(100, (player.mass - 55) / (240 - 55) * 100)) + '%';
+  $('water').firstElementChild.style.width = Math.min(100, water * 100) + '%';
+  $('water').classList.toggle('danger', water > .75);
+  $('pump').classList.toggle('on', !!pumping);
+}
+
+// ---------- 그리기 ----------
+const motes = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, s: .2 + Math.random() }));
+function draw() {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d8f3ee'); g.addColorStop(1, '#b7e3dc');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,.45)';
+  for (const m of motes) { ctx.beginPath(); ctx.arc((m.x * W + T * 6 * m.s) % W, (m.y * H + Math.sin(T * m.s + m.x * 9) * 8), m.r * S, 0, TAU); ctx.fill(); }
+
+  if (player) {
+    for (const f of foods) drawFood(f);
+    for (const k of kids) { ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k.t / 4); drawCells([{ c: k, x: k.x, y: k.y, r: radius(k), happy: true }]); ctx.restore(); }
+    const c = player, r = radius(c) * (1 + water * .12);
+    if (state !== 'start' && deadWhy === 'burst' && deadT >= 0) { /* 터짐: 몸 없음 */ }
+    else if (fis >= 0) {
+      const e = Math.min(1, fis / 1.4), k = e * e * (3 - 2 * e), ax = Math.cos(c.fisA), ay = Math.sin(c.fisA), sep = r * .75 * k;
+      drawCells([{ c, x: c.x - ax * sep, y: c.y - ay * sep, r: r * (1 - .25 * k), happy: k > .5 }, { c, x: c.x + ax * sep, y: c.y + ay * sep, r: r * (1 - .25 * k), happy: k > .5 }]);
+    } else {
+      const starve = deadT >= 0 && deadWhy === 'starve';
+      ctx.save(); if (hurtT > 0 && Math.sin(T * 30) > 0) ctx.globalAlpha = .55;
+      drawCells([{ c, x: c.x, y: c.y, r: starve ? r * (1 - .3 * Math.min(1, deadT)) : r, water, pumping, hurt: hurtT > 0, chomp: c.chomp, face: starve ? 'z' : hurtT > .8 ? 'x' : null }]);
+      ctx.restore();
+    }
+  }
+  for (const p of parts) { ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'center'; ctx.font = `800 ${Math.round(16 * S + 4)}px Pretendard, "Malgun Gothic", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = '#fff';
+  for (const t of texts) { ctx.globalAlpha = 1 - t.t; ctx.strokeText(t.s, t.x, t.y - t.t * 30); ctx.fillStyle = t.col; ctx.fillText(t.s, t.x, t.y - t.t * 30); }
+  ctx.globalAlpha = 1;
+  // 현미경 시야처럼 가장자리 어둡게
+  const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .45, W / 2, H / 2, Math.max(W, H) * .75);
+  v.addColorStop(0, 'rgba(10,40,45,0)'); v.addColorStop(1, 'rgba(10,40,45,.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+
+// ---------- 조작 ----------
+function startGame() {
+  reset(); state = 'play'; deadWhy = null;
+  player.fisA = 0; $('start').hidden = true; $('over').hidden = true; updateHud();
+}
+$('go').onclick = startGame; $('again').onclick = startGame;
+function setPtr(e) { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; }
+cv.addEventListener('pointerdown', e => { ptr.on = true; setPtr(e); });
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || ptr.on) { ptr.on = true; setPtr(e); } });
+addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') ptr.on = false; });
+cv.addEventListener('pointerleave', () => { ptr.on = false; });
+let pumpHeld = false;
+const pump = $('pump');
+pump.addEventListener('pointerdown', e => { e.preventDefault(); pumpHeld = true; pump.setPointerCapture(e.pointerId); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) pump.addEventListener(ev, () => { pumpHeld = false; });
+pump.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = true;
+  if (k === ' ' || k.startsWith('Arrow')) e.preventDefault();
+  if ((k === 'Enter' || k === ' ') && state !== 'play' && (state === 'start' || !$('over').hidden)) startGame();
+});
+addEventListener('keyup', e => { keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; pumpHeld = false; });
+
+reset(); for (let i = 0; i < 6; i++) spawn('bac'); spawn('alga'); spawn('para');
+requestAnimationFrame(loop);
+window.__amoeba = { step: (dt, n = 1) => { for (let i = 0; i < n; i++) update(dt); draw(); }, get player() { return player; }, get state() { return state; }, get water() { return water; }, set water(v) { water = v; }, get score() { return score; }, get gen() { return gen; }, get foods() { return foods; } };
+</script>
+</body>
+</html>
