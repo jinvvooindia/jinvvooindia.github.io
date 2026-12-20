@@ -58,6 +58,9 @@
     '#sn-quick a:active{transform:translateY(2px);box-shadow:none}' +
     '#sn-quick .sq-i{font-size:26px;line-height:1}' +
     '#sn-quick .sq-n{font-size:12px;font-weight:800;line-height:1.25;word-break:keep-all}' +
+    '#sn-cp{max-width:680px;min-height:140px;margin:14px auto 0;overflow:hidden;text-align:center}' +
+    '#sn-cp iframe{max-width:100%}' +
+    '#sn-quick p.sq-ad{margin:6px 0 0;text-align:center;color:#9aa0b4;font-size:11px;font-weight:400}' +
     '@media print{#sitenav,#sn-quick,#sn-stat{display:none!important}}';
   document.head.appendChild(css);
 
@@ -84,8 +87,13 @@
       quick.id = 'sn-quick'; quick.setAttribute('aria-label', '다른 사이트 바로가기');
       quick.innerHTML = '<div class="sq-in"><p>👇 누르면 바로 이동해요</p><div class="sq-grid">' + SITES.slice(1).map(function (s) {
         return '<a href="' + s.path + '"><span class="sq-i" aria-hidden="true">' + s.ico + '</span><span class="sq-n">' + s.name + '</span></a>';
-      }).join('') + '</div></div>';
+      }).join('') + '</div><div id="sn-cp" role="complementary" aria-label="쿠팡 파트너스 광고"></div>' +
+        '<p class="sq-ad">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>';
       nav.parentNode.insertBefore(quick, nav.nextSibling);
+      // 쿠팡 파트너스 다이나믹 배너 (홈 메뉴 아래). g.js 의 container 옵션으로 #sn-cp 안에 넣는다
+      var gs = document.createElement('script'); gs.src = 'https://ads-partners.coupang.com/g.js'; gs.async = true;
+      gs.onload = function () { new PartnersCoupang.G({ id: 1069554, template: 'carousel', trackingCode: 'AF1293721', width: '680', height: '140', tsource: '', container: '#sn-cp' }); };
+      document.head.appendChild(gs);
       var stat = nav.querySelector('#sn-stat'); stat.className = 'sn-bottom';
       var place = function () { document.body.appendChild(stat); };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
