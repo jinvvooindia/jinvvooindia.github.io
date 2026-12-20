@@ -30,9 +30,13 @@
     '#sitenav .sn-bar{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px}' +
     '#sitenav .sn-cur{display:flex;align-items:center;gap:8px;color:#fff;font-size:16px;font-weight:800;text-decoration:none;min-width:0}' +
     '#sitenav .sn-cur span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-    '#sitenav .sn-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}' +
-    '#sitenav .sn-btn:hover{background:rgba(255,255,255,.18)}' +
-    '#sitenav .sn-btn[aria-expanded="true"]{background:#fff;color:#14162a}' +
+    '#sitenav .sn-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#ffd60a;color:#14162a;font:800 14px/1 inherit;font-family:inherit;cursor:pointer;animation:sn-pulse 2s ease-out infinite}' +
+    '#sitenav .sn-btn .sn-car{display:inline-block;animation:sn-bob 1.2s ease-in-out infinite}' +
+    '@keyframes sn-pulse{0%{box-shadow:0 0 0 0 rgba(255,214,10,.7)}70%{box-shadow:0 0 0 10px rgba(255,214,10,0)}100%{box-shadow:0 0 0 0 rgba(255,214,10,0)}}' +
+    '@keyframes sn-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}' +
+    '@media (prefers-reduced-motion:reduce){#sitenav .sn-btn,#sitenav .sn-btn .sn-car{animation:none}}' +
+    '#sitenav .sn-btn:hover{background:#ffe55c}' +
+    '#sitenav .sn-btn[aria-expanded="true"]{background:#fff;color:#14162a;animation:none}' +
     '#sitenav .sn-panel{position:absolute;left:0;right:0;top:100%;background:#14162a;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 14px 30px rgba(0,0,0,.45);max-height:calc(100vh - 56px);overflow-y:auto}' +
     '#sitenav .sn-panel[hidden]{display:none}' +
     '#sitenav .sn-pin{max-width:980px;margin:0 auto;padding:6px 12px 14px}' +
@@ -69,7 +73,7 @@
   var nav = document.createElement('nav');
   nav.id = 'sitenav'; nav.setAttribute('aria-label', '사이트 메뉴');
   var h = '<div class="sn-bar"><a class="sn-cur" href="' + cur.path + '"><span aria-hidden="true">' + cur.ico + '</span><span>' + cur.name + '</span></a>' +
-    '<button type="button" class="sn-btn" id="sn-btn" aria-expanded="false" aria-controls="sn-panel">☰ 전체 사이트</button></div>' +
+    '<button type="button" class="sn-btn" id="sn-btn" aria-expanded="false" aria-controls="sn-panel">☰ 전체 사이트 펼치기 <span class="sn-car" aria-hidden="true">▾</span></button></div>' +
     '<div class="sn-panel" id="sn-panel" hidden><div class="sn-pin">';
   Object.keys(GROUPS).forEach(function (g) {
     h += '<h3>' + GROUPS[g] + '</h3><div class="sn-grid">';
@@ -103,7 +107,7 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
     }
     var btn = nav.querySelector('#sn-btn'), panel = nav.querySelector('#sn-panel');
-    function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = open ? '✕ 닫기' : '☰ 전체 사이트'; }
+    function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.innerHTML = open ? '✕ 닫기' : '☰ 전체 사이트 펼치기 <span class="sn-car" aria-hidden="true">▾</span>'; }
     btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
     document.addEventListener('click', function (e) { if (!panel.hidden && !nav.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
