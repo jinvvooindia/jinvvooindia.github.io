@@ -32,9 +32,11 @@
   .pump { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 92px; height: 92px; border-radius: 50%;
     border: 4px solid #fff; background: radial-gradient(circle at 35% 30%, #bfe8ff, #3f8cff); color: #fff; font: 800 15px/1.15 inherit; font-family: inherit;
     box-shadow: 0 4px 12px rgba(0,0,0,.3); cursor: pointer; touch-action: none; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .pump.alert { animation: alert .5s infinite; }
+  @keyframes alert { 50% { box-shadow: 0 0 0 10px rgba(255,63,90,.45); transform: scale(1.06); } }
   .pump.on { transform: scale(.92); background: radial-gradient(circle at 35% 30%, #e1f4ff, #2a6fe0); }
   .pump small { display: block; font-size: 11px; font-weight: 700; opacity: .9; }
-  .fact { position: absolute; left: 12px; right: 120px; bottom: calc(16px + env(safe-area-inset-bottom)); max-width: 460px; background: rgba(255,255,255,.93);
+  .fact { position: absolute; left: 12px; right: 12px; top: 64px; margin: 0 auto; max-width: 460px; background: rgba(255,255,255,.93);
     border-radius: 14px; padding: 10px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 4px 12px rgba(0,0,0,.25); pointer-events: none;
     opacity: 0; transform: translateY(10px); transition: .35s; }
   .fact.show { opacity: 1; transform: none; }
@@ -72,7 +74,7 @@
       <h1>아메바 키우기</h1>
       <p>현미경 속 작은 연못. 꼬마 아메바를 키워 둘로 나눠 보세요!</p>
       <ul>
-        <li><b>이동</b>: 마우스·손가락이 있는 쪽으로 위족을 뻗어 기어가요 (방향키·WASD도 OK)</li>
+        <li><b>이동</b>: 화면 아무 데나 누르고 끌면 <b>조이스틱</b>! 끈 쪽으로 위족을 뻗어 기어가요 (방향키·WASD도 OK)</li>
         <li><b>먹기</b>: 박테리아·조류에 몸을 겹치면 감싸서 꿀꺽</li>
         <li><b>분열</b>: 분홍 막대가 차면 둘로 나뉘어요</li>
         <li><b>물 빼기</b>: 파란 막대가 차면 펑! <b>수축포</b> 버튼(스페이스바)을 꾹</li>
@@ -218,9 +220,9 @@ function drawInside(d) {
 
 // ---------- 먹이와 짚신벌레 ----------
 const KINDS = {
-  bac: { size: 7, gain: 8, pts: 10 },
-  alga: { size: 10, gain: 18, pts: 20 },
-  para: { size: 20, gain: 45, pts: 50 },
+  bac: { size: 7, gain: 12, pts: 10 },
+  alga: { size: 10, gain: 26, pts: 20 },
+  para: { size: 20, gain: 60, pts: 50 },
 };
 function drawFood(f) {
   const s = (f.scale || 1) * S, t = T + (f.seed || 0);
@@ -264,18 +266,19 @@ function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo
 
 // ---------- 게임 상태 ----------
 let T = 0, state = 'start', player, foods, kids, parts, texts, score, gen, water, pumping, hurtT, fis, deadT, deadWhy, elapsed;
-const keys = {}, ptr = { on: false, x: 0, y: 0 };
+const keys = {}, joy = { on: false, id: null, bx: 0, by: 0, x: 0, y: 0 };
+let combo = 0, comboT = 0, shake = 0;
 
 function reset() {
   player = makeCell(W / 2, H / 2, 100); foods = []; kids = []; parts = []; texts = [];
   score = 0; gen = 0; water = .15; pumping = false; hurtT = 0; fis = -1; deadT = -1; elapsed = 0;
-  ptr.on = false;
+  joy.on = false; combo = 0; comboT = 0; shake = 0;
 }
 function spawn(kind) {
   const r = radius(player) + 80 * S;
   let x, y, n = 0;
   do { x = 20 + Math.random() * (W - 40); y = 60 + Math.random() * (H - 80); } while (Math.hypot(x - player.x, y - player.y) < r && ++n < 20);
-  const sp = kind === 'para' ? 60 : kind === 'bac' ? 25 : 8;
+  const sp = kind === 'para' ? 85 : kind === 'bac' ? 25 : 8;
   foods.push({ kind, x, y, a: Math.random() * TAU, vx: 0, vy: 0, sp: sp * S, seed: Math.random() * 9, born: 0 });
 }
 function burst(x, y, n, col, sp) {
@@ -299,18 +302,19 @@ function update(dt) {
   // 분열 연출 중
   if (fis >= 0) {
     fis += dt; updBody(c, dt, T, 0, 0, 0, 0);
-    if (fis >= 1.6) finishFission();
+    if (fis >= 1) finishFission();
     return;
   }
 
   // 이동 (위족: 몸이 출렁이며 조금씩 밀려감)
   let dx = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0);
   let dy = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0);
-  if (!dx && !dy && ptr.on) { dx = ptr.x - c.x; dy = ptr.y - c.y; if (Math.hypot(dx, dy) < r * .3) dx = dy = 0; }
-  const len = Math.hypot(dx, dy), maxV = 150 * S * Math.pow(40 / (r / S), .35) * (pumping ? .5 : 1);
+  let mag = 1;
+  if (!dx && !dy && joy.on) { dx = joy.x - joy.bx; dy = joy.y - joy.by; const d = Math.hypot(dx, dy); mag = Math.min(1, d / JR()); if (d < 6) dx = dy = 0; }
+  const len = Math.hypot(dx, dy), maxV = 210 * S * Math.pow(40 / (r / S), .35) * (pumping ? .5 : 1);
   if (len) {
     const flow = .75 + .4 * Math.sin(T * 4 + c.seed);
-    c.vx += (dx / len * maxV * flow - c.vx) * 4 * dt; c.vy += (dy / len * maxV * flow - c.vy) * 4 * dt;
+    c.vx += (dx / len * maxV * mag * flow - c.vx) * 5 * dt; c.vy += (dy / len * maxV * mag * flow - c.vy) * 5 * dt;
     if (elapsed > 1.5) fact('move');
   } else { c.vx *= Math.exp(-4 * dt); c.vy *= Math.exp(-4 * dt); }
   c.x += c.vx * dt; c.y += c.vy * dt;
@@ -328,14 +332,15 @@ function update(dt) {
 
   // 물: 민물이라 계속 스며듦 (분열할수록 빨라짐)
   pumping = keys[' '] || pumpHeld;
-  water += dt * (.04 + gen * .006);
-  if (pumping && water > 0) { water -= dt * .4; c.mass -= dt * 2; if (Math.random() < dt * 20) { const a = c.ang + Math.PI + (Math.random() - .5); burst(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r, 1, '#7fc4ff', 60); } }
+  shake = Math.max(0, shake - dt);
+  water += dt * (.07 + gen * .012);
+  if (pumping && water > 0) { water -= dt * .75; c.mass -= dt * 3; if (Math.random() < dt * 20) { const a = c.ang + Math.PI + (Math.random() - .5); burst(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r, 1, '#7fc4ff', 60); } }
   water = Math.max(0, water);
   if (water > .5) fact('water');
   if (water >= 1) return die('burst');
 
   // 대사: 가만히 있어도 조금씩 에너지를 씀
-  c.mass -= dt * (1 + gen * .1);
+  c.mass -= dt * (2.2 + gen * .3);
   if (c.mass < 55) return die('starve');
 
   // 식포 소화
@@ -343,27 +348,28 @@ function update(dt) {
   c.vac = c.vac.filter(v => v.t < v.dur);
 
   // 먹이 움직임·먹기·부딪힘
-  hurtT = Math.max(0, hurtT - dt);
+  hurtT = Math.max(0, hurtT - dt); comboT -= dt; if (comboT <= 0) combo = 0;
   const edibleR = 56 * S;
   for (const f of foods) {
     if (f.kind === 'para') f.edible = r > edibleR;
     moveFood(f, dt);
     const d = Math.hypot(f.x - c.x, f.y - c.y);
     if (f.kind === 'para' && !f.edible && d < r + 16 * S) {
-      if (hurtT <= 0) { hurtT = 1.2; c.mass -= 15; burst(c.x, c.y, 10, '#ff9bb8', 120); floatText(c.x, c.y - r, '아야! -15', '#ff4d6d'); }
+      if (hurtT <= 0) { hurtT = 1.2; shake = .35; combo = 0; c.mass -= 20; burst(c.x, c.y, 10, '#ff9bb8', 120); floatText(c.x, c.y - r, '아야! -20', '#ff4d6d'); }
       const nx = (c.x - f.x) / (d || 1), ny = (c.y - f.y) / (d || 1);
       c.vx += nx * 260 * S; c.vy += ny * 260 * S; f.a = Math.atan2(-ny, -nx); f.x -= nx * 10; f.y -= ny * 10;
       continue;
     }
     if (d < r * .85 && f.born > .3) {
       f.gone = true; const K = KINDS[f.kind];
-      c.vac.push({ kind: f.kind, a: f.a, size: K.size, ox: (f.x - c.x) / r, oy: (f.y - c.y) / r, t: 0, dur: f.kind === 'para' ? 2 : 1.2, gain: K.gain });
-      score += K.pts; c.chomp = .35; floatText(f.x, f.y, '+' + K.pts, '#2f8a48');
+      c.vac.push({ kind: f.kind, a: f.a, size: K.size, ox: (f.x - c.x) / r, oy: (f.y - c.y) / r, t: 0, dur: f.kind === 'para' ? 1 : .6, gain: K.gain });
+      combo = comboT > 0 ? Math.min(5, combo + 1) : 1; comboT = 1.3;
+      score += K.pts * combo; c.chomp = .35; floatText(f.x, f.y, '+' + K.pts * combo + (combo > 1 ? ' 콤보 x' + combo + '!' : ''), combo > 1 ? '#e07b00' : '#2f8a48');
       fact(f.kind === 'para' ? 'eatPara' : 'eat');
     }
   }
   foods = foods.filter(f => !f.gone);
-  const want = { bac: 11, alga: 4, para: Math.min(4, 1 + Math.floor(elapsed / 35)) };
+  const want = { bac: 14, alga: 5, para: Math.min(5, 1 + Math.floor(elapsed / 18)) };
   for (const k in want) { let n = foods.filter(f => f.kind === k).length; while (n++ < want[k]) spawn(k); }
   if (foods.some(f => f.kind === 'para' && Math.hypot(f.x - c.x, f.y - c.y) < r * 3)) fact('para');
 
@@ -421,6 +427,7 @@ function updateHud() {
   $('water').firstElementChild.style.width = Math.min(100, water * 100) + '%';
   $('water').classList.toggle('danger', water > .75);
   $('pump').classList.toggle('on', !!pumping);
+  $('pump').classList.toggle('alert', water > .7 && !pumping);
 }
 
 // ---------- 그리기 ----------
@@ -431,13 +438,14 @@ function draw() {
   ctx.fillStyle = 'rgba(255,255,255,.45)';
   for (const m of motes) { ctx.beginPath(); ctx.arc((m.x * W + T * 6 * m.s) % W, (m.y * H + Math.sin(T * m.s + m.x * 9) * 8), m.r * S, 0, TAU); ctx.fill(); }
 
+  ctx.save(); if (shake > 0) ctx.translate((Math.random() - .5) * 16 * shake, (Math.random() - .5) * 16 * shake);
   if (player) {
     for (const f of foods) drawFood(f);
     for (const k of kids) { ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k.t / 4); drawCells([{ c: k, x: k.x, y: k.y, r: radius(k), happy: true }]); ctx.restore(); }
     const c = player, r = radius(c) * (1 + water * .12);
     if (state !== 'start' && deadWhy === 'burst' && deadT >= 0) { /* 터짐: 몸 없음 */ }
     else if (fis >= 0) {
-      const e = Math.min(1, fis / 1.4), k = e * e * (3 - 2 * e), ax = Math.cos(c.fisA), ay = Math.sin(c.fisA), sep = r * .75 * k;
+      const e = Math.min(1, fis / .85), k = e * e * (3 - 2 * e), ax = Math.cos(c.fisA), ay = Math.sin(c.fisA), sep = r * .75 * k;
       drawCells([{ c, x: c.x - ax * sep, y: c.y - ay * sep, r: r * (1 - .25 * k), happy: k > .5 }, { c, x: c.x + ax * sep, y: c.y + ay * sep, r: r * (1 - .25 * k), happy: k > .5 }]);
     } else {
       const starve = deadT >= 0 && deadWhy === 'starve';
@@ -446,6 +454,7 @@ function draw() {
       ctx.restore();
     }
   }
+  ctx.restore();
   for (const p of parts) { ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
   ctx.globalAlpha = 1;
   ctx.textAlign = 'center'; ctx.font = `800 ${Math.round(16 * S + 4)}px Pretendard, "Malgun Gothic", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = '#fff';
@@ -454,7 +463,30 @@ function draw() {
   // 현미경 시야처럼 가장자리 어둡게
   const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .45, W / 2, H / 2, Math.max(W, H) * .75);
   v.addColorStop(0, 'rgba(10,40,45,0)'); v.addColorStop(1, 'rgba(10,40,45,.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  if (state === 'play' && player && deadT < 0) {
+    // 위험할수록 빨간 테두리가 빨리 두근거림
+    const wd = Math.max(0, (water - .65) / .35), hd = Math.max(0, (85 - player.mass) / 30), dg = Math.min(1, Math.max(wd, hd));
+    if (dg > 0) {
+      const beat = Math.pow(Math.max(0, Math.sin(T * (5 + dg * 7))), 3);
+      const rg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .7);
+      rg.addColorStop(0, 'rgba(255,40,70,0)'); rg.addColorStop(1, `rgba(255,40,70,${(.25 + .4 * beat) * dg})`); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = 'center'; ctx.font = `900 ${Math.round(22 * S + 6)}px Pretendard, "Malgun Gothic", sans-serif`; ctx.lineWidth = 5; ctx.strokeStyle = '#fff';
+      const msg = wd >= hd ? '물이 넘쳐요! 수축포!' : '배고파요! 빨리 먹어요!';
+      ctx.globalAlpha = .6 + .4 * beat; ctx.strokeText(msg, W / 2, H * .3); ctx.fillStyle = '#ff2d55'; ctx.fillText(msg, W / 2, H * .3); ctx.globalAlpha = 1;
+    }
+    // 조이스틱 (안 누를 땐 왼쪽 아래에 흐리게)
+    const jr = JR(), bx = joy.on ? joy.bx : 26 + jr, by = joy.on ? joy.by : H - 26 - jr;
+    let kx = joy.on ? joy.x - bx : 0, ky = joy.on ? joy.y - by : 0; const kd = Math.hypot(kx, ky);
+    if (kd > jr) { kx *= jr / kd; ky *= jr / kd; }
+    ctx.globalAlpha = joy.on ? .85 : .45;
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(bx, by, jr, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ff7aa2'; ctx.beginPath(); ctx.arc(bx + kx, by + ky, jr * .45, 0, TAU); ctx.fill(); ctx.stroke();
+    if (!joy.on && elapsed < 6) { ctx.globalAlpha = .9; ctx.fillStyle = '#1f3a3a'; ctx.font = `800 ${Math.round(12 * S + 3)}px Pretendard, "Malgun Gothic", sans-serif`; ctx.fillText('끌어서 이동', bx, by - jr - 8); }
+    ctx.globalAlpha = 1;
+  }
 }
+const JR = () => 46 * S;
 
 let last = performance.now();
 function loop(now) {
@@ -468,11 +500,13 @@ function startGame() {
   player.fisA = 0; $('start').hidden = true; $('over').hidden = true; updateHud();
 }
 $('go').onclick = startGame; $('again').onclick = startGame;
-function setPtr(e) { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; }
-cv.addEventListener('pointerdown', e => { ptr.on = true; setPtr(e); });
-cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || ptr.on) { ptr.on = true; setPtr(e); } });
-addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') ptr.on = false; });
-cv.addEventListener('pointerleave', () => { ptr.on = false; });
+function pos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+cv.addEventListener('pointerdown', e => {
+  if (joy.on) return; e.preventDefault(); [joy.bx, joy.by] = pos(e); joy.x = joy.bx; joy.y = joy.by; joy.id = e.pointerId; joy.on = true;
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+});
+cv.addEventListener('pointermove', e => { if (joy.on && e.pointerId === joy.id) [joy.x, joy.y] = pos(e); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(ev, e => { if (e.pointerId === joy.id) joy.on = false; });
 let pumpHeld = false;
 const pump = $('pump');
 pump.addEventListener('pointerdown', e => { e.preventDefault(); pumpHeld = true; pump.setPointerCapture(e.pointerId); });
