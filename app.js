@@ -22,7 +22,8 @@ function noReferrer(a){const m=document.createElement('meta');m.name='referrer';
   };
   const saveProgress = (progress) => localStorage.setItem(progressKey, JSON.stringify(progress));
   const dayData = () => data.days.find(d => d.day === currentDay);
-  const completedSet = () => new Set(getProgress()[currentDay] || []);
+  // 단어 목록이 바뀌기 전에 저장된 옛 단어는 진도에서 제외
+  const completedSet = () => new Set((getProgress()[currentDay] || []).filter(w => dayData().words.some(x => x.word === w)));
 
   for (let dayNo = 1; dayNo <= 120; dayNo++) {
     const option = document.createElement('option');
