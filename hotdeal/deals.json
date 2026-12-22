@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "deals": [
     {
       "id": "2026-12-21-21",
@@ -1351,6 +1351,136 @@
       "extra": "",
       "checked": "2026-12-21",
       "url": "https://link.coupang.com/a/jDJHhdSnvg"
+    },
+    {
+      "id": "2026-12-22-10",
+      "cat": "가전·디지털",
+      "title": "쿠첸 브레인 풀스테인리스 듀얼프레셔 IH 전기압력밥솥 10인용 (CRT-TWS1030W, 화이트)",
+      "was": 0,
+      "normal": 0,
+      "wow": 222720,
+      "tag": "역대 최저가",
+      "extra": "로켓배송",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3nnEJp5o",
+      "product": "https://www.coupang.com/vp/products/8645141207"
+    },
+    {
+      "id": "2026-12-22-09",
+      "cat": "가전·디지털",
+      "title": "홈플래닛 미니 무선가습기 400ml (HF501S)",
+      "was": 0,
+      "normal": 0,
+      "wow": 13990,
+      "tag": "역대 최저가",
+      "extra": "로켓배송",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3oLEItFc",
+      "product": "https://www.coupang.com/vp/products/5796073001"
+    },
+    {
+      "id": "2026-12-22-08",
+      "cat": "생활·주방",
+      "title": "테크 실내건조 캡슐세제 허브향 50개입",
+      "was": 0,
+      "normal": 0,
+      "wow": 13590,
+      "tag": "역대 최저가",
+      "extra": "로켓배송 · 개당 272원",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3o4Fl9oq",
+      "product": "https://www.coupang.com/vp/products/8192567304"
+    },
+    {
+      "id": "2026-12-22-07",
+      "cat": "생활·주방",
+      "title": "락앤락 착착 밀폐용기 1.6L 2p × 2세트",
+      "was": 12720,
+      "normal": 0,
+      "wow": 10330,
+      "tag": "역대 최저가",
+      "extra": "로켓배송",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3pm7crU4",
+      "product": "https://www.coupang.com/vp/products/9792718561"
+    },
+    {
+      "id": "2026-12-22-06",
+      "cat": "식품·음료",
+      "title": "오뚜기 진라면 매운맛 120g × 10개",
+      "was": 0,
+      "normal": 0,
+      "wow": 5530,
+      "tag": "3주 평균보다 20% 싸요",
+      "extra": "로켓배송",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3pFeUAoe",
+      "product": "https://www.coupang.com/vp/products/14111627"
+    },
+    {
+      "id": "2026-12-22-05",
+      "cat": "식품·음료",
+      "title": "코카콜라 오리지널 무라벨 370ml × 24개",
+      "was": 0,
+      "normal": 0,
+      "wow": 16990,
+      "tag": "역대 최저가",
+      "extra": "무료배송",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3q5R09tc",
+      "product": "https://www.coupang.com/vp/products/8989240852"
+    },
+    {
+      "id": "2026-12-22-04",
+      "cat": "식품·음료",
+      "title": "스미후루 필리핀산 바나나 1kg 내외",
+      "was": 0,
+      "normal": 0,
+      "wow": 2480,
+      "tag": "역대 최저가",
+      "extra": "로켓배송",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3rnZErsa",
+      "product": "https://www.coupang.com/vp/products/8904299926"
+    },
+    {
+      "id": "2026-12-22-03",
+      "cat": "건강·뷰티",
+      "title": "이니스프리 비타씨 그린티 엔자임 토닝 세럼 겔 마스크 25ml × 10개",
+      "was": 17000,
+      "normal": 0,
+      "wow": 15400,
+      "tag": "역대 최저가",
+      "extra": "로켓배송 · 장당 1,540원",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3rGcXoRg",
+      "product": "https://www.coupang.com/vp/products/8675606677"
+    },
+    {
+      "id": "2026-12-22-02",
+      "cat": "취미·완구",
+      "title": "헬로카봇 하이퍼캅스 로봇장난감",
+      "was": 0,
+      "normal": 0,
+      "wow": 90740,
+      "tag": "역대 최저가",
+      "extra": "로켓배송",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3rYliw4O",
+      "product": "https://www.coupang.com/vp/products/6669048293"
+    },
+    {
+      "id": "2026-12-22-01",
+      "cat": "패션·잡화",
+      "title": "라누빔 웜테크 스마트폰 터치 기모 방한장갑 남녀공용 1+1 (블랙)",
+      "was": 0,
+      "normal": 0,
+      "wow": 8900,
+      "tag": "역대 최저가",
+      "extra": "로켓배송 · 켤레당 4,450원",
+      "checked": "2026-12-22",
+      "url": "https://link.coupang.com/a/jF3sgEcCA0",
+      "product": "https://www.coupang.com/vp/products/9794596072"
     }
   ]
 }
