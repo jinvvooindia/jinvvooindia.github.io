@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조물조물 말랑이 | 누르고 늘이는 촉감 게임</title>
+<meta name="description" content="꾹 누르면 쑥 들어가고, 쭉 늘이면 출렁 돌아와요. 찰떡, 푸딩, 슬라임, 호빵 말랑이를 소리와 진동으로 만져 보는 무료 촉감 게임.">
+<meta property="og:title" content="조물조물 말랑이 | 누르고 늘이는 촉감 게임">
+<meta property="og:description" content="꾹, 쭈욱, 출렁! 네 가지 말랑이를 만져 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinvvooindia.github.io/mallang/">
+<link rel="canonical" href="https://jinvvooindia.github.io/mallang/">
+<script src="/sitenav.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg);
+    display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: background .4s;
+    --bg: #f9c9d4; --ink: #5a2438; }
+  .scene { position: relative; flex: 1; min-height: 0; width: 100%; z-index: 0; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -6px; }
+  canvas:active { cursor: grabbing; }
+  .shadow { position: absolute; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, var(--ink), transparent); opacity: .32; pointer-events: none; }
+  .top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+  .hearts, .snd { height: 44px; border-radius: 22px; padding: 0 16px; background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: 15px; border: 0; display: flex; align-items: center; white-space: nowrap; }
+  .snd { pointer-events: auto; cursor: pointer; }
+  .mission { text-align: center; flex: 0 1 340px; padding-top: 52px; }
+  .mission b { display: block; font-size: 24px; line-height: 1.3; word-break: keep-all; }
+  .track { height: 10px; margin: 10px auto 0; width: min(220px, 80%); border-radius: 5px; background: rgba(255,255,255,.6); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+  .picks { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 8px; padding: 0 12px; }
+  .picks button { flex: 1 1 0; max-width: 130px; min-height: 60px; border: 3px solid transparent; border-radius: 18px; background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; padding: 4px; }
+  .picks small { display: block; font-weight: 600; font-size: 12px; margin-top: 2px; }
+  .picks button[aria-pressed="true"] { border-color: var(--ink); }
+  .picks button:disabled { background: rgba(255,255,255,.55); cursor: default; }
+  button:focus-visible, canvas:focus-visible { outline: 3px solid var(--ink); }
+  .pop { position: absolute; left: 50%; top: 34%; transform: translate(-50%, 0); font-weight: 900; font-size: 26px; white-space: nowrap; opacity: 0; pointer-events: none; }
+  .pop.go { animation: pop 1.5s ease-out; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%, 16px); } 15%, 65% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -20px); } }
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="shadow" id="shadow"></div>
+  <canvas id="c" tabindex="0" role="img" aria-label="말랑이. 손가락이나 마우스로 누르고 끌어 보세요. 스페이스바를 누르면 가운데가 눌려요."></canvas>
+  <div class="top">
+    <div class="hearts">하트 <span id="hearts" style="margin-left:6px">0</span></div>
+    <button class="snd" id="snd" aria-pressed="true">소리 켜짐</button>
+  </div>
+  <div class="top" style="justify-content:center"><div class="mission" aria-live="polite"><b id="mText"></b><div class="track"><i id="mBar"></i></div></div></div>
+  <div class="pop" id="pop"></div>
+  <div class="picks" id="picks"></div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), cv = $('c'), scene = $('scene');
+const gl = cv.getContext('webgl', { alpha: true, antialias: true });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+
+// ---------- 말랑이 종류: k 돌아오는 힘, d 끈적임, depth 눌리는 깊이, pull 늘어나는 길이, wide 손자국 넓이 ----------
+const TOYS = [
+  { name: '찰떡', feel: '쫀득쫀득', need: 0, k: 55, d: 17, depth: .72, pull: 1.0, wide: .46, gloss: .12, shin: 12, glow: .15, tone: 150,
+    base: '#ffe9e5', shade: '#eda9b4', deep: '#e58798', bg: '#f9c9d4', ink: '#5a2438', buzz: [18],
+    shape: (x, y, z) => { y *= .84; return [x * 1.2, y < -.55 ? -.55 + (y + .55) * .45 : y, z]; } },
+  { name: '푸딩', feel: '탱글탱글', need: 3, k: 130, d: 2.6, depth: .5, pull: .75, wide: .5, gloss: .85, shin: 60, glow: .5, tone: 260,
+    base: '#ffd45c', shade: '#ee9422', deep: '#d9730f', bg: '#8fd6cf', ink: '#173f44', buzz: [14, 50, 10, 60, 6, 70, 3],
+    shape: (x, y, z) => { // 고양이 귀
+      const ear = Math.max(...[-1, 1].map(s => { const c = (x * s * .56 + y * .82) / Math.hypot(.56, .82); return Math.exp(-(1 - c) / .035); }));
+      const r = 1 + ear * .42; return [x * r * 1.1, y * r * .95, z * r * .95]; } },
+  { name: '슬라임', feel: '쭈욱쭈욱', need: 7, k: 24, d: 6.5, depth: .8, pull: 1.75, wide: .38, gloss: 1, shin: 90, glow: .6, tone: 110,
+    base: '#a7ec6a', shade: '#3da65a', deep: '#1f8250', bg: '#c9b8f2', ink: '#33215e', buzz: [30, 30, 12],
+    shape: (x, y, z) => { const tip = Math.exp(-(1 - y) / .05), w = 1.05 - .2 * y; return [x * w, y * (1 + tip * .38) * .95, z * w]; } },
+  { name: '호빵', feel: '빵빵', need: 12, k: 300, d: 9, depth: .55, pull: .5, wide: .6, gloss: .22, shin: 18, glow: .1, tone: 330,
+    base: '#fffaf0', shade: '#e0b98b', deep: '#cf9560', bg: '#e8604c', ink: '#4a130c', buzz: [22, 25, 8],
+    shape: (x, y, z) => { const top = smooth(.35, .9, y), r = 1 + .07 * top * Math.cos(9 * Math.atan2(x, z) + y * 5) + .16 * Math.exp(-(1 - y) / .012); return [x * r * 1.15, y * r * .86, z * r * 1.05]; } },
+];
+
+// ---------- 공 모양 그물 (정이십면체를 네 번 쪼갬) ----------
+const dirs = [], tris = [];
+(() => {
+  const t = (1 + Math.sqrt(5)) / 2, add = (x, y, z) => { const l = Math.hypot(x, y, z); return dirs.push([x / l, y / l, z / l]) - 1; };
+  [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].forEach(v => add(...v));
+  let f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  for (let n = 0; n < 4; n++) {
+    const mids = {}, mid = (a, b) => mids[a < b ? a + '_' + b : b + '_' + a] ??= add(...dirs[a].map((v, i) => v + dirs[b][i]));
+    f = f.flatMap(([a, b, c]) => { const x = mid(a, b), y = mid(b, c), z = mid(c, a); return [[a, x, z], [b, y, x], [c, z, y], [x, y, z]]; });
+  }
+  tris.push(...f);
+})();
+const N = dirs.length, index = new Uint16Array(tris.flat()), near = Array.from({ length: N }, () => new Set());
+for (const [a, b, c] of tris) { near[a].add(b).add(c); near[b].add(a).add(c); near[c].add(a).add(b); }
+const nb = near.map(s => [...s]);
+const rest = new Float32Array(N * 3), restN = new Float32Array(N * 3), u = new Float32Array(N * 3), vel = new Float32Array(N * 3), acc = new Float32Array(N * 3);
+const pos = new Float32Array(N * 3), nor = new Float32Array(N * 3), dent = new Float32Array(N);
+
+function normals(p, out) {
+  out.fill(0);
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i] * 3, b = index[i + 1] * 3, c = index[i + 2] * 3;
+    const x1 = p[b] - p[a], y1 = p[b + 1] - p[a + 1], z1 = p[b + 2] - p[a + 2], x2 = p[c] - p[a], y2 = p[c + 1] - p[a + 1], z2 = p[c + 2] - p[a + 2];
+    const x = y1 * z2 - z1 * y2, y = z1 * x2 - x1 * z2, z = x1 * y2 - y1 * x2;
+    for (const j of [a, b, c]) { out[j] += x; out[j + 1] += y; out[j + 2] += z; }
+  }
+  for (let i = 0; i < out.length; i += 3) { const l = Math.hypot(out[i], out[i + 1], out[i + 2]) || 1; out[i] /= l; out[i + 1] /= l; out[i + 2] /= l; }
+}
+
+// ---------- 저장 ----------
+let hearts = 0, toyI = 0, toy = TOYS[0];
+try { hearts = Math.max(0, parseInt(localStorage.getItem('mallang-hearts')) || 0); } catch (_) {}
+const save = () => { try { localStorage.setItem('mallang-hearts', hearts); } catch (_) {} };
+
+// ---------- 손가락 ----------
+const grabs = new Map(); // pointerId → 잡은 자리
+let floor = 1, W = 1, H = 1, U = 100, CX = 0, CY = 0, T = 0, squeeze = 0, happyT = 0;
+const proj = (x, y, z) => { const w = 1 - z * .15; return [CX + x * U / w, CY - y * U / w]; };
+function pick(sx, sy) { // 화면 점 아래에서 가장 앞에 있는 살
+  let best = null, bz = -9;
+  for (const [a, b, c] of tris) {
+    const A = proj(pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2]), B = proj(pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]), C = proj(pos[c * 3], pos[c * 3 + 1], pos[c * 3 + 2]);
+    const D = (B[1] - C[1]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[1] - C[1]); if (!D) continue;
+    const p = ((B[1] - C[1]) * (sx - C[0]) + (C[0] - B[0]) * (sy - C[1])) / D, q = ((C[1] - A[1]) * (sx - C[0]) + (A[0] - C[0]) * (sy - C[1])) / D, r = 1 - p - q;
+    if (p < 0 || q < 0 || r < 0) continue;
+    const z = p * pos[a * 3 + 2] + q * pos[b * 3 + 2] + r * pos[c * 3 + 2];
+    if (z > bz) { bz = z; best = [0, 1, 2].map(i => p * rest[a * 3 + i] + q * rest[b * 3 + i] + r * rest[c * 3 + i]); }
+  }
+  return best;
+}
+function grab(id, sx, sy) {
+  const h = pick(sx, sy); if (!h) return false;
+  const w = new Float32Array(N), s2 = 2 * toy.wide * toy.wide;
+  for (let i = 0; i < N; i++) { const x = rest[i * 3] - h[0], y = rest[i * 3 + 1] - h[1], z = rest[i * 3 + 2] - h[2]; w[i] = Math.exp(-(x * x + y * y + z * z) / s2); }
+  const l = Math.hypot(...h) || 1;
+  // 화면 안쪽으로 누르되, 옆구리를 누르면 몸 가운데 쪽으로
+  grabs.set(id, { w, sx, sy, lx: sx, ly: sy, dx: 0, dy: 0, t: 0, far: 0, buzz: 0, dir: [-h[0] / l * .6, -h[1] / l * .6, -.85] });
+  squish(1); return true;
+}
+function release(id) {
+  const g = grabs.get(id); if (!g) return; grabs.delete(id);
+  const stretch = Math.hypot(g.dx, g.dy) / toy.pull;
+  boing(clamp(.35 + stretch + g.t * .3, 0, 1.2)); buzz(toy.buzz);
+  if (g.t < .3 && stretch < .25) progress('tap', 1);
+  if (stretch > .6) progress('pull', 1);
+}
+
+// ---------- 말랑 물리 ----------
+const PRESS = 900, LINK = 1500, AIR = 700;
+function physics(dt) {
+  let mean = 0;
+  for (let i = 0; i < N * 3; i += 3) mean += u[i] * restN[i] + u[i + 1] * restN[i + 1] + u[i + 2] * restN[i + 2];
+  const puff = -mean / N * AIR; // 눌린 만큼 다른 곳이 부풀어 오름
+  for (let i = 0; i < N; i++) {
+    const j = i * 3, L = nb[i], n = L.length; let x = 0, y = 0, z = 0;
+    for (let q = 0; q < n; q++) { const m = L[q] * 3; x += u[m]; y += u[m + 1]; z += u[m + 2]; }
+    acc[j] = (x / n - u[j]) * LINK - toy.k * u[j] - toy.d * vel[j] + restN[j] * puff;
+    acc[j + 1] = (y / n - u[j + 1]) * LINK - toy.k * u[j + 1] - toy.d * vel[j + 1] + restN[j + 1] * puff;
+    acc[j + 2] = (z / n - u[j + 2]) * LINK - toy.k * u[j + 2] - toy.d * vel[j + 2] + restN[j + 2] * puff;
+  }
+  for (const g of grabs.values()) {
+    const s = Math.min(1, Math.hypot(g.dx, g.dy) / .6), dep = toy.depth * (.45 + .55 * smooth(0, 1.1, g.t)) * smooth(0, .09, g.t) * (1 - s * .8);
+    const tx = g.dir[0] * dep + g.dx, ty = g.dir[1] * dep + g.dy, tz = g.dir[2] * dep + s * .15;
+    for (let i = 0; i < N; i++) {
+      const w = g.w[i]; if (w < .02) continue; const j = i * 3;
+      acc[j] += w * (PRESS * (tx * w - u[j]) - 40 * vel[j]); acc[j + 1] += w * (PRESS * (ty * w - u[j + 1]) - 40 * vel[j + 1]); acc[j + 2] += w * (PRESS * (tz * w - u[j + 2]) - 40 * vel[j + 2]);
+    }
+  }
+  for (let i = 0; i < N * 3; i++) { vel[i] += acc[i] * dt; u[i] += vel[i] * dt; }
+}
+let left = 0;
+function update(dt) {
+  T += dt; left += dt; happyT = Math.max(0, happyT - dt);
+  for (const g of grabs.values()) {
+    g.t += dt;
+    const rx = (g.lx - g.sx) / U, ry = -(g.ly - g.sy) / U, d = Math.hypot(rx, ry), lim = d ? toy.pull * (1 - Math.exp(-d / toy.pull)) / d : 0; // 늘일수록 뻑뻑해짐
+    const nx = rx * lim, ny = ry * lim, moved = Math.hypot(nx - g.dx, ny - g.dy); g.dx = nx; g.dy = ny;
+    if (Math.hypot(nx, ny) < .3) progress('hold', dt);
+    progress('knead', moved); squeeze = Math.max(squeeze, Math.min(1, moved / dt / 5));
+    g.far += moved; if (g.far > .22) { g.far = 0; buzz(6); } // 끌 때 드르륵
+    if (g.t > .25 * (g.buzz + 1) && g.buzz < 4) { g.buzz++; buzz(5 + g.buzz * 3); } // 깊이 들어갈수록 진하게
+  }
+  squeeze *= Math.exp(-9 * dt); rubSound(squeeze);
+  while (left >= 1 / 120) { physics(1 / 120); left -= 1 / 120; }
+  const br = calm ? 0 : Math.sin(T * 1.8) * .012;
+  for (let i = 0; i < N * 3; i += 3) {
+    pos[i] = rest[i] * (1 - br) + u[i]; pos[i + 1] = rest[i + 1] * (1 + br) + u[i + 1]; pos[i + 2] = rest[i + 2] + u[i + 2];
+    dent[i / 3] = -(u[i] * restN[i] + u[i + 1] * restN[i + 1] + u[i + 2] * restN[i + 2]);
+  }
+  normals(pos, nor);
+  let pulled = 0; for (const g of grabs.values()) pulled = Math.max(pulled, Math.hypot(g.dx, g.dy) / toy.pull);
+  setFace(pulled > .4 ? 'wow' : grabs.size ? 'squish' : happyT > 0 ? 'happy' : !calm && T % 4 < .13 ? 'blink' : 'calm');
+}
+
+// ---------- 그리기 ----------
+const VS = `attribute vec3 p, n, r; attribute float d; uniform vec4 v; varying vec3 vn, vr; varying float vd;
+void main() { vn = n; vr = r; vd = d; float w = 1. - p.z * .15; gl_Position = vec4(p.xy * v.xy + v.zw * w, -p.z * .3, w); }`;
+const FS = `precision mediump float; varying vec3 vn, vr; varying float vd; uniform vec3 base, shade, deep; uniform vec3 mat; uniform sampler2D face;
+void main() {
+  vec3 n = normalize(vn), l = normalize(vec3(-.45, .8, .6)), h = normalize(l + vec3(0., 0., 1.));
+  float lit = smoothstep(-.55, .85, dot(n, l));
+  vec3 c = mix(shade, base, lit);
+  c = mix(c, deep, clamp(vd * 1.05, 0., .75));
+  c += base * mat.z * .35 * pow(1. - max(n.z, 0.), 2.);
+  c += shade * mat.z * .3 * max(-n.y, 0.);
+  if (vr.z > 0.) { vec4 f = texture2D(face, vr.xy / 2.4 + .5); c = c * (1. - f.a) + f.rgb; }
+  c += mat.x * pow(max(dot(n, h), 0.), mat.y);
+  gl_FragColor = vec4(c, 1.);
+}`;
+let loc, buf, faceTex;
+function initGL() {
+  const pr = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(pr, o); }
+  gl.linkProgram(pr); gl.useProgram(pr); gl.enable(gl.DEPTH_TEST);
+  loc = {}; for (const k of ['v', 'base', 'shade', 'deep', 'mat']) loc[k] = gl.getUniformLocation(pr, k);
+  buf = {}; for (const [k, size] of [['p', 3], ['n', 3], ['r', 3], ['d', 1]]) { buf[k] = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf[k]); const a = gl.getAttribLocation(pr, k); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, size, gl.FLOAT, false, 0, 0); }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
+  faceTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, faceTex);
+  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  faceNow = ''; resize();
+}
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const fill = (k, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf[k]); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); };
+function draw() {
+  if (gl.isContextLost()) return;
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniform4f(loc.v, U / (W / 2), U / (H / 2), CX / W * 2 - 1, 1 - CY / H * 2);
+  gl.uniform3fv(loc.base, rgb(toy.base)); gl.uniform3fv(loc.shade, rgb(toy.shade)); gl.uniform3fv(loc.deep, rgb(toy.deep)); gl.uniform3f(loc.mat, toy.gloss, toy.shin, toy.glow);
+  fill('p', pos); fill('n', nor); fill('r', rest); fill('d', dent);
+  gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+}
+const fc = document.createElement('canvas'); fc.width = fc.height = 512; const fx = fc.getContext('2d');
+let faceNow = '';
+function setFace(kind) {
+  const key = kind + toyI; if (key === faceNow || !faceTex) return; faceNow = key;
+  fx.clearRect(0, 0, 512, 512); fx.lineCap = fx.lineJoin = 'round'; fx.strokeStyle = fx.fillStyle = toy.ink; fx.lineWidth = 9;
+  const ey = 262, gap = 76;
+  for (const s of [-1, 1]) {
+    const x = 256 + s * gap; fx.beginPath();
+    if (kind === 'squish') { fx.moveTo(x + s * 15, ey - 15); fx.lineTo(x - s * 13, ey); fx.lineTo(x + s * 15, ey + 15); fx.stroke(); }
+    else if (kind === 'happy') { fx.arc(x, ey + 8, 18, Math.PI * 1.1, Math.PI * 1.9); fx.stroke(); }
+    else if (kind === 'blink') { fx.moveTo(x - 15, ey); fx.lineTo(x + 15, ey); fx.stroke(); }
+    else { fx.ellipse(x, ey, 17, kind === 'wow' ? 25 : 21, 0, 0, 7); fx.fill(); fx.fillStyle = '#fff'; fx.beginPath(); fx.arc(x - 5, ey - 8, 6.5, 0, 7); fx.fill(); fx.fillStyle = toy.ink; }
+    fx.fillStyle = 'rgba(255,96,120,.42)'; fx.beginPath(); fx.ellipse(256 + s * (gap + 34), ey + 34, 24, 14, 0, 0, 7); fx.fill(); fx.fillStyle = toy.ink;
+  }
+  fx.beginPath(); fx.lineWidth = 7;
+  if (kind === 'wow') { fx.ellipse(256, ey + 40, 13, 18, 0, 0, 7); fx.fill(); }
+  else if (kind === 'squish') { fx.moveTo(240, ey + 32); fx.quadraticCurveTo(248, ey + 22, 256, ey + 32); fx.quadraticCurveTo(264, ey + 42, 272, ey + 32); fx.stroke(); }
+  else { fx.arc(256, ey + 20, 14, .15 * Math.PI, .85 * Math.PI); fx.stroke(); }
+  gl.bindTexture(gl.TEXTURE_2D, faceTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fc);
+}
+function resize() {
+  const r = scene.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width || 1; H = r.height || 1; cv.width = W * dpr; cv.height = H * dpr; if (gl) gl.viewport(0, 0, cv.width, cv.height);
+  U = Math.min(W * .3, H * .21); CX = W / 2; CY = H * .55;
+  const s = $('shadow').style; s.width = U * 2.9 + 'px'; s.height = U * .5 + 'px'; s.marginLeft = -U * 1.45 + 'px'; s.top = CY + U * (floor - .22) + 'px';
+}
+
+// ---------- 소리와 진동 (파일 없이 바로 만듦) ----------
+let ac, rub, noiseBuf, soundOn = true;
+function audio() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = new AC(); noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(); rub = ac.createGain(); src.buffer = noiseBuf; src.loop = true; f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 2.5; rub.gain.value = 0;
+  src.connect(f).connect(rub).connect(ac.destination); src.start(); rub.f = f;
+}
+function rubSound(v) { if (rub) { rub.gain.setTargetAtTime(soundOn ? v * .35 : 0, ac.currentTime, .03); rub.f.frequency.setTargetAtTime(toy.tone * 2 + v * 700, ac.currentTime, .04); } }
+function tone(f0, f1, len, vol) {
+  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .02);
+}
+function squish(v) { // 뽁
+  buzz(14); if (!ac || !soundOn) return; tone(toy.tone * 1.7, toy.tone * .7, .13, .28 * v);
+  const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseBuf; f.type = 'lowpass'; f.Q.value = 6;
+  f.frequency.setValueAtTime(toy.tone * 7, t); f.frequency.exponentialRampToValueAtTime(toy.tone * 1.6, t + .18); g.gain.setValueAtTime(.22 * v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+  s.connect(f).connect(g).connect(ac.destination); s.start(t, Math.random() * .5, .22);
+}
+function boing(v) { if (ac && soundOn) tone(toy.tone * .9, toy.tone * (1.6 + v * 1.4), .1 + v * .12, .1 + v * .14); } // 뿅
+function buzz(p) { if (navigator.vibrate && soundOn) navigator.vibrate(p); }
+
+// ---------- 부탁 (하면 하트, 하트로 새 말랑이) ----------
+const MISSIONS = [
+  { kind: 'tap', goal: 6, text: '콕콕 여섯 번 눌러 줘' }, { kind: 'hold', goal: 2.5, text: '꾸욱 오래 눌러 줘' },
+  { kind: 'pull', goal: 3, text: '쭈욱 늘였다 놓기 세 번' }, { kind: 'knead', goal: 9, text: '누른 채로 조물조물 주물러 줘' },
+];
+let mission, done = 0;
+function newMission(i) { const pool = MISSIONS.filter(m => m !== mission); mission = i != null ? MISSIONS[i] : pool[Math.floor(Math.random() * pool.length)]; done = 0; $('mText').textContent = mission.text; $('mBar').style.transform = 'scaleX(0)'; }
+function progress(kind, n) {
+  if (kind !== mission.kind || happyT > 0) return; // 축하하는 동안은 세지 않음
+  done += n; $('mBar').style.transform = `scaleX(${Math.min(1, done / mission.goal)})`;
+  if (done < mission.goal) return;
+  hearts++; save(); happyT = 1.4;
+  const opened = TOYS.find(t => t.need === hearts); say(opened ? opened.name + ' 말랑이가 열렸어요!' : '하트 하나!');
+  if (ac && soundOn) [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, f, .22, .12), i * 90));
+  newMission(); hud();
+}
+function say(s) { const p = $('pop'); p.textContent = s; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); }
+function hud() {
+  $('hearts').textContent = hearts;
+  [...$('picks').children].forEach((b, i) => { const t = TOYS[i], open = hearts >= t.need; b.disabled = !open; b.setAttribute('aria-pressed', i === toyI); b.lastChild.textContent = open ? t.feel : `하트 ${t.need}개`; });
+}
+function choose(i) {
+  toyI = i; toy = TOYS[i]; grabs.clear();
+  dirs.forEach((d, n) => rest.set(toy.shape(...d), n * 3)); normals(rest, restN); vel.fill(0);
+  floor = -rest.reduce((m, v, n) => n % 3 === 1 ? Math.min(m, v) : m, 0); resize(); // 그림자는 바닥에 맞춤
+  for (let n = 0; n < N * 3; n += 3) { u[n] = rest[n] * .12; u[n + 1] = -rest[n + 1] * .3; u[n + 2] = 0; } // 톡 떨어진 듯 납작하게 시작
+  document.body.style.setProperty('--bg', toy.bg); document.body.style.setProperty('--ink', toy.ink); hud();
+}
+TOYS.forEach((t, i) => { const b = document.createElement('button'); b.append(t.name, document.createElement('small')); b.onclick = () => { audio(); choose(i); squish(.8); }; $('picks').append(b); });
+$('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '소리 켜짐' : '소리 꺼짐'; $('snd').setAttribute('aria-pressed', soundOn); };
+
+// ---------- 조작: 여러 손가락 동시에 ----------
+const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => { if (e.button) return; audio(); if (grab(e.pointerId, ...at(e))) try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+cv.addEventListener('pointermove', e => { const g = grabs.get(e.pointerId); if (g) [g.lx, g.ly] = at(e); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(ev, e => release(e.pointerId));
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); if (!e.repeat) { audio(); grab('key', CX, CY); } } });
+cv.addEventListener('keyup', e => { if (e.key === ' ') release('key'); });
+addEventListener('blur', () => { for (const id of [...grabs.keys()]) release(id); });
+addEventListener('resize', resize);
+
+let last = performance.now();
+function loop(now) { update(clamp((now - last) / 1000, 0, .05)); draw(); last = now; requestAnimationFrame(loop); }
+newMission(0); choose(0);
+if (gl) {
+  initGL(); new ResizeObserver(resize).observe(scene);
+  cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', initGL);
+  requestAnimationFrame(loop);
+} else { $('mText').textContent = '이 브라우저에서는 3D 그림을 볼 수 없어요. 크롬이나 사파리 최신 버전으로 열어 주세요.'; }
+</script>
+</body>
+</html>

@@ -18,6 +18,7 @@
     { path: '/papercraft-roadtrip/game.html', ico: '🚐', name: '웅덩이 피하기', desc: '종이 세상 운전, 돌·웅덩이 피하기', grp: 'game' },
     { path: '/fridge/', ico: '🐭', name: '쥐가 가져갔어!', desc: '냉장고에서 달라진 칸 찾기', grp: 'game' },
     { path: '/amoeba/', ico: '🦠', name: '아메바 키우기', desc: '먹고 크고 둘로 나뉘는 현미경 게임', grp: 'game' },
+    { path: '/mallang/', ico: '🍡', name: '조물조물 말랑이', desc: '누르고 늘이는 촉감 게임', grp: 'game' },
     { path: '/blog/', ico: '📝', name: '운영자 블로그', desc: '생활 정보·육아·상식 최신 글', grp: 'blog' },
     { path: '/hotdeal/', ico: '🔥', name: '쿠팡 핫딜 소개소', desc: '지금 살 만한 쿠팡 딜 모음', grp: 'shop' }
   ];
