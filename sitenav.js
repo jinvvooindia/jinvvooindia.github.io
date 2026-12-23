@@ -1,26 +1,26 @@
-/* 공통 사이트 메뉴 — 얇은 바(현재 위치 + 전체 사이트 버튼) + 펼침 카드 목록. 사이트를 추가하면 SITES만 고치면 됩니다. */
+/* 공통 사이트 메뉴 — 얇은 바(현재 위치 + 전체 사이트 버튼) + 한 화면에 다 보이는 아이콘 창. 사이트를 추가하면 SITES만 고치면 됩니다. */
 (function () {
   if (window.__sitenav) return; window.__sitenav = true;
-  var GROUPS = { learn: '📚 공부', game: '🎮 게임', blog: '📝 블로그', shop: '🛒 쇼핑' };
+  var GROUPS = [['🎮 게임', ['game']], ['📚 공부 · 블로그 · 쇼핑', ['learn', 'blog', 'shop']]];
   var SITES = [
-    { path: '/', ico: '📘', name: '하루영어 20', desc: '하루 20개, 120일 영어 단어', grp: 'learn' },
-    { path: '/math/', ico: '➗', name: '오늘의 수학', desc: '매일 새 초등 연산 문제지', grp: 'learn' },
-    { path: '/odd/', ico: '👀', name: '다른 하나 찾기', desc: '다른 그림 딱 하나 찾기', grp: 'game' },
-    { path: '/suneung/', ico: '⚡', name: '영어 단어 게임', desc: '뜻 보고 영어 단어 고르기', grp: 'game' },
-    { path: '/snake3d/', ico: '🐛', name: '단어 지렁이', desc: '알파벳 먹어 철자 완성', grp: 'game' },
-    { path: '/subject/', ico: '🔍', name: '주어 찾기 게임', desc: '영어 문장의 주어 찾기', grp: 'game' },
-    { path: '/history/', ico: '🏯', name: '한국사 퀴즈', desc: '한국사 키워드 4지선다', grp: 'game' },
-    { path: '/modal/', ico: '⚖️', name: '조동사 찾기 게임', desc: 'would·could·should 구분', grp: 'game' },
-    { path: '/calc/', ico: '🧮', name: '사칙연산 게임', desc: '사칙연산 4지선다 스피드', grp: 'game' },
-    { path: '/capital/', ico: '🌍', name: '수도 찾기 게임', desc: '세계 수도 4지선다', grp: 'game' },
-    { path: '/flag/', ico: '🚩', name: '국기 맞추기 게임', desc: '국기 보고 나라 맞히기', grp: 'game' },
-    { path: '/expression/', ico: '💬', name: '영어 표현 찾기 게임', desc: '원어민 일상 표현 빈칸 퀴즈', grp: 'game' },
-    { path: '/papercraft-roadtrip/game.html', ico: '🚐', name: '웅덩이 피하기', desc: '종이 세상 운전, 돌·웅덩이 피하기', grp: 'game' },
-    { path: '/fridge/', ico: '🐭', name: '쥐가 가져갔어!', desc: '냉장고에서 달라진 칸 찾기', grp: 'game' },
-    { path: '/amoeba/', ico: '🦠', name: '아메바 키우기', desc: '먹고 크고 둘로 나뉘는 현미경 게임', grp: 'game' },
-    { path: '/mallang/', ico: '🍡', name: '조물조물 말랑이', desc: '누르고 늘이는 촉감 게임', grp: 'game' },
-    { path: '/blog/', ico: '📝', name: '운영자 블로그', desc: '생활 정보·육아·상식 최신 글', grp: 'blog' },
-    { path: '/hotdeal/', ico: '🔥', name: '쿠팡 핫딜 소개소', desc: '지금 살 만한 쿠팡 딜 모음', grp: 'shop' }
+    { path: '/', ico: '📘', name: '하루영어 20', grp: 'learn' },
+    { path: '/math/', ico: '➗', name: '오늘의 수학', grp: 'learn' },
+    { path: '/odd/', ico: '👀', name: '다른 하나 찾기', grp: 'game' },
+    { path: '/suneung/', ico: '⚡', name: '영어 단어 게임', grp: 'game' },
+    { path: '/snake3d/', ico: '🐛', name: '단어 지렁이', grp: 'game' },
+    { path: '/subject/', ico: '🔍', name: '주어 찾기 게임', grp: 'game' },
+    { path: '/history/', ico: '🏯', name: '한국사 퀴즈', grp: 'game' },
+    { path: '/modal/', ico: '⚖️', name: '조동사 찾기 게임', grp: 'game' },
+    { path: '/calc/', ico: '🧮', name: '사칙연산 게임', grp: 'game' },
+    { path: '/capital/', ico: '🌍', name: '수도 찾기 게임', grp: 'game' },
+    { path: '/flag/', ico: '🚩', name: '국기 맞추기 게임', grp: 'game' },
+    { path: '/expression/', ico: '💬', name: '영어 표현 찾기 게임', grp: 'game' },
+    { path: '/papercraft-roadtrip/game.html', ico: '🚐', name: '웅덩이 피하기', grp: 'game' },
+    { path: '/fridge/', ico: '🐭', name: '쥐가 가져갔어!', grp: 'game' },
+    { path: '/amoeba/', ico: '🦠', name: '아메바 키우기', grp: 'game' },
+    { path: '/mallang/', ico: '🍡', name: '조물조물 말랑이', grp: 'game' },
+    { path: '/blog/', ico: '📝', name: '운영자 블로그', grp: 'blog' },
+    { path: '/hotdeal/', ico: '🔥', name: '쿠팡 핫딜 소개소', grp: 'shop' }
   ];
   var p = location.pathname.replace(/index\.html$/, '');
   var cur = SITES[0];
@@ -33,25 +33,22 @@
     '#sitenav .sn-cur{display:flex;align-items:center;gap:8px;color:#fff;font-size:16px;font-weight:800;text-decoration:none;min-width:0}' +
     '#sitenav .sn-cur span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#sitenav .sn-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#ffd60a;color:#14162a;font:800 14px/1 inherit;font-family:inherit;cursor:pointer;animation:sn-pulse 2s ease-out infinite}' +
-    '#sitenav .sn-btn .sn-car{display:inline-block;animation:sn-bob 1.2s ease-in-out infinite}' +
     '@keyframes sn-pulse{0%{box-shadow:0 0 0 0 rgba(255,214,10,.7)}70%{box-shadow:0 0 0 10px rgba(255,214,10,0)}100%{box-shadow:0 0 0 0 rgba(255,214,10,0)}}' +
-    '@keyframes sn-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}' +
-    '@media (prefers-reduced-motion:reduce){#sitenav .sn-btn,#sitenav .sn-btn .sn-car{animation:none}}' +
+    '@media (prefers-reduced-motion:reduce){#sitenav .sn-btn{animation:none}}' +
     '#sitenav .sn-btn:hover{background:#ffe55c}' +
-    '#sitenav .sn-btn[aria-expanded="true"]{background:#fff;color:#14162a;animation:none}' +
-    '#sitenav .sn-panel{position:absolute;left:0;right:0;top:100%;background:#14162a;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 14px 30px rgba(0,0,0,.45);max-height:calc(100vh - 56px);overflow-y:auto}' +
-    '#sitenav .sn-panel[hidden]{display:none}' +
-    '#sitenav .sn-pin{max-width:980px;margin:0 auto;padding:6px 12px 14px}' +
-    '#sitenav h3{margin:12px 2px 8px;color:#9aa1c9;font-size:12.5px;font-weight:700;letter-spacing:.3px}' +
-    '#sitenav .sn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
-    '@media (max-width:420px){#sitenav .sn-grid{grid-template-columns:1fr}}' +
-    '#sitenav .sn-grid a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;min-height:52px}' +
-    '#sitenav .sn-grid a:hover{background:rgba(255,255,255,.12)}' +
-    '#sitenav .sn-grid a.on{border-color:#ffd60a;background:rgba(255,214,10,.12)}' +
-    '#sitenav .sn-ico{font-size:24px;flex:0 0 auto}' +
-    '#sitenav .sn-t{display:block;font-size:15px;font-weight:800;line-height:1.25}' +
-    '#sitenav .sn-d{display:block;font-size:12px;color:#aeb4d8;line-height:1.35;margin-top:1px}' +
-    '#sitenav .sn-now{margin-left:auto;font-size:11px;font-weight:800;color:#ffd60a;flex:0 0 auto}' +
+    '#sitenav .sn-panel{box-sizing:border-box;width:min(560px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);margin:auto;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:#14162a;color:#fff;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
+    '#sitenav .sn-panel::backdrop{background:rgba(0,0,0,.6)}' +
+    'html:has(#sn-panel[open]){overflow:hidden}' +
+    '#sitenav .sn-pin{padding:0 10px 12px}' +
+    '#sitenav .sn-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:8px 0 4px 4px;background:#14162a;font-size:16px;font-weight:800}' +
+    '#sitenav .sn-x{min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font:800 18px/1 sans-serif;cursor:pointer}' +
+    '#sitenav h3{margin:8px 4px 6px;color:#9aa1c9;font-size:12.5px;font-weight:700}' +
+    '#sitenav .sn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}' +
+    '#sitenav .sn-grid a{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:72px;box-sizing:border-box;padding:8px 2px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;text-align:center}' +
+    '#sitenav .sn-grid a:hover{background:rgba(255,255,255,.14)}' +
+    '#sitenav .sn-grid a.on{border-color:#ffd60a;background:rgba(255,214,10,.14)}' +
+    '#sitenav .sn-ico{font-size:24px;line-height:1.1}' +
+    '#sitenav .sn-t{font-size:12px;font-weight:700;line-height:1.25;word-break:keep-all}' +
     '#sitenav .sn-stat{max-width:980px;margin:0 auto;padding:0 14px 7px;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center}' +
     'body.playing #sitenav{display:none}' +
     '#sn-stat.sn-bottom{background:#14162a;color:#9aa1c9;font-size:11.5px;line-height:1.5;text-align:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
@@ -75,18 +72,17 @@
   var nav = document.createElement('nav');
   nav.id = 'sitenav'; nav.setAttribute('aria-label', '사이트 메뉴');
   var h = '<div class="sn-bar"><a class="sn-cur" href="' + cur.path + '"><span aria-hidden="true">' + cur.ico + '</span><span>' + cur.name + '</span></a>' +
-    '<button type="button" class="sn-btn" id="sn-btn" aria-expanded="false" aria-controls="sn-panel">☰ 전체 사이트 펼치기 <span class="sn-car" aria-hidden="true">▾</span></button></div>' +
-    '<div class="sn-panel" id="sn-panel" hidden><div class="sn-pin">';
-  Object.keys(GROUPS).forEach(function (g) {
-    h += '<h3>' + GROUPS[g] + '</h3><div class="sn-grid">';
+    '<button type="button" class="sn-btn" id="sn-btn" aria-haspopup="dialog" aria-controls="sn-panel">☰ 전체 사이트</button></div>' +
+    '<dialog class="sn-panel" id="sn-panel" aria-label="전체 사이트"><div class="sn-pin"><div class="sn-top">전체 사이트<button type="button" class="sn-x" aria-label="닫기">✕</button></div>';
+  GROUPS.forEach(function (g) {
+    h += '<h3>' + g[0] + '</h3><div class="sn-grid">';
     SITES.forEach(function (s) {
-      if (s.grp !== g) return;
-      var on = s === cur;
-      h += '<a href="' + s.path + '"' + (on ? ' class="on" aria-current="page"' : '') + '><span class="sn-ico" aria-hidden="true">' + s.ico + '</span><span><span class="sn-t">' + s.name + '</span><span class="sn-d">' + s.desc + '</span></span>' + (on ? '<span class="sn-now">현재</span>' : '') + '</a>';
+      if (g[1].indexOf(s.grp) < 0) return;
+      h += '<a href="' + s.path + '"' + (s === cur ? ' class="on" aria-current="page"' : '') + '><span class="sn-ico" aria-hidden="true">' + s.ico + '</span><span class="sn-t">' + s.name + '</span></a>';
     });
     h += '</div>';
   });
-  nav.innerHTML = h + '</div></div><div class="sn-stat" id="sn-stat" hidden></div>';
+  nav.innerHTML = h + '</div></dialog><div class="sn-stat" id="sn-stat" hidden></div>';
 
   function mount() {
     document.body.insertBefore(nav, document.body.firstChild);
@@ -108,11 +104,12 @@
       var place = function () { document.body.appendChild(stat); };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
     }
-    var btn = nav.querySelector('#sn-btn'), panel = nav.querySelector('#sn-panel');
-    function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.innerHTML = open ? '✕ 닫기' : '☰ 전체 사이트 펼치기 <span class="sn-car" aria-hidden="true">▾</span>'; }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
-    document.addEventListener('click', function (e) { if (!panel.hidden && !nav.contains(e.target)) set(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    var panel = nav.querySelector('#sn-panel');
+    nav.querySelector('#sn-btn').addEventListener('click', function () { panel.showModal(); });
+    // 바깥 어두운 곳, ✕, 링크를 누르면 닫힘 (Esc는 dialog 기본 동작)
+    panel.addEventListener('click', function (e) { if (e.target === panel || e.target.closest('.sn-x, a')) panel.close(); });
+    // 창이 열린 동안 누른 키가 게임으로 전달되지 않게
+    panel.addEventListener('keydown', function (e) { e.stopPropagation(); });
     var vs = document.createElement('script'); vs.src = '/visits.js'; vs.async = true; document.head.appendChild(vs);
     if (cur.grp === 'learn' || cur.path === '/') { var cp = document.createElement('script'); cp.src = '/coupang.js'; cp.async = true; document.head.appendChild(cp); }
   }
