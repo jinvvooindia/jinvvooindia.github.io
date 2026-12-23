@@ -4,6 +4,7 @@
   var GROUPS = [['🎮 게임', ['game']], ['📚 공부 · 블로그 · 쇼핑', ['learn', 'blog', 'shop']]];
   var SITES = [
     { path: '/', ico: '📘', name: '하루영어 20', grp: 'learn' },
+    { path: '/talk/', ico: '🧳', name: '장소별 영어회화', grp: 'learn' },
     { path: '/math/', ico: '➗', name: '오늘의 수학', grp: 'learn' },
     { path: '/odd/', ico: '👀', name: '다른 하나 찾기', grp: 'game' },
     { path: '/suneung/', ico: '⚡', name: '영어 단어 게임', grp: 'game' },
