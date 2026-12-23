@@ -15,6 +15,9 @@
   h1{margin:6px 0 4px;font-size:26px}
   .sub{margin:0 0 14px;color:#aeb4d8;font-size:14.5px}
   .home{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:10px 16px;border-radius:999px;background:#03c75a;color:#fff;font-weight:800;text-decoration:none}
+  h2{margin:8px 0 10px;font-size:18px}
+  .en{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .en a{padding:10px 14px;border-radius:999px;background:#315eea;color:#fff;font-size:14.5px;font-weight:700;text-decoration:none}
   input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px;margin-bottom:14px}
   input::placeholder{color:#8f95bd}
   ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -33,9 +36,23 @@
   <h1>📝 생활속 잡다한 궁금증</h1>
   <p class="sub">하루영어 20 운영자가 쓰는 네이버 블로그예요. 생활 정보·육아·여행·상식 글을 모았어요.</p>
   <a class="home" href="https://blog.naver.com/rriorriha" target="_blank" rel="noopener">N 블로그 구경 가기 ↗</a>
-  <a class="home" style="background:#315eea" href="/blog/new-year-greetings/">📘 새해 인사 영어로 →</a>
-  <a class="home" style="background:#315eea" href="/blog/months-in-english/">📘 1월~12월 영어로 →</a>
-  <a class="home" style="background:#315eea" href="/blog/days-in-english/">📘 요일 영어로 →</a>
+  <h2 id="en">📘 영어로 어떻게 말할까?</h2>
+  <nav class="en" aria-labelledby="en">
+    <a href="/blog/new-year-greetings/">새해 인사 영어로</a>
+    <a href="/blog/months-in-english/">1월~12월 영어로</a>
+    <a href="/blog/days-in-english/">요일 영어로</a>
+    <a href="/blog/numbers-in-english/">숫자 영어로</a>
+    <a href="/blog/ordinal-numbers/">서수(첫째·둘째) 영어로</a>
+    <a href="/blog/dates-in-english/">날짜 영어로</a>
+    <a href="/blog/time-in-english/">시간 영어로</a>
+    <a href="/blog/address-in-english/">주소 영어로</a>
+    <a href="/blog/age-in-english/">나이 영어로</a>
+    <a href="/blog/family-in-english/">가족 영어로</a>
+    <a href="/blog/jobs-in-english/">직업 영어로</a>
+    <a href="/blog/colors-in-english/">색깔 영어로</a>
+    <a href="/blog/birthday-wishes/">생일 축하 영어로</a>
+  </nav>
+  <h2>네이버 블로그 최신 글</h2>
   <input type="search" id="q" placeholder="글 제목으로 찾기 (예: 크리스마스, 연차)" aria-label="블로그 글 검색">
   <ul id="list"><li class="empty">글을 불러오는 중이에요…</li></ul>
 </main>
