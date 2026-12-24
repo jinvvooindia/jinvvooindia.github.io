@@ -21,7 +21,6 @@
     { path: '/amoeba/', ico: '🦠', name: '아메바 키우기', grp: 'game' },
     { path: '/mallang/', ico: '🍡', name: '조물조물 말랑이', grp: 'game' },
     { path: '/earth/', ico: '✈️', name: '지구동네', grp: 'game' },
-    { path: '/earth-mini/', ico: '🏘️', name: '지구동네 미니어처', grp: 'game' },
     { path: '/blog/', ico: '📝', name: '운영자 블로그', grp: 'blog' },
     { path: '/hotdeal/', ico: '🔥', name: '쿠팡 핫딜 소개소', grp: 'shop' }
   ];
