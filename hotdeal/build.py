@@ -26,6 +26,14 @@ def won(n):
     return f'{n:,}원'
 
 
+def sell(x):  # index.html 의 sell() 과 같은 모양
+    if not x.get('pitch'):
+        return ''
+    return (f'<div class="sell"><b class="hook">{e(x["pitch"])}</b><ul>' + ''.join(f'<li>{e(r)}</li>' for r in x.get('reasons', [])) + '</ul>'
+            + (f'<p><b>이런 분께</b> {e(x["who"])}</p>' if x.get('who') else '')
+            + (f'<p class="con"><b>알고 사세요</b> {e(x["con"])}</p>' if x.get('con') else '') + '</div>')
+
+
 def card(x):
     p, ok = pct(x), bool(OK_URL.match(x.get('url') or ''))
     u = e(x.get('url') or '')
@@ -35,13 +43,13 @@ def card(x):
         f'<div class="thumb" style="background:{TINT.get(x["cat"], "#EFEDE7")}" aria-hidden="true">{e(x["cat"])}</div>'
         '<div class="body"><div class="chips"><span class="chip st">쿠팡</span>'
         + (f'<span class="chip">{e(x["tag"])}</span>' if x.get('tag') else '') + '</div>'
-        f'<h2>{title}</h2><div class="extra">{e(" · ".join(filter(None, ["근거: " + (x.get("why") or x.get("tag") or "확인 중"), x.get("extra")])))}</div>'
+        f'<h2>{title}</h2>{sell(x)}<div class="extra">{e(" · ".join(filter(None, ["근거: " + (x.get("why") or x.get("tag") or "확인 중"), x.get("extra")])))}</div>'
         f'<div class="chk"><span>{CHECK}가격 확인 {e(md(x["checked"]))}</span>'
         '<a href="/contact.html">정보가 다르면 알려주세요</a></div></div>'
         '<div class="price"><div>'
         + (f'<div class="was"><span class="sr">기존가 </span>{won(x["was"])}</div>' if x['was'] else '')
         + f'<div class="now">{won(x["wow"])}</div>'
-        f'<div class="note">{"와우가 · 일반 " + won(x["normal"]) if x["normal"] else "핫딜가"}</div></div>'
+        f'<div class="note">{e((x.get("cond") or "와우가") + " · 일반 " + won(x["normal"]) if x["normal"] else x.get("cond") or "핫딜가")}</div></div>'
         '<div class="act">' + (f'<span class="off">{p}%↓</span>' if p else '') + '<span class="pt">쿠팡 파트너스</span>'
         + (f'<a class="buy" href="{u}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>' if ok
            else '<span class="buy" aria-disabled="true">링크 준비 중</span>')
