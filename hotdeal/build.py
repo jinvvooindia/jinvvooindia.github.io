@@ -35,7 +35,7 @@ def card(x):
         f'<div class="thumb" style="background:{TINT.get(x["cat"], "#EFEDE7")}" aria-hidden="true">{e(x["cat"])}</div>'
         '<div class="body"><div class="chips"><span class="chip st">쿠팡</span>'
         + (f'<span class="chip">{e(x["tag"])}</span>' if x.get('tag') else '') + '</div>'
-        f'<h2>{title}</h2><div class="extra">{e(x.get("extra") or "")}</div>'
+        f'<h2>{title}</h2><div class="extra">{e(" · ".join(filter(None, ["근거: " + (x.get("why") or x.get("tag") or "확인 중"), x.get("extra")])))}</div>'
         f'<div class="chk"><span>{CHECK}가격 확인 {e(md(x["checked"]))}</span>'
         '<a href="/contact.html">정보가 다르면 알려주세요</a></div></div>'
         '<div class="price"><div>'
@@ -53,6 +53,8 @@ def build():
     data = json.loads((HERE / 'deals.json').read_text(encoding='utf-8'))
     every = [x for x in data['deals'] if x.get('title') and x.get('wow', 0) > 0]
     deals = sorted(every, key=lambda x: x.get('id', ''), reverse=True)[:SHOW]  # 최신순 10개만 (index.html 과 같은 규칙)
+    missing = [x['title'] for x in deals if not (x.get('why') or x.get('tag'))]
+    assert not missing, f'근거(why)가 없는 딜: {missing}'  # 사용자 지시: 근거는 항상 표시
     top = sorted([x for x in every if pct(x) and OK_URL.match(x.get('url') or '')], key=lambda x: -pct(x))[:5]  # TOP 5 는 숨긴 딜까지 전체에서
     top_html = ''.join(f'<li><a href="{e(x["url"])}" target="_blank" rel="sponsored noopener"><span class="k">{i + 1}</span><span class="t">{e(x["title"])}</span>'
                        f'<span class="p">{pct(x)}%↓</span></a></li>' for i, x in enumerate(top))
